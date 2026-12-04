@@ -9,23 +9,34 @@ provincial-level administrative region (31 regions covered). Each city is a stan
 - Index: `index.html`
 - City pages: `cities/beijing.html`, `cities/shanghai.html`, `cities/changsha.html`, …
 
-## Current release status: schematic
+## Current release status: mixed (real + schematic)
 
 | Item | Status |
 | --- | --- |
 | Notices, regulations, road lists, official source links | Verified city by city |
-| Closed boundary polygons on the map | **Schematic: a city-sized ring, not the real ban boundary** |
-| Changsha (`changsha.html`) | Real boundary: 19 boundary roads traced and checked one by one |
+| Real road-derived boundary polygons | **7 cities** (see table below) |
+| Schematic boundary polygons | **42 cities** — a city-sized ring, clearly labelled, not the real boundary |
 | 6 cities with no current ban | Notice-only pages, **no polygon and no point-in-area test** |
 
-**Why schematic**: a real boundary requires "road names from the official notice → real road network
-from OpenStreetMap → connect at intersections into a closed ring". While this set was produced, the
-public Overpass API was globally failing (every mirror reported a missing `osm3s_osm_base` database),
-so real road geometry could not be fetched in bulk. Every affected page is explicitly labelled
-"schematic extent · not a real boundary" and must not be used for enforcement or navigation.
+Cities whose boundary is now traced on the real OpenStreetMap road network:
 
-When the data source recovers, each city will be replaced with its real boundary using the same
-pipeline (the generator lives outside this repo: `build_all.py`).
+| City | Page | Area | Method |
+| --- | --- | --- | --- |
+| Beijing | `cities/beijing.html` | 663 km² | Flood-fill enclosure, boundary snapped to ring roads |
+| Chengdu | `cities/chengdu.html` | 191 km² | Flood-fill enclosure, boundary snapped to the 3rd Ring Road |
+| Nanning | `cities/nanning.html` | 314 km² | Flood-fill enclosure, boundary snapped to the ring expressway |
+| Shijiazhuang | `cities/shijiazhuang.html` | 96 km² | Flood-fill enclosure, boundary snapped to the 3rd Ring Road |
+| Changzhou | `cities/changzhou.html` | 85 km² | Flood-fill enclosure, boundary snapped to the ring roads |
+| Yangzhou | `cities/yangzhou.html` | 23 km² | Flood-fill enclosure, boundary snapped to the ring roads |
+| Changsha | `cities/changsha.html` | 243 km² | 19 boundary roads traced and checked one by one |
+
+**Why the rest are still schematic**: a real boundary needs the listed roads to form a *closed* loop in
+OpenStreetMap. Many notices only name the roads where riding is banned (not a closed perimeter), several
+listed roads do not exist under that name in OSM, and some ring roads change names at bridges and tunnels
+(e.g. Wuhan's 3rd Ring Road across the Yangtze), leaving kilometre-scale gaps. Closing those gaps with a
+straight line would be shape-fitting, which this project explicitly avoids, so those cities stay schematic
+until each boundary road set is checked by hand. Schematic pages are labelled
+"schematic extent · not a real boundary" and must not be used for enforcement or navigation.
 
 ## Coverage by boundary type
 
