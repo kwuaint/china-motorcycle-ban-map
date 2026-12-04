@@ -4,6 +4,8 @@ Interactive maps of motorcycle restriction zones in **55 major Chinese cities**,
 provincial-level administrative region (31 regions covered). Each city is a standalone HTML page
 (English file name, Chinese interface), openable directly or via GitHub Pages.
 
+**Live site**: https://kwuaint.github.io/china-motorcycle-ban-map/
+
 - Index: `index.html`
 - City pages: `beijing.html`, `shanghai.html`, `changsha.html`, …
 
