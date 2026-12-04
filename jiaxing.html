@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>嘉兴禁摩区域 · 腾讯地图叠加</title>
+<style>
+:root{--accent:#d6006e;--accent-soft:rgba(214,0,110,.14);--ink:#1f2430;--muted:#6b7280;--line:#e5e7eb;--paper:#ffffff;--ok:#0f766e;--warn:#b42318}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#eef1f5;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink)}
+#map{position:absolute;inset:0;width:100%;height:100vh;z-index:0}
+.panel{position:absolute;left:16px;top:16px;z-index:2147483000;width:352px;pointer-events:auto;max-height:calc(100vh - 32px);overflow-y:auto;background:var(--paper);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 34px rgba(17,24,39,.16);padding:18px 18px 14px}
+.panel::-webkit-scrollbar{width:8px}.panel::-webkit-scrollbar-thumb{background:#d9dde5;border-radius:8px}
+.eyebrow{font-size:11px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase}
+h1{margin:6px 0 10px;font-size:22px;line-height:1.25;letter-spacing:-.02em}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.badge{font-size:11px;padding:4px 9px;border-radius:999px;background:#f3f4f6;color:#4b5563;border:1px solid var(--line)}
+.badge.hot{background:var(--accent-soft);color:var(--accent);border-color:rgba(214,0,110,.28);font-weight:600}
+h2{margin:16px 0 7px;font-size:13px;font-weight:700;letter-spacing:.01em}
+p{margin:0;font-size:12px;line-height:1.7;color:#4b5563}
+.legend{display:flex;gap:10px;align-items:flex-start;padding:11px 12px;border-radius:10px;background:#fafafa;border:1px solid var(--line)}
+.swatch{flex:0 0 22px;height:22px;margin-top:1px;border-radius:5px;background:var(--accent-soft);border:3px solid var(--accent)}
+body.schematic .swatch{background:transparent;border:2px dashed var(--accent)}
+body.schematic .legend{background:#fffbeb;border-color:#fde68a}
+.legend p{font-size:12px}.legend .sub{display:block;color:var(--muted);font-size:11px;margin-top:2px}
+.controls{border-top:1px solid var(--line);margin-top:14px;padding-top:4px}
+.toggles{display:flex;flex-wrap:wrap;gap:8px 14px;margin:4px 0 12px}
+.toggles label{display:flex;align-items:center;gap:6px;font-size:12px;color:#374151;cursor:pointer;user-select:none}
+input[type=checkbox]{accent-color:var(--accent);width:14px;height:14px;cursor:pointer}
+.btns{display:flex;gap:8px}
+button{font:inherit;font-size:12px;padding:7px 12px;border-radius:8px;border:1px solid var(--line);background:#fff;color:#374151;cursor:pointer;transition:.15s}
+button:hover{border-color:var(--accent);color:var(--accent)}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+button.primary:hover{background:#b8005e;color:#fff}
+.result{margin-top:9px;padding:10px 12px;border-radius:9px;border:1px solid var(--line);background:#f9fafb;font-size:12px;line-height:1.6;color:var(--muted)}
+.result strong{display:block;font-size:13px;margin-bottom:2px}
+.result .coord{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+.result.inside{background:#fff1f5;border-color:#fbc6d8;color:#9d174d}.result.inside strong{color:var(--warn)}
+.result.outside{background:#effaf7;border-color:#b8e6dc;color:#115e52}.result.outside strong{color:var(--ok)}
+.status{margin-top:10px;font-size:11px;line-height:1.6;color:var(--muted);padding:8px 10px;border-radius:8px;background:#f8fafc;border:1px solid var(--line)}
+.status.warn{background:#fffbeb;border-color:#fde68a;color:#92400e}
+.roads p{font-size:11.5px}
+.warning{margin-top:14px;padding:11px 12px;border-radius:10px;background:#fffbeb;border:1px solid #fde68a}
+.warning h2{margin:0 0 5px;color:#92400e}.warning p{color:#78350f;font-size:11.5px}.warning strong{color:#92400e}
+.sources a{display:block;font-size:11px;color:#2563eb;text-decoration:none;margin-top:5px;line-height:1.5}
+.sources a:hover{text-decoration:underline}
+.credit{position:absolute;right:12px;bottom:10px;z-index:15;font-size:11px;color:#4b5563;background:rgba(255,255,255,.88);border:1px solid var(--line);border-radius:7px;padding:5px 9px}
+.fatal{position:absolute;inset:0;z-index:1;pointer-events:none;display:none;place-items:center;background:#f3f4f6;padding:24px}.fatal div{max-width:460px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px;font-size:13px;line-height:1.8}
+.wm{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:6;pointer-events:none;font-size:15px;font-weight:700;letter-spacing:.08em;color:#92400e;opacity:.8;text-shadow:0 1px 0 #fff,0 0 10px #fff,0 0 3px #fff;white-space:nowrap}
+@media (max-width:760px){.panel{left:8px;right:8px;top:auto;bottom:8px;width:auto;max-height:46vh;padding:14px}.credit{display:none}}
+</style>
+<script src="https://map.qq.com/api/gljs?v=1.exp&key=OB4BZ-D4W3U-B7VVO-4PJWW-6TKDJ-WPB77"></script>
+</head>
+<body class="schematic">
+<div id="map"></div>
+<div class="wm">示意范围 · 非真实边界</div>
+<aside class="panel">
+  <div class="eyebrow">腾讯地图 · 政策区域叠加</div>
+  <h1>嘉兴禁摩区域</h1>
+  <div class="badges">
+    <span class="badge hot">中心城区禁摩</span>
+    <span class="badge">嘉兴市关于市区部分道路实施部分两轮摩托车限行的通告</span>
+    <span class="badge">GCJ-02</span>
+    <span class="badge">环路/快速路</span>
+  </div>
+  <div class="legend">
+    <div class="swatch"></div>
+    <p>当前为城市示意范围（该市按环路/快速路管理，无单一合围道路清单），不代表真实禁摩边界。<span class="sub">例外情形以官方通告为准。</span></p>
+  </div>
+  <div class="controls">
+    <h2>图层与操作</h2>
+    <div class="toggles">
+      <label><input checked id="tglPoly" type="checkbox">禁摩多边形</label>
+      <label><input checked id="tglRoad" type="checkbox">边界道路</label>
+      <label><input checked id="tglLabel" type="checkbox">参考地标</label>
+    </div>
+    <div class="btns">
+      <button class="primary" id="btnFit">适应视野</button>
+      <button id="btnClear">清除标记</button>
+      <button id="btnCopy">复制坐标</button>
+    </div>
+  </div>
+  <div class="status" id="status">正在加载边界几何…</div>
+  <div>
+    <h2>点击地图测一测</h2>
+    <p>点击任意位置，判断该点是否落在合围范围内。</p>
+    <div class="result" id="result">尚未选点 · 点击地图后显示结果</div>
+  </div>
+  <div class="roads">
+    <h2>通告中的边界道路 / 区域</h2>
+    <p>市区快速路（内环、机场、湘家荡、嘉平等）全天禁止摩托车通行；三环线（不含）以内区域每日22:00-06:00禁止排量250mL及以上两轮摩托车通行；三环内7:00-21:00禁止正三轮摩托车、电动三轮车通行。</p>
+  </div>
+  <div class="warning">
+    <h2>精度与免责</h2>
+    <p>该市按环路/快速路管理，无单一合围道路清单。图中圆形范围为城市示意，不代表真实边界；本页的通告内容、道路清单与来源链接均已核实，可作信息参考，但不构成通行建议，以现场标志和警方最新通告为准。</p>
+  </div>
+  <div class="sources">
+    <h2>资料来源</h2>
+    <a href="https://gaj.jiaxing.gov.cn/col/col1666383/art/2026/art_fa53e90013fa46bd91db9a33f223b5f3.html" rel="noopener" target="_blank">嘉兴市关于市区部分道路实施部分两轮摩托车限行的通告</a>
+    <a href="https://www.jiaxing.gov.cn/art/2025/5/15/art_1578778_59662422.html" rel="noopener" target="_blank">补充来源</a>
+    <span style="display:block;font-size:11px;color:#92400e;margin-top:5px">边界几何：暂缺（示意范围由城市中心点生成，非路网数据）</span>
+  </div>
+</aside>
+<div class="credit">底图：腾讯地图 · GCJ-02 · 示意版 · 路网数据源恢复后将替换为真实边界</div>
+<div class="fatal" id="fatal"><div><strong>地图未能加载</strong><br>请检查网络后刷新。图层操作与坐标数据仍可正常使用。</div></div>
+<script>
+const RING_DATA = {"segments":[],"ring":[[30.7461,120.8325],[30.759471,120.83133],[30.772436,120.827856],[30.7846,120.822184],[30.795595,120.814485],[30.805085,120.804995],[30.812784,120.794],[30.818456,120.781836],[30.82193,120.768871],[30.8231,120.7555],[30.82193,120.742129],[30.818456,120.729164],[30.812784,120.717],[30.805085,120.706005],[30.795595,120.696515],[30.7846,120.688816],[30.772436,120.683144],[30.759471,120.67967],[30.7461,120.6785],[30.732729,120.67967],[30.719764,120.683144],[30.7076,120.688816],[30.696605,120.696515],[30.687115,120.706005],[30.679416,120.717],[30.673744,120.729164],[30.67027,120.742129],[30.6691,120.7555],[30.67027,120.768871],[30.673744,120.781836],[30.679416,120.794],[30.687115,120.804995],[30.696605,120.814485],[30.7076,120.822184],[30.719764,120.827856],[30.732729,120.83133]],"meta":{"points":36,"area_km2":0,"mode":"schematic","matched":0,"total":0}};
+const BAN_PATH = RING_DATA.ring;
+const ROAD_SEGMENTS = RING_DATA.segments || [];
+const LANDMARKS = [];
+const CENTER = [30.7461, 120.7555];
+const ZOOM = 11;
+const SCHEMATIC = true;
+const STATUS_TEXT = "示意版 · 路网数据源恢复后将替换为真实边界 · 供参考，非权威边界";
+let map, polygonLayer, roadLayer, roadLabelLayer, labelLayer, clickLayer, bounds, bound=false, activeRing=BAN_PATH.map(p=>[p[0],p[1]]);
+
+function setStatus(t,w){const e=document.getElementById('status');if(!e)return;e.textContent=t;e.className=w?'status warn':'status';}
+function pointInPolygon(lat,lng,path){let inside=false;for(let i=0,j=path.length-1;i<path.length;j=i++){const yi=path[i][0],xi=path[i][1],yj=path[j][0],xj=path[j][1];if(((yi>lat)!==(yj>lat))&&(lng<(xj-xi)*(lat-yi)/(yj-yi)+xi))inside=!inside;}return inside;}
+function fit(){if(map&&bounds)map.fitBounds(bounds,{padding:90});}
+function midOf(path){if(!path.length)return CENTER;let total=0,segs=[];for(let i=1;i<path.length;i++){const d=Math.hypot(path[i][0]-path[i-1][0],path[i][1]-path[i-1][1]);segs.push(d);total+=d;}let acc=0;for(let i=0;i<segs.length;i++){if(acc+segs[i]>=total/2){const t=segs[i]?(total/2-acc)/segs[i]:0;return[path[i][0]+(path[i+1][0]-path[i][0])*t,path[i][1]+(path[i+1][1]-path[i][1])*t];}acc+=segs[i];}return path[0];}
+function bindUI(){
+  if(bound)return;bound=true;
+  const panel=document.querySelector('.panel');['click','mousedown','touchstart'].forEach(ev=>panel.addEventListener(ev,e=>e.stopPropagation()));
+  document.getElementById('tglPoly').addEventListener('change',e=>{if(polygonLayer)polygonLayer.setVisible(e.target.checked);});
+  document.getElementById('tglRoad').addEventListener('change',e=>{if(roadLayer)roadLayer.setVisible(e.target.checked);if(roadLabelLayer)roadLabelLayer.setVisible(e.target.checked);});
+  document.getElementById('tglLabel').addEventListener('change',e=>{if(labelLayer)labelLayer.setVisible(e.target.checked);});
+  document.getElementById('btnFit').addEventListener('click',fit);
+  document.getElementById('btnClear').addEventListener('click',()=>{if(clickLayer)clickLayer.setGeometries([]);const b=document.getElementById('result');b.className='result';b.textContent='尚未选点 · 点击地图后显示结果';});
+  document.getElementById('btnCopy').addEventListener('click',async()=>{const t=JSON.stringify(activeRing),btn=document.getElementById('btnCopy');try{await navigator.clipboard.writeText(t);btn.textContent='已复制';setTimeout(()=>btn.textContent='复制坐标',1400);}catch(err){window.prompt('复制以下坐标：',t);}});
+}
+function drawSegments(){
+  const geoms=[],labels=[];
+  ROAD_SEGMENTS.forEach((seg,i)=>{const pts=(seg.path||[]).map(p=>[p[0],p[1]]);if(pts.length<2)return;
+    geoms.push({id:'road'+i,styleId:'road',paths:pts.map(p=>new TMap.LatLng(p[0],p[1]))});
+    const m=midOf(pts);labels.push({id:'roadlabel'+i,styleId:'roadlabel',position:new TMap.LatLng(m[0],m[1]),content:seg.name});});
+  roadLayer.setGeometries(geoms);roadLabelLayer.setGeometries(labels);
+}
+function init(){
+  bindUI();
+  if(typeof TMap==='undefined'){setStatus('地图组件未加载，图层操作仍可用但地图不显示',true);return;}
+  try{
+    const lats=BAN_PATH.map(p=>p[0]),lngs=BAN_PATH.map(p=>p[1]);
+    bounds=new TMap.LatLngBounds(new TMap.LatLng(Math.min.apply(null,lats),Math.min.apply(null,lngs)),new TMap.LatLng(Math.max.apply(null,lats),Math.max.apply(null,lngs)));
+    map=new TMap.Map('map',{center:new TMap.LatLng(CENTER[0],CENTER[1]),zoom:ZOOM,pitch:0,rotation:0});
+    polygonLayer=new TMap.MultiPolygon({id:'ban-area',map:map,styles:{ban:new TMap.PolygonStyle({color:SCHEMATIC?'rgba(214,0,110,0.03)':'rgba(214,0,110,0.16)',showBorder:true,borderColor:SCHEMATIC?'#b45c86':'#d6006e',borderWidth:SCHEMATIC?2:3})},geometries:[{id:'ban',styleId:'ban',paths:BAN_PATH.map(p=>new TMap.LatLng(p[0],p[1]))}]});
+    roadLayer=new TMap.MultiPolyline({id:'roads',map:map,styles:{road:new TMap.PolylineStyle({color:'#d6006e',width:5,borderWidth:1,borderColor:'#ffffff'})},geometries:[]});
+    roadLabelLayer=new TMap.MultiLabel({id:'roadlabels',map:map,styles:{roadlabel:new TMap.LabelStyle({color:'#a10054',size:12,offset:{x:0,y:-10},alignment:'center',verticalAlignment:'middle',strokeColor:'#ffffff',strokeWidth:4})},geometries:[]});
+    labelLayer=new TMap.MultiLabel({id:'landmarks',map:map,styles:{lm:new TMap.LabelStyle({color:'#1f2430',size:12,offset:{x:0,y:0},alignment:'center',verticalAlignment:'middle',strokeColor:'#ffffff',strokeWidth:3})},geometries:LANDMARKS.map((d,i)=>({id:'lm'+i,styleId:'lm',position:new TMap.LatLng(d[1],d[2]),content:d[0]}))});
+    clickLayer=new TMap.MultiCircle({id:'probe',map:map,styles:{dot:new TMap.CircleStyle({color:'rgba(31,36,48,0.90)',showBorder:true,borderColor:'#ffffff',borderWidth:2})},geometries:[]});
+    map.on('click',evt=>{const lat=evt.latLng.lat,lng=evt.latLng.lng;clickLayer.setGeometries([{id:'probe-1',styleId:'dot',center:new TMap.LatLng(lat,lng),radius:130}]);const inside=pointInPolygon(lat,lng,activeRing);const b=document.getElementById('result');b.className='result '+(SCHEMATIC?'':(inside?'inside':'outside'));b.innerHTML='<strong>'+(SCHEMATIC?'该点在示意范围内（示意范围不代表真实禁摩边界）':(inside?'该点位于禁摩合围范围内':'该点在禁摩合围范围外'))+'</strong><span class="coord">'+lat.toFixed(5)+', '+lng.toFixed(5)+' · '+(SCHEMATIC?'示意范围，不可作为执法或通行依据':'依据道路合围线，仅供参考')+'</span>';});
+    drawSegments();fit();setStatus(STATUS_TEXT,false);
+  }catch(err){setStatus('地图初始化异常，图层操作仍可用；请刷新重试',true);}
+}
+if(document.readyState==='complete')init();else window.addEventListener('load',init);
+</script>
+</body>
+</html>
