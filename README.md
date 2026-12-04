@@ -7,7 +7,7 @@ provincial-level administrative region (31 regions covered). Each city is a stan
 **Live site**: https://kwuaint.github.io/china-motorcycle-ban-map/
 
 - Index: `index.html`
-- City pages: `beijing.html`, `shanghai.html`, `changsha.html`, …
+- City pages: `cities/beijing.html`, `cities/shanghai.html`, `cities/changsha.html`, …
 
 ## Current release status: schematic
 
@@ -62,6 +62,9 @@ Basemap: Tencent Maps (GCJ-02). Real boundary geometry: OpenStreetMap contributo
 
 ```
 index.html          Index grouped by provincial-level region
-<city>.html         55 city pages, pinyin file names
+cities/             55 city pages, pinyin file names
+  beijing.html
+  changsha.html
+  …
 README.md
 ```
