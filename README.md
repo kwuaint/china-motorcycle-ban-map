@@ -14,8 +14,8 @@ provincial-level administrative region (31 regions covered). Each city is a stan
 | Item | Status |
 | --- | --- |
 | Notices, regulations, road lists, official source links | Verified city by city |
-| Real, geometry-derived boundary polygons | **11 cities** (see table below) |
-| Schematic boundary polygons | **37 cities** — a city-sized ring, clearly labelled, not the real boundary |
+| Real, geometry-derived boundary polygons | **12 cities** (see table below) |
+| Schematic boundary polygons | **36 cities** — a city-sized ring, clearly labelled, not the real boundary |
 | 7 cities with no enclosing zone | Notice-only pages, **no polygon and no point-in-area test** |
 
 Cities whose boundary is now traced on the real OpenStreetMap road network:
@@ -33,6 +33,7 @@ Cities whose boundary is now traced on the real OpenStreetMap road network:
 | Shenzhen | `cities/shenzhen.html` | 1935 km² | Union of 9 districts + Dapeng New Area, clipped to land by the coastline |
 | Shanghai | `cities/shanghai.html` | 288 km² | Central 7 districts (the 沪C restriction area), district borders |
 | Guangzhou | `cities/guangzhou.html` | 519 km² | 18 northern boundary roads checked segment by segment; east/south/west sides are district borders (Huangpu–Zengcheng, Haizhu/Huangpu–Panyu, Liwan/Baiyun–Foshan) |
+| Wuhan | `cities/wuhan.html` | 522 km² | 3rd Ring Road taken from its OSM route relation, one carriageway traced; river-crossing bridges included |
 
 Three cities need a note on representation:
 
@@ -49,9 +50,10 @@ Three cities need a note on representation:
 **Why the rest are still schematic**: a real boundary needs the listed roads to form a *closed* loop in
 OpenStreetMap. Many notices only name the roads where riding is banned (not a closed perimeter), several
 listed roads do not exist under that name in OSM, and some ring roads change names at bridges and tunnels
-(e.g. Wuhan's 3rd Ring Road across the Yangtze), leaving kilometre-scale gaps. Closing those gaps with a
-straight line would be shape-fitting, which this project explicitly avoids, so those cities stay schematic
-until each boundary road set is checked by hand. Schematic pages are labelled
+which can leave kilometre-scale gaps. Closing those gaps with a straight line would be shape-fitting,
+which this project explicitly avoids, so those cities stay schematic until each boundary road set is
+checked by hand. Wuhan was resolved by using the OSM route relation, which carries the river-crossing
+bridges under their own names. Schematic pages are labelled
 "schematic extent · not a real boundary" and must not be used for enforcement or navigation.
 
 ## Coverage by boundary type
