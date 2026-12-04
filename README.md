@@ -14,9 +14,9 @@ provincial-level administrative region (31 regions covered). Each city is a stan
 | Item | Status |
 | --- | --- |
 | Notices, regulations, road lists, official source links | Verified city by city |
-| Real road-derived boundary polygons | **7 cities** (see table below) |
-| Schematic boundary polygons | **42 cities** — a city-sized ring, clearly labelled, not the real boundary |
-| 6 cities with no current ban | Notice-only pages, **no polygon and no point-in-area test** |
+| Real, geometry-derived boundary polygons | **10 cities** (see table below) |
+| Schematic boundary polygons | **38 cities** — a city-sized ring, clearly labelled, not the real boundary |
+| 7 cities with no enclosing zone | Notice-only pages, **no polygon and no point-in-area test** |
 
 Cities whose boundary is now traced on the real OpenStreetMap road network:
 
@@ -29,6 +29,17 @@ Cities whose boundary is now traced on the real OpenStreetMap road network:
 | Changzhou | `cities/changzhou.html` | 85 km² | Flood-fill enclosure, boundary snapped to the ring roads |
 | Yangzhou | `cities/yangzhou.html` | 23 km² | Flood-fill enclosure, boundary snapped to the ring roads |
 | Changsha | `cities/changsha.html` | 243 km² | 19 boundary roads traced and checked one by one |
+| Tianjin | `cities/tianjin.html` | 430 km² | Outer Ring Road taken from its OSM route relation; interior enclosed |
+| Shenzhen | `cities/shenzhen.html` | 1935 km² | Union of 9 districts + Dapeng New Area, clipped to land by the coastline |
+| Shanghai | `cities/shanghai.html` | 288 km² | Central 7 districts (the 沪C restriction area), district borders |
+
+Two cities need a note on representation:
+
+- **Chongqing** (`cities/chongqing.html`, 说明页) has no city-wide enclosed ban zone: motorcycles are
+  banned from expressways and the Inner Ring Expressway, plus a few road/time-specific restrictions.
+  Drawing a closed polygon would be misleading, so the page lists the restricted roads instead.
+- **Shanghai** restricts by plate class. The polygon shown is the **沪C plate area** (central 7 districts);
+  the 三纵三横 main-road ban for 沪A/沪B and the wider non-local plate area differ and are described in text.
 
 **Why the rest are still schematic**: a real boundary needs the listed roads to form a *closed* loop in
 OpenStreetMap. Many notices only name the roads where riding is banned (not a closed perimeter), several
@@ -46,6 +57,7 @@ until each boundary road set is checked by hand. Schematic pages are labelled
 | Ring road / expressway `ring_road` | 17 | Defined by ring roads or expressways (e.g. Beijing rings, Tianjin outer ring) |
 | Entire administrative area `admin_area` | 8 | Ban covers the whole district (e.g. Shenzhen, Hangzhou, Xiamen Island) |
 | No ban / lifted `none` | 6 | No enclosing zone or already repealed (Taiyuan, Hohhot, Lhasa, Lanzhou, Yinchuan, Weifang) |
+| No enclosing zone, road/time-based `none` | 1 | Chongqing: expressway and Inner Ring Expressway ban only |
 
 > Dalian (`dalian.html`) is classified as **restricted**, not lifted: under the 2025-04-21 notice local
 > plates may use most roads except 32 expressways, tunnels and viaducts, while **non-local plates are
