@@ -1,60 +1,65 @@
-# 全国主要城市禁摩区域地图 (China Motorcycle Ban Zone Maps)
+# China Motorcycle Ban Map
 
-55 个城市（一线 4 + 新一线 16 + 二线 27 + 其他省会 6）的摩托车禁行 / 限行区域可视化，
-每个城市一个独立 HTML 页面（英文文件名、中文界面），可直接打开或在 GitHub Pages 浏览。
+Interactive maps of motorcycle restriction zones in **55 major Chinese cities**, grouped by
+provincial-level administrative region (31 regions covered). Each city is a standalone HTML page
+(English file name, Chinese interface), openable directly or via GitHub Pages.
 
-- 汇总入口：`index.html`
-- 单城页面：`beijing.html`、`shanghai.html`、`changsha.html` …
+- Index: `index.html`
+- City pages: `beijing.html`, `shanghai.html`, `changsha.html`, …
 
-## 当前版本状态：示意版
+## Current release status: schematic
 
-| 项目 | 状态 |
+| Item | Status |
 | --- | --- |
-| 各城通告 / 法规、道路清单、官方来源链接 | 已逐城核实 |
-| 地图上的闭合边界范围 | **示意版：城市示意圈，不是真实禁摩边界** |
-| 长沙（`changsha.html`） | 真实边界：19 条通告道路逐条人工核对 |
-| 已解禁 / 无禁摩 6 城 | 政策说明页，**不绘制任何范围**、不提供点选判定 |
+| Notices, regulations, road lists, official source links | Verified city by city |
+| Closed boundary polygons on the map | **Schematic: a city-sized ring, not the real ban boundary** |
+| Changsha (`changsha.html`) | Real boundary: 19 boundary roads traced and checked one by one |
+| 6 cities with no current ban | Notice-only pages, **no polygon and no point-in-area test** |
 
-**为什么是示意版**：边界需要「通告道路名 → OpenStreetMap 真实路网 → 按路口逐条直连成环」。
-写作时 OpenStreetMap 的公共查询服务（Overpass）全球性故障（所有镜像报 `osm3s_osm_base` 缺失），
-无法批量获取中国城市路网几何，因此除长沙外暂以城市示意圈代替，页面内已明确标注
-「示意范围 · 非真实边界」，不作为通行或执法依据。
+**Why schematic**: a real boundary requires "road names from the official notice → real road network
+from OpenStreetMap → connect at intersections into a closed ring". While this set was produced, the
+public Overpass API was globally failing (every mirror reported a missing `osm3s_osm_base` database),
+so real road geometry could not be fetched in bulk. Every affected page is explicitly labelled
+"schematic extent · not a real boundary" and must not be used for enforcement or navigation.
 
-数据源恢复后，将按同一套方法逐城替换为真实边界，替换脚本见仓库外的本地生成器（`build_all.py`）。
+When the data source recovers, each city will be replaced with its real boundary using the same
+pipeline (the generator lives outside this repo: `build_all.py`).
 
-## 城市分类
+## Coverage by boundary type
 
-| 边界类型 | 数量 | 说明 |
+| Boundary type | Count | Notes |
 | --- | --- | --- |
-| 通告道路合围 `road_list` | 24 | 通告明确列出合围边界道路，可逐条描线成面 |
-| 环路 / 快速路 `ring_road` | 17 | 按环路、快速路或主路划定（如北京环路、天津外环） |
-| 行政区全域 `admin_area` | 8 | 按行政区全域禁行（如深圳、杭州、厦门岛内） |
-| 已解禁 / 无禁摩 `none` | 6 | 无禁摩合围区或已废止（如太原、呼和浩特、拉萨、兰州、银川、潍坊） |
+| Road-list enclosure `road_list` | 24 | The notice names the enclosing roads, so they can be traced |
+| Ring road / expressway `ring_road` | 17 | Defined by ring roads or expressways (e.g. Beijing rings, Tianjin outer ring) |
+| Entire administrative area `admin_area` | 8 | Ban covers the whole district (e.g. Shenzhen, Hangzhou, Xiamen Island) |
+| No ban / lifted `none` | 6 | No enclosing zone or already repealed (Taiyuan, Hohhot, Lhasa, Lanzhou, Yinchuan, Weifang) |
 
-> 大连（`dalian.html`）归入限行：2025-04-21 通告下本地号牌除部分快速路、隧道、高架外基本可通行，
-> 但**外地号牌全天禁止在中山、西岗、沙河口、甘井子（含高新区）通行**，故不按“已解禁”处理；
-> 2026-11 公布的《核心区部分区域限行通告（征求意见稿）》尚未生效。
+> Dalian (`dalian.html`) is classified as **restricted**, not lifted: under the 2025-04-21 notice local
+> plates may use most roads except 32 expressways, tunnels and viaducts, while **non-local plates are
+> banned around the clock in Zhongshan, Xigang, Shahekou and Ganjingzi (including the Hi-Tech Zone)**.
+> The November 2026 draft core-area restriction notice has not taken effect.
 
-## 页面能力
+## Page features
 
-- 腾讯地图 GL JS 底图（GCJ-02），公开 key，无需登录
-- 禁摩范围面、边界道路线、道路名标注、参考地标，图层可分别开关
-- 点击地图任意点，判断该点是否落在合围范围内
-- 适应视野、清除标记、一键复制边界坐标
-- 面板内展示通告全名、边界道路清单、例外情形、资料来源链接
+- Tencent Map GL JS basemap (GCJ-02), public key, no login required
+- Ban polygon, boundary road lines, road-name labels, reference landmarks — each layer can be toggled
+- Click anywhere on the map to test whether the point falls inside the enclosed zone
+- Fit view, clear markers, copy boundary coordinates
+- Panel shows the full notice title, boundary road list, exceptions and source links
 
-## 免责声明
+## Disclaimer
 
-本项目为技术性重建，非官方发布。自动化匹配未经逐路口人工核对，可能存在道路同名异地、
-路段缺失、通告时效变化等偏差。所有内容不具法定效力，通行请以现场交通标志和当地公安
-交管部门最新通告为准。
+This is a technical reconstruction, not an official publication. Automated matching has not been
+checked intersection by intersection; same-name roads in other cities, missing segments and changes
+to the notice over time are all possible. Nothing here has legal effect — always follow on-site signs
+and the latest notice from the local traffic police.
 
-底图：腾讯地图（GCJ-02）。真实边界几何：OpenStreetMap 贡献者（ODbL）。
+Basemap: Tencent Maps (GCJ-02). Real boundary geometry: OpenStreetMap contributors (ODbL).
 
-## 目录结构
+## Repository layout
 
 ```
-index.html          汇总索引（按城市层级分组）
-<city>.html         55 个城市页面，英文拼音文件名
+index.html          Index grouped by provincial-level region
+<city>.html         55 city pages, pinyin file names
 README.md
 ```

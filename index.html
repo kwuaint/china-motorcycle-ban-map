@@ -9,7 +9,7 @@ h1{margin:0 0 8px;font-size:26px}p{margin:0;color:#6b7280;font-size:13px;line-he
 .stats{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:26px}
 .stat{background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:12px 18px;font-size:12px;color:#6b7280}
 .stat b{font-size:20px;display:block;color:#d6006e}
-h2{font-size:14px;margin:26px 0 12px;display:flex;align-items:center;gap:8px}
+h2{font-size:14px;margin:26px 0 12px;display:flex;align-items:center;gap:8px;padding-bottom:6px;border-bottom:1px solid #e5e7eb}
 h2 .cnt{font-size:11px;font-weight:400;color:#9ca3af;background:#eef1f5;border-radius:999px;padding:2px 8px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(196px,1fr));gap:12px}
 a.card{display:flex;flex-direction:column;gap:6px;background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:13px 15px;text-decoration:none;color:inherit;transition:.15s}
@@ -22,70 +22,72 @@ a.card:hover{border-color:#d6006e;box-shadow:0 6px 18px rgba(214,0,110,.1);trans
 .meta{font-size:11px;color:#6b7280}.meta b.ok{color:#0f766e}.meta b.free{color:#b45309}
 .note{margin-top:28px;background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:14px 16px;font-size:12px;line-height:1.9;color:#78350f}
 .note b{color:#92400e}
+@media (max-width:560px){.grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}header{padding:20px 16px}.wrap{padding:16px}}
 </style></head><body>
 <header><h1>全国主要城市禁摩区域地图</h1>
-<p>覆盖一线、新一线、二线城市及主要省会城市，共 55 城。每城为独立页面（英文文件名、中文界面），点击卡片查看。</p></header>
+<p>按省级行政区分组，覆盖 31 个省级行政区、55 个城市。每城为独立页面（英文文件名、中文界面），点击卡片查看。</p></header>
 <div class="wrap">
 <div class="stats">
+<div class="stat"><b>31</b>省级行政区</div>
 <div class="stat"><b>55</b>城市总数</div>
 <div class="stat"><b>49</b>现行禁摩 / 限行</div>
 <div class="stat"><b>6</b>已解禁 / 无禁摩区</div>
 <div class="stat"><b>1</b>已用真实路网边界</div>
 </div>
-<h2>一线城市 <span class="cnt">4</span></h2><div class="grid"><a class="card" href="beijing.html"><span class="city">北京<i class="ver schem">示意版</i></span><span class="meta">环路 / 快速路 · <b class="ok">禁摩 / 限行</b></span></a>
-<a class="card" href="shanghai.html"><span class="city">上海<i class="ver schem">示意版</i></span><span class="meta">通告道路合围 · <b class="ok">禁摩 / 限行</b></span></a>
-<a class="card" href="guangzhou.html"><span class="city">广州<i class="ver schem">示意版</i></span><span class="meta">通告道路合围 · <b class="ok">禁摩 / 限行</b></span></a>
-<a class="card" href="shenzhen.html"><span class="city">深圳<i class="ver schem">示意版</i></span><span class="meta">行政区全域 · <b class="ok">禁摩 / 限行</b></span></a></div>
-<h2>新一线城市 <span class="cnt">16</span></h2><div class="grid"><a class="card" href="chengdu.html"><span class="city">成都<i class="ver schem">示意版</i></span><span class="meta">环路 / 快速路 · <b class="ok">禁摩 / 限行</b></span></a>
-<a class="card" href="hangzhou.html"><span class="city">杭州<i class="ver schem">示意版</i></span><span class="meta">行政区全域 · <b class="ok">禁摩 / 限行</b></span></a>
-<a class="card" href="chongqing.html"><span class="city">重庆<i class="ver schem">示意版</i></span><span class="meta">环路 / 快速路 · <b class="ok">禁摩 / 限行</b></span></a>
-<a class="card" href="wuhan.html"><span class="city">武汉<i class="ver schem">示意版</i></span><span class="meta">环路 / 快速路 · <b class="ok">禁摩 / 限行</b></span></a>
-<a class="card" href="xian.html"><span class="city">西安<i class="ver schem">示意版</i></span><span class="meta">通告道路合围 · <b class="ok">禁摩 / 限行</b></span></a>
+<h2>北京市 <span class="cnt">1 城</span></h2><div class="grid"><a class="card" href="beijing.html"><span class="city">北京<i class="ver schem">示意版</i></span><span class="meta">环路 / 快速路 · <b class="ok">禁摩 / 限行</b></span></a></div>
+<h2>上海市 <span class="cnt">1 城</span></h2><div class="grid"><a class="card" href="shanghai.html"><span class="city">上海<i class="ver schem">示意版</i></span><span class="meta">通告道路合围 · <b class="ok">禁摩 / 限行</b></span></a></div>
+<h2>天津市 <span class="cnt">1 城</span></h2><div class="grid"><a class="card" href="tianjin.html"><span class="city">天津<i class="ver schem">示意版</i></span><span class="meta">环路 / 快速路 · <b class="ok">禁摩 / 限行</b></span></a></div>
+<h2>重庆市 <span class="cnt">1 城</span></h2><div class="grid"><a class="card" href="chongqing.html"><span class="city">重庆<i class="ver schem">示意版</i></span><span class="meta">环路 / 快速路 · <b class="ok">禁摩 / 限行</b></span></a></div>
+<h2>河北省 <span class="cnt">1 城</span></h2><div class="grid"><a class="card" href="shijiazhuang.html"><span class="city">石家庄<i class="ver schem">示意版</i></span><span class="meta">环路 / 快速路 · <b class="ok">禁摩 / 限行</b></span></a></div>
+<h2>山西省 <span class="cnt">1 城</span></h2><div class="grid"><a class="card" href="taiyuan.html"><span class="city">太原<i class="ver free">说明页</i></span><span class="meta">无禁摩 / 已解禁 · <b class="free">已解禁 / 无</b></span></a></div>
+<h2>内蒙古自治区 <span class="cnt">1 城</span></h2><div class="grid"><a class="card" href="huhehaote.html"><span class="city">呼和浩特<i class="ver free">说明页</i></span><span class="meta">无禁摩 / 已解禁 · <b class="free">已解禁 / 无</b></span></a></div>
+<h2>辽宁省 <span class="cnt">2 城</span></h2><div class="grid"><a class="card" href="shenyang.html"><span class="city">沈阳<i class="ver schem">示意版</i></span><span class="meta">环路 / 快速路 · <b class="ok">禁摩 / 限行</b></span></a>
+<a class="card" href="dalian.html"><span class="city">大连<i class="ver schem">示意版</i></span><span class="meta">通告道路合围 · <b class="ok">禁摩 / 限行</b></span></a></div>
+<h2>吉林省 <span class="cnt">1 城</span></h2><div class="grid"><a class="card" href="changchun.html"><span class="city">长春<i class="ver schem">示意版</i></span><span class="meta">通告道路合围 · <b class="ok">禁摩 / 限行</b></span></a></div>
+<h2>黑龙江省 <span class="cnt">1 城</span></h2><div class="grid"><a class="card" href="haerbin.html"><span class="city">哈尔滨<i class="ver schem">示意版</i></span><span class="meta">环路 / 快速路 · <b class="ok">禁摩 / 限行</b></span></a></div>
+<h2>江苏省 <span class="cnt">7 城</span></h2><div class="grid"><a class="card" href="nanjing.html"><span class="city">南京<i class="ver schem">示意版</i></span><span class="meta">环路 / 快速路 · <b class="ok">禁摩 / 限行</b></span></a>
 <a class="card" href="suzhou.html"><span class="city">苏州<i class="ver schem">示意版</i></span><span class="meta">通告道路合围 · <b class="ok">禁摩 / 限行</b></span></a>
-<a class="card" href="nanjing.html"><span class="city">南京<i class="ver schem">示意版</i></span><span class="meta">环路 / 快速路 · <b class="ok">禁摩 / 限行</b></span></a>
-<a class="card" href="tianjin.html"><span class="city">天津<i class="ver schem">示意版</i></span><span class="meta">环路 / 快速路 · <b class="ok">禁摩 / 限行</b></span></a>
-<a class="card" href="zhengzhou.html"><span class="city">郑州<i class="ver schem">示意版</i></span><span class="meta">行政区全域 · <b class="ok">禁摩 / 限行</b></span></a>
-<a class="card" href="changsha.html"><span class="city">长沙<i class="ver real">真实边界</i></span><span class="meta">通告道路合围 · <b class="ok">禁摩 / 限行</b></span></a>
-<a class="card" href="dongguan.html"><span class="city">东莞<i class="ver schem">示意版</i></span><span class="meta">通告道路合围 · <b class="ok">禁摩 / 限行</b></span></a>
-<a class="card" href="ningbo.html"><span class="city">宁波<i class="ver schem">示意版</i></span><span class="meta">通告道路合围 · <b class="ok">禁摩 / 限行</b></span></a>
-<a class="card" href="foshan.html"><span class="city">佛山<i class="ver schem">示意版</i></span><span class="meta">行政区全域 · <b class="ok">禁摩 / 限行</b></span></a>
-<a class="card" href="hefei.html"><span class="city">合肥<i class="ver schem">示意版</i></span><span class="meta">环路 / 快速路 · <b class="ok">禁摩 / 限行</b></span></a>
-<a class="card" href="qingdao.html"><span class="city">青岛<i class="ver schem">示意版</i></span><span class="meta">通告道路合围 · <b class="ok">禁摩 / 限行</b></span></a>
-<a class="card" href="kunming.html"><span class="city">昆明<i class="ver schem">示意版</i></span><span class="meta">行政区全域 · <b class="ok">禁摩 / 限行</b></span></a></div>
-<h2>二线城市 <span class="cnt">27</span></h2><div class="grid"><a class="card" href="jinan.html"><span class="city">济南<i class="ver schem">示意版</i></span><span class="meta">环路 / 快速路 · <b class="ok">禁摩 / 限行</b></span></a>
 <a class="card" href="wuxi.html"><span class="city">无锡<i class="ver schem">示意版</i></span><span class="meta">通告道路合围 · <b class="ok">禁摩 / 限行</b></span></a>
-<a class="card" href="xiamen.html"><span class="city">厦门<i class="ver schem">示意版</i></span><span class="meta">行政区全域 · <b class="ok">禁摩 / 限行</b></span></a>
-<a class="card" href="fuzhou.html"><span class="city">福州<i class="ver schem">示意版</i></span><span class="meta">环路 / 快速路 · <b class="ok">禁摩 / 限行</b></span></a>
-<a class="card" href="wenzhou.html"><span class="city">温州<i class="ver schem">示意版</i></span><span class="meta">通告道路合围 · <b class="ok">禁摩 / 限行</b></span></a>
-<a class="card" href="jinhua.html"><span class="city">金华<i class="ver schem">示意版</i></span><span class="meta">通告道路合围 · <b class="ok">禁摩 / 限行</b></span></a>
-<a class="card" href="haerbin.html"><span class="city">哈尔滨<i class="ver schem">示意版</i></span><span class="meta">环路 / 快速路 · <b class="ok">禁摩 / 限行</b></span></a>
-<a class="card" href="dalian.html"><span class="city">大连<i class="ver schem">示意版</i></span><span class="meta">通告道路合围 · <b class="ok">禁摩 / 限行</b></span></a>
-<a class="card" href="guiyang.html"><span class="city">贵阳<i class="ver schem">示意版</i></span><span class="meta">通告道路合围 · <b class="ok">禁摩 / 限行</b></span></a>
-<a class="card" href="nanning.html"><span class="city">南宁<i class="ver schem">示意版</i></span><span class="meta">环路 / 快速路 · <b class="ok">禁摩 / 限行</b></span></a>
-<a class="card" href="quanzhou.html"><span class="city">泉州<i class="ver schem">示意版</i></span><span class="meta">通告道路合围 · <b class="ok">禁摩 / 限行</b></span></a>
-<a class="card" href="shijiazhuang.html"><span class="city">石家庄<i class="ver schem">示意版</i></span><span class="meta">环路 / 快速路 · <b class="ok">禁摩 / 限行</b></span></a>
-<a class="card" href="changchun.html"><span class="city">长春<i class="ver schem">示意版</i></span><span class="meta">通告道路合围 · <b class="ok">禁摩 / 限行</b></span></a>
-<a class="card" href="nanchang.html"><span class="city">南昌<i class="ver schem">示意版</i></span><span class="meta">通告道路合围 · <b class="ok">禁摩 / 限行</b></span></a>
-<a class="card" href="huizhou.html"><span class="city">惠州<i class="ver schem">示意版</i></span><span class="meta">通告道路合围 · <b class="ok">禁摩 / 限行</b></span></a>
 <a class="card" href="changzhou.html"><span class="city">常州<i class="ver schem">示意版</i></span><span class="meta">通告道路合围 · <b class="ok">禁摩 / 限行</b></span></a>
-<a class="card" href="jiaxing.html"><span class="city">嘉兴<i class="ver schem">示意版</i></span><span class="meta">环路 / 快速路 · <b class="ok">禁摩 / 限行</b></span></a>
-<a class="card" href="xuzhou.html"><span class="city">徐州<i class="ver schem">示意版</i></span><span class="meta">环路 / 快速路 · <b class="ok">禁摩 / 限行</b></span></a>
 <a class="card" href="nantong.html"><span class="city">南通<i class="ver schem">示意版</i></span><span class="meta">通告道路合围 · <b class="ok">禁摩 / 限行</b></span></a>
-<a class="card" href="taiyuan.html"><span class="city">太原<i class="ver free">说明页</i></span><span class="meta">无禁摩 / 已解禁 · <b class="free">已解禁 / 无</b></span></a>
+<a class="card" href="xuzhou.html"><span class="city">徐州<i class="ver schem">示意版</i></span><span class="meta">环路 / 快速路 · <b class="ok">禁摩 / 限行</b></span></a>
+<a class="card" href="yangzhou.html"><span class="city">扬州<i class="ver schem">示意版</i></span><span class="meta">通告道路合围 · <b class="ok">禁摩 / 限行</b></span></a></div>
+<h2>浙江省 <span class="cnt">7 城</span></h2><div class="grid"><a class="card" href="hangzhou.html"><span class="city">杭州<i class="ver schem">示意版</i></span><span class="meta">行政区全域 · <b class="ok">禁摩 / 限行</b></span></a>
+<a class="card" href="ningbo.html"><span class="city">宁波<i class="ver schem">示意版</i></span><span class="meta">通告道路合围 · <b class="ok">禁摩 / 限行</b></span></a>
+<a class="card" href="wenzhou.html"><span class="city">温州<i class="ver schem">示意版</i></span><span class="meta">通告道路合围 · <b class="ok">禁摩 / 限行</b></span></a>
+<a class="card" href="jiaxing.html"><span class="city">嘉兴<i class="ver schem">示意版</i></span><span class="meta">环路 / 快速路 · <b class="ok">禁摩 / 限行</b></span></a>
+<a class="card" href="shaoxing.html"><span class="city">绍兴<i class="ver schem">示意版</i></span><span class="meta">环路 / 快速路 · <b class="ok">禁摩 / 限行</b></span></a>
+<a class="card" href="jinhua.html"><span class="city">金华<i class="ver schem">示意版</i></span><span class="meta">通告道路合围 · <b class="ok">禁摩 / 限行</b></span></a>
+<a class="card" href="taizhou.html"><span class="city">台州<i class="ver schem">示意版</i></span><span class="meta">通告道路合围 · <b class="ok">禁摩 / 限行</b></span></a></div>
+<h2>安徽省 <span class="cnt">1 城</span></h2><div class="grid"><a class="card" href="hefei.html"><span class="city">合肥<i class="ver schem">示意版</i></span><span class="meta">环路 / 快速路 · <b class="ok">禁摩 / 限行</b></span></a></div>
+<h2>福建省 <span class="cnt">3 城</span></h2><div class="grid"><a class="card" href="fuzhou.html"><span class="city">福州<i class="ver schem">示意版</i></span><span class="meta">环路 / 快速路 · <b class="ok">禁摩 / 限行</b></span></a>
+<a class="card" href="xiamen.html"><span class="city">厦门<i class="ver schem">示意版</i></span><span class="meta">行政区全域 · <b class="ok">禁摩 / 限行</b></span></a>
+<a class="card" href="quanzhou.html"><span class="city">泉州<i class="ver schem">示意版</i></span><span class="meta">通告道路合围 · <b class="ok">禁摩 / 限行</b></span></a></div>
+<h2>江西省 <span class="cnt">1 城</span></h2><div class="grid"><a class="card" href="nanchang.html"><span class="city">南昌<i class="ver schem">示意版</i></span><span class="meta">通告道路合围 · <b class="ok">禁摩 / 限行</b></span></a></div>
+<h2>山东省 <span class="cnt">4 城</span></h2><div class="grid"><a class="card" href="jinan.html"><span class="city">济南<i class="ver schem">示意版</i></span><span class="meta">环路 / 快速路 · <b class="ok">禁摩 / 限行</b></span></a>
+<a class="card" href="qingdao.html"><span class="city">青岛<i class="ver schem">示意版</i></span><span class="meta">通告道路合围 · <b class="ok">禁摩 / 限行</b></span></a>
+<a class="card" href="yantai.html"><span class="city">烟台<i class="ver schem">示意版</i></span><span class="meta">通告道路合围 · <b class="ok">禁摩 / 限行</b></span></a>
+<a class="card" href="weifang.html"><span class="city">潍坊<i class="ver free">说明页</i></span><span class="meta">无禁摩 / 已解禁 · <b class="free">已解禁 / 无</b></span></a></div>
+<h2>河南省 <span class="cnt">1 城</span></h2><div class="grid"><a class="card" href="zhengzhou.html"><span class="city">郑州<i class="ver schem">示意版</i></span><span class="meta">行政区全域 · <b class="ok">禁摩 / 限行</b></span></a></div>
+<h2>湖北省 <span class="cnt">1 城</span></h2><div class="grid"><a class="card" href="wuhan.html"><span class="city">武汉<i class="ver schem">示意版</i></span><span class="meta">环路 / 快速路 · <b class="ok">禁摩 / 限行</b></span></a></div>
+<h2>湖南省 <span class="cnt">1 城</span></h2><div class="grid"><a class="card" href="changsha.html"><span class="city">长沙<i class="ver real">真实边界</i></span><span class="meta">通告道路合围 · <b class="ok">禁摩 / 限行</b></span></a></div>
+<h2>广东省 <span class="cnt">7 城</span></h2><div class="grid"><a class="card" href="guangzhou.html"><span class="city">广州<i class="ver schem">示意版</i></span><span class="meta">通告道路合围 · <b class="ok">禁摩 / 限行</b></span></a>
+<a class="card" href="shenzhen.html"><span class="city">深圳<i class="ver schem">示意版</i></span><span class="meta">行政区全域 · <b class="ok">禁摩 / 限行</b></span></a>
+<a class="card" href="dongguan.html"><span class="city">东莞<i class="ver schem">示意版</i></span><span class="meta">通告道路合围 · <b class="ok">禁摩 / 限行</b></span></a>
+<a class="card" href="foshan.html"><span class="city">佛山<i class="ver schem">示意版</i></span><span class="meta">行政区全域 · <b class="ok">禁摩 / 限行</b></span></a>
 <a class="card" href="zhuhai.html"><span class="city">珠海<i class="ver schem">示意版</i></span><span class="meta">行政区全域 · <b class="ok">禁摩 / 限行</b></span></a>
 <a class="card" href="zhongshan.html"><span class="city">中山<i class="ver schem">示意版</i></span><span class="meta">行政区全域 · <b class="ok">禁摩 / 限行</b></span></a>
-<a class="card" href="weifang.html"><span class="city">潍坊<i class="ver free">说明页</i></span><span class="meta">无禁摩 / 已解禁 · <b class="free">已解禁 / 无</b></span></a>
-<a class="card" href="yantai.html"><span class="city">烟台<i class="ver schem">示意版</i></span><span class="meta">通告道路合围 · <b class="ok">禁摩 / 限行</b></span></a>
-<a class="card" href="shaoxing.html"><span class="city">绍兴<i class="ver schem">示意版</i></span><span class="meta">环路 / 快速路 · <b class="ok">禁摩 / 限行</b></span></a>
-<a class="card" href="taizhou.html"><span class="city">台州<i class="ver schem">示意版</i></span><span class="meta">通告道路合围 · <b class="ok">禁摩 / 限行</b></span></a>
-<a class="card" href="wulumuqi.html"><span class="city">乌鲁木齐<i class="ver schem">示意版</i></span><span class="meta">环路 / 快速路 · <b class="ok">禁摩 / 限行</b></span></a></div>
-<h2>其他省会城市 <span class="cnt">6</span></h2><div class="grid"><a class="card" href="haikou.html"><span class="city">海口<i class="ver schem">示意版</i></span><span class="meta">通告道路合围 · <b class="ok">禁摩 / 限行</b></span></a>
-<a class="card" href="lasa.html"><span class="city">拉萨<i class="ver free">说明页</i></span><span class="meta">无禁摩 / 已解禁 · <b class="free">已解禁 / 无</b></span></a>
-<a class="card" href="lanzhou.html"><span class="city">兰州<i class="ver free">说明页</i></span><span class="meta">无禁摩 / 已解禁 · <b class="free">已解禁 / 无</b></span></a>
-<a class="card" href="xining.html"><span class="city">西宁<i class="ver schem">示意版</i></span><span class="meta">通告道路合围 · <b class="ok">禁摩 / 限行</b></span></a>
-<a class="card" href="yinchuan.html"><span class="city">银川<i class="ver free">说明页</i></span><span class="meta">无禁摩 / 已解禁 · <b class="free">已解禁 / 无</b></span></a>
-<a class="card" href="huhehaote.html"><span class="city">呼和浩特<i class="ver free">说明页</i></span><span class="meta">无禁摩 / 已解禁 · <b class="free">已解禁 / 无</b></span></a></div>
-<h2>其他 <span class="cnt">2</span></h2><div class="grid"><a class="card" href="yangzhou.html"><span class="city">扬州<i class="ver schem">示意版</i></span><span class="meta">通告道路合围 · <b class="ok">禁摩 / 限行</b></span></a>
-<a class="card" href="shenyang.html"><span class="city">沈阳<i class="ver schem">示意版</i></span><span class="meta">环路 / 快速路 · <b class="ok">禁摩 / 限行</b></span></a></div>
+<a class="card" href="huizhou.html"><span class="city">惠州<i class="ver schem">示意版</i></span><span class="meta">通告道路合围 · <b class="ok">禁摩 / 限行</b></span></a></div>
+<h2>广西壮族自治区 <span class="cnt">1 城</span></h2><div class="grid"><a class="card" href="nanning.html"><span class="city">南宁<i class="ver schem">示意版</i></span><span class="meta">环路 / 快速路 · <b class="ok">禁摩 / 限行</b></span></a></div>
+<h2>海南省 <span class="cnt">1 城</span></h2><div class="grid"><a class="card" href="haikou.html"><span class="city">海口<i class="ver schem">示意版</i></span><span class="meta">通告道路合围 · <b class="ok">禁摩 / 限行</b></span></a></div>
+<h2>四川省 <span class="cnt">1 城</span></h2><div class="grid"><a class="card" href="chengdu.html"><span class="city">成都<i class="ver schem">示意版</i></span><span class="meta">环路 / 快速路 · <b class="ok">禁摩 / 限行</b></span></a></div>
+<h2>贵州省 <span class="cnt">1 城</span></h2><div class="grid"><a class="card" href="guiyang.html"><span class="city">贵阳<i class="ver schem">示意版</i></span><span class="meta">通告道路合围 · <b class="ok">禁摩 / 限行</b></span></a></div>
+<h2>云南省 <span class="cnt">1 城</span></h2><div class="grid"><a class="card" href="kunming.html"><span class="city">昆明<i class="ver schem">示意版</i></span><span class="meta">行政区全域 · <b class="ok">禁摩 / 限行</b></span></a></div>
+<h2>西藏自治区 <span class="cnt">1 城</span></h2><div class="grid"><a class="card" href="lasa.html"><span class="city">拉萨<i class="ver free">说明页</i></span><span class="meta">无禁摩 / 已解禁 · <b class="free">已解禁 / 无</b></span></a></div>
+<h2>陕西省 <span class="cnt">1 城</span></h2><div class="grid"><a class="card" href="xian.html"><span class="city">西安<i class="ver schem">示意版</i></span><span class="meta">通告道路合围 · <b class="ok">禁摩 / 限行</b></span></a></div>
+<h2>甘肃省 <span class="cnt">1 城</span></h2><div class="grid"><a class="card" href="lanzhou.html"><span class="city">兰州<i class="ver free">说明页</i></span><span class="meta">无禁摩 / 已解禁 · <b class="free">已解禁 / 无</b></span></a></div>
+<h2>青海省 <span class="cnt">1 城</span></h2><div class="grid"><a class="card" href="xining.html"><span class="city">西宁<i class="ver schem">示意版</i></span><span class="meta">通告道路合围 · <b class="ok">禁摩 / 限行</b></span></a></div>
+<h2>宁夏回族自治区 <span class="cnt">1 城</span></h2><div class="grid"><a class="card" href="yinchuan.html"><span class="city">银川<i class="ver free">说明页</i></span><span class="meta">无禁摩 / 已解禁 · <b class="free">已解禁 / 无</b></span></a></div>
+<h2>新疆维吾尔自治区 <span class="cnt">1 城</span></h2><div class="grid"><a class="card" href="wulumuqi.html"><span class="city">乌鲁木齐<i class="ver schem">示意版</i></span><span class="meta">环路 / 快速路 · <b class="ok">禁摩 / 限行</b></span></a></div>
 <div class="note"><b>关于当前版本（务必先读）：</b>本套页面为<b>示意版</b>——每城的禁摩通告、道路清单、来源链接均已按官方文件核实，但地图上的闭合范围<b>暂为城市示意圈，不是真实禁摩边界</b>。原因是 OpenStreetMap 的公共查询服务近期全球性故障，无法批量获取真实路网几何。各页已明确标注“示意范围 · 非真实边界”；已解禁 / 无禁摩城市为政策说明页，不绘制任何范围。<br><br>数据源恢复后，将按“通告道路名 → OSM 真实路网 → 逐条路口直连成环”的方式逐城替换为真实边界（长沙页已是逐路人工核对的真实版本，可作样板）。所有内容不具法定效力，通行请以现场标志和当地警方最新通告为准。底图：腾讯地图（GCJ-02）。</div>
 </div></body></html>
