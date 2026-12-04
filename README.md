@@ -14,8 +14,8 @@ provincial-level administrative region (31 regions covered). Each city is a stan
 | Item | Status |
 | --- | --- |
 | Notices, regulations, road lists, official source links | Verified city by city |
-| Real, geometry-derived boundary polygons | **10 cities** (see table below) |
-| Schematic boundary polygons | **38 cities** — a city-sized ring, clearly labelled, not the real boundary |
+| Real, geometry-derived boundary polygons | **11 cities** (see table below) |
+| Schematic boundary polygons | **37 cities** — a city-sized ring, clearly labelled, not the real boundary |
 | 7 cities with no enclosing zone | Notice-only pages, **no polygon and no point-in-area test** |
 
 Cities whose boundary is now traced on the real OpenStreetMap road network:
@@ -32,12 +32,17 @@ Cities whose boundary is now traced on the real OpenStreetMap road network:
 | Tianjin | `cities/tianjin.html` | 430 km² | Outer Ring Road taken from its OSM route relation; interior enclosed |
 | Shenzhen | `cities/shenzhen.html` | 1935 km² | Union of 9 districts + Dapeng New Area, clipped to land by the coastline |
 | Shanghai | `cities/shanghai.html` | 288 km² | Central 7 districts (the 沪C restriction area), district borders |
+| Guangzhou | `cities/guangzhou.html` | 519 km² | 18 northern boundary roads checked segment by segment; east/south/west sides are district borders (Huangpu–Zengcheng, Haizhu/Huangpu–Panyu, Liwan/Baiyun–Foshan) |
 
-Two cities need a note on representation:
+Three cities need a note on representation:
 
 - **Chongqing** (`cities/chongqing.html`, 说明页) has no city-wide enclosed ban zone: motorcycles are
   banned from expressways and the Inner Ring Expressway, plus a few road/time-specific restrictions.
   Drawing a closed polygon would be misleading, so the page lists the restricted roads instead.
+- **Guangzhou**'s notice also names two detached zones, the Guangzhou Higher Education Mega Center
+  (大学城) and the Guangzhou South Railway Station area (广州南站). Neither is drawn on the page; the
+  polygon covers the central-urban area only. On the northern boundary, two short links (about 1.4 km
+  in total) are straight connectors because OSM has 中成路 as a dead-end spur and no 元岗路–天源路 link.
 - **Shanghai** restricts by plate class. The polygon shown is the **沪C plate area** (central 7 districts);
   the 三纵三横 main-road ban for 沪A/沪B and the wider non-local plate area differ and are described in text.
 
