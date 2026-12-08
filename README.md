@@ -14,8 +14,8 @@ provincial-level administrative region (31 regions covered). Each city is a stan
 | Item | Status |
 | --- | --- |
 | Notices, regulations, road lists, official source links | Verified city by city |
-| Real, geometry-derived boundary polygons | **13 cities** (see table below) |
-| Schematic boundary polygons | **35 cities** — a city-sized ring, clearly labelled, not the real boundary |
+| Real, geometry-derived boundary polygons | **14 cities** (see table below) |
+| Schematic boundary polygons | **34 cities** — a city-sized ring, clearly labelled, not the real boundary |
 | 7 cities with no enclosing zone | Notice-only pages, **no polygon and no point-in-area test** |
 
 Cities whose boundary is now traced on the real OpenStreetMap road network:
@@ -35,6 +35,7 @@ Cities whose boundary is now traced on the real OpenStreetMap road network:
 | Guangzhou | `cities/guangzhou.html` | 519 km² | 18 northern boundary roads checked segment by segment; east/south/west sides are district borders (Huangpu–Zengcheng, Haizhu/Huangpu–Panyu, Liwan/Baiyun–Foshan) |
 | Wuhan | `cities/wuhan.html` | 522 km² | 3rd Ring Road taken from its OSM route relation, one carriageway traced; river-crossing bridges included |
 | Shenyang | `cities/shenyang.html` | 453 km² | G1501 outer ring taken from its OSM route relation, one carriageway traced |
+| Dalian | `cities/dalian.html` | 559 km² | Union of Zhongshan, Xigang, Shahekou and Ganjingzi districts, clipped to land by the coastline; applies to non-local plates |
 
 Three cities need a note on representation:
 
@@ -47,6 +48,10 @@ Three cities need a note on representation:
   in total) are straight connectors because OSM has 中成路 as a dead-end spur and no 元岗路–天源路 link.
 - **Shanghai** restricts by plate class. The polygon shown is the **沪C plate area** (central 7 districts);
   the 三纵三横 main-road ban for 沪A/沪B and the wider non-local plate area differ and are described in text.
+- **Dalian** restricts by plate origin: the polygon is the four central districts where **non-local plates**
+  are banned all day. Local-plate motorcycles may ride freely except on the listed roads, tunnels and
+  elevated sections, so the polygon does not apply to them. A draft core-area restriction planned for
+  2027 is not yet in force and is not shown.
 
 **Why the rest are still schematic**: a real boundary needs the listed roads to form a *closed* loop in
 OpenStreetMap. Many notices only name the roads where riding is banned (not a closed perimeter), several
