@@ -3,7 +3,7 @@ import os, sys
 _SRC = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if _SRC not in sys.path:
     sys.path.insert(0, _SRC)
-import _boot
+import boot
 """批量生成真实边界：逐城尝试 洪水填充 → 求交走线，记录质量结果。
 输出 real_results.json：{city: {ok, method, ring, segments, meta, issues, reason, seconds}}
 """
@@ -13,7 +13,7 @@ import realgeo as R
 import floodgeo as F
 from cities_geo import bbox
 
-BASE = _boot.ROOT
+BASE = boot.ROOT
 OUT = os.path.join(BASE, 'real_results.json')
 
 

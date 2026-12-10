@@ -3,7 +3,7 @@ import os, sys
 _SRC = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if _SRC not in sys.path:
     sys.path.insert(0, _SRC)
-import _boot
+import boot
 """局部放大核对：给定 bbox，画这一带的通告道路链 + 所有具名路，标名字。"""
 import json
 import sys

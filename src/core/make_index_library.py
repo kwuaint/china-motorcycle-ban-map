@@ -3,11 +3,11 @@ import os, sys
 _SRC = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if _SRC not in sys.path:
     sys.path.insert(0, _SRC)
-import _boot
+import boot
 """把 GitHub 版总览页的站内相对链接替换为资料库页面绝对链接，生成上架资料库用的版本。"""
 import json, os, re
 
-HERE = _boot.ROOT
+HERE = boot.ROOT
 OUT = os.path.join(HERE, 'out')
 
 idx_html = open(os.path.join(OUT, 'index.html'), encoding='utf-8').read()

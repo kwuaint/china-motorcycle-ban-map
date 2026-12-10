@@ -3,20 +3,20 @@ import os, sys
 _SRC = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if _SRC not in sys.path:
     sys.path.insert(0, _SRC)
-import _boot
+import boot
 """批量生成城市禁摩页面。
 输入: data/g*.json 汇总
 输出: out/<pinyin>.html + out/index.html 汇总 + quality_report.json
 """
 import json, glob, os, sys, re, time
-sys.path.insert(0, _boot.SRC)
+sys.path.insert(0, boot.SRC)
 from geometry import fetch_network, build_ring, wgs2gcj
 from cities_geo import CITY_GEO, bbox
 from render import render
 
-DATA_DIR = _boot.DATA_DIR
-OUT_DIR = _boot.OUT_DIR
-CACHE_DIR = _boot.CACHE_DIR
+DATA_DIR = boot.DATA_DIR
+OUT_DIR = boot.OUT_DIR
+CACHE_DIR = boot.CACHE_DIR
 os.makedirs(OUT_DIR, exist_ok=True)
 os.makedirs(CACHE_DIR, exist_ok=True)
 

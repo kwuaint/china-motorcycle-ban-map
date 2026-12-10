@@ -3,7 +3,7 @@ import os, sys
 _SRC = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if _SRC not in sys.path:
     sys.path.insert(0, _SRC)
-import _boot
+import boot
 """道路“轴中线”提取：把一条路在 OSM 里所有碎段 + 双向车道的点，沿主方向
 分箱取中位，得到一条干净的中线。用于拼接通告里那串锯齿状边界道路。
 """

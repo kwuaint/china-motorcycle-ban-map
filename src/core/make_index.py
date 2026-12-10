@@ -3,11 +3,11 @@ import os, sys
 _SRC = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if _SRC not in sys.path:
     sys.path.insert(0, _SRC)
-import _boot
+import boot
 """生成汇总索引页：按省级行政区分组，列出类型/禁摩状态/数据版本。"""
 import json, glob, os, html
 
-HERE = _boot.ROOT
+HERE = boot.ROOT
 OUT = os.path.join(HERE, 'out')
 REPORT = os.path.join(OUT, 'quality_report.json')
 
@@ -56,7 +56,7 @@ PROVINCES = [
 
 def load_data():
     seen = {}
-    for f in sorted(glob.glob(os.path.join(_boot.DATA_DIR, 'g*.json'))):
+    for f in sorted(glob.glob(os.path.join(boot.DATA_DIR, 'g*.json'))):
         for c in json.load(open(f, encoding='utf-8')):
             seen[c['city']] = c
     return seen

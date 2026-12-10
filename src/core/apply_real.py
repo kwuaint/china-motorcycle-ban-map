@@ -3,7 +3,7 @@ import os, sys
 _SRC = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if _SRC not in sys.path:
     sys.path.insert(0, _SRC)
-import _boot
+import boot
 """把本轮算出的真实边界写进页面（天津/深圳/上海/重庆）。"""
 import json
 import os
@@ -11,7 +11,7 @@ import sys
 
 import build_all as B
 
-BASE = _boot.ROOT
+BASE = boot.ROOT
 
 # 城市 -> (边界文件或 None, 状态文案, 覆盖项)
 PLAN = {

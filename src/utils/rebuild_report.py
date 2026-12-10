@@ -3,10 +3,10 @@ import os, sys
 _SRC = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if _SRC not in sys.path:
     sys.path.insert(0, _SRC)
-import _boot
+import boot
 """从已生成的页面反推 quality_report.json（build_all --only 会覆盖整份报告）。"""
 import json, os, re, sys
-sys.path.insert(0, _boot.SRC)
+sys.path.insert(0, boot.SRC)
 import build_all as B
 
 OUT = B.OUT_DIR

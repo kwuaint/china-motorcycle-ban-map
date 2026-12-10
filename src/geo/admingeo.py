@@ -3,7 +3,7 @@ import os, sys
 _SRC = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if _SRC not in sys.path:
     sys.path.insert(0, _SRC)
-import _boot
+import boot
 """行政区边界几何：从 OSM 取 admin_level=6 的 relation，拼成多边形环。
 
 不依赖 shapely：多区并集用「网格掩膜 + 点在内判定」实现，轮廓另行追踪。
@@ -17,7 +17,7 @@ import urllib.request
 from collections import defaultdict
 
 MIRROR = "https://maps.mail.ru/osm/tools/overpass/api/interpreter"
-CACHE = os.path.join(_boot.CACHE_DIR, 'admin')
+CACHE = os.path.join(boot.CACHE_DIR, 'admin')
 
 
 def overpass(q, timeout=300, tries=3):

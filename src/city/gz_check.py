@@ -3,7 +3,7 @@ import os, sys
 _SRC = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if _SRC not in sys.path:
     sys.path.insert(0, _SRC)
-import _boot
+import boot
 """广州：逐段核对通告道路名 -> OSM 实际 way 的对应关系。
 
 输出每段：OSM 命中的名字、way 数、链数、各链首末坐标与长度，

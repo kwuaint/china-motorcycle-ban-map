@@ -3,12 +3,12 @@ import os, sys
 _SRC = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if _SRC not in sys.path:
     sys.path.insert(0, _SRC)
-import _boot
+import boot
 """把某城的真实边界结果画成 PNG，用于人工目检。"""
 import json, os, sys, glob
 from PIL import Image, ImageDraw
 
-BASE = _boot.ROOT
+BASE = boot.ROOT
 sys.path.insert(0, BASE)
 
 

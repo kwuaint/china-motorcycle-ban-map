@@ -3,7 +3,7 @@ import os, sys
 _SRC = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if _SRC not in sys.path:
     sys.path.insert(0, _SRC)
-import _boot
+import boot
 """广州：市中心区 = 六城区 ∩ 通告北界道路链以南。
 
 做法：把通告北界那串道路按通告顺序拼成一条折线（相邻道路取最近端点相连），

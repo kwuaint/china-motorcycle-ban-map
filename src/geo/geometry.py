@@ -3,7 +3,7 @@ import os, sys
 _SRC = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if _SRC not in sys.path:
     sys.path.insert(0, _SRC)
-import _boot
+import boot
 """从 OSM 路网按道路名匹配并构建闭合边界几何。
 核心算法：
 1. Overpass 抓取城市 bbox 内所有具名道路（带几何）

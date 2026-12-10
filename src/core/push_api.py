@@ -3,7 +3,7 @@ import os, sys
 _SRC = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if _SRC not in sys.path:
     sys.path.insert(0, _SRC)
-import _boot
+import boot
 """用 GitHub Git Data API 提交更新（基于远端最新 SHA，避免 non-fast-forward）。
 
 GH_FILES: 逗号分隔的仓库内相对路径；GH_MESSAGE: 提交信息。
@@ -12,7 +12,7 @@ import json, os, sys, urllib.request
 
 TOKEN = os.environ.get('GH_TOKEN', '')
 API = 'https://api.github.com/repos/kwuaint/china-motorcycle-ban-map'
-SITE = _boot.SITE_DIR
+SITE = boot.SITE_DIR
 
 
 def call(path, method='GET', data=None):
@@ -35,10 +35,15 @@ tree_sha = commit['tree']['sha']
 print('tree', tree_sha)
 
 FILES = [x.strip() for x in os.environ.get('GH_FILES', 'README.md,index.html').split(',') if x.strip()]
+DELETES = [x.strip() for x in os.environ.get('GH_DELETE', '').split(',') if x.strip()]
 MESSAGE = os.environ.get('GH_MESSAGE', 'Update city boundary')
 files = {rel: rel for rel in FILES}
 tree = call('/git/trees/' + tree_sha)['tree']
 entries = []
+# 删除远端文件：tree entry 的 sha 设为 null
+for rel in DELETES:
+    entries.append({'path': rel, 'mode': '100644', 'type': 'blob', 'sha': None})
+    print('delete', rel)
 for rel, local in files.items():
     content = open(os.path.join(SITE, local), encoding='utf-8').read()
     blob = call('/git/blobs', 'POST', {'content': content, 'encoding': 'utf-8'})['sha']

@@ -3,7 +3,7 @@ import os, sys
 _SRC = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if _SRC not in sys.path:
     sys.path.insert(0, _SRC)
-import _boot
+import boot
 """真实路网边界内核（v2）
 
 流程：
@@ -18,7 +18,7 @@ import _boot
 import json, math, os, re, time, urllib.parse, urllib.request, hashlib
 from geometry import wgs2gcj, rdp
 
-BASE = _boot.ROOT
+BASE = boot.ROOT
 CACHE_DIR = os.path.join(BASE, 'network_cache', 'real')
 CACHE_VERSION = 'v2'
 

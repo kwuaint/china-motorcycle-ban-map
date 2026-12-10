@@ -3,10 +3,10 @@ import os, sys
 _SRC = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if _SRC not in sys.path:
     sys.path.insert(0, _SRC)
-import _boot
+import boot
 """仅重建“已解禁 / 无禁摩”城市页面：不画任何范围，改为政策说明页。"""
 import json, os, sys
-sys.path.insert(0, _boot.SRC)
+sys.path.insert(0, boot.SRC)
 import build_all as B
 
 cities = B.load_cities()

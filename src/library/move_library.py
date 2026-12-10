@@ -3,12 +3,12 @@ import os, sys
 _SRC = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if _SRC not in sys.path:
     sys.path.insert(0, _SRC)
-import _boot
+import boot
 """把城市页面移动到指定资料库文件夹：python move_library.py <target_folder_id>"""
 import json, os, subprocess, sys, time
 
 SKILL = r"D:/Program Files/WorkBuddy/resources/app.asar.unpacked/resources/plugins/workbuddy-builtin/skills/library"
-HERE = _boot.ROOT
+HERE = boot.ROOT
 FOLDER = sys.argv[1]
 
 nodes = json.load(open(os.path.join(HERE, 'library_nodes.json'), encoding='utf-8'))

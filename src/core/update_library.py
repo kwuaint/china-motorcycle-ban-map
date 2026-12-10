@@ -3,13 +3,13 @@ import os, sys
 _SRC = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if _SRC not in sys.path:
     sys.path.insert(0, _SRC)
-import _boot
+import boot
 """按 node_block_id 覆盖更新资料库中已导入的页面（不新建节点）。"""
 import os, sys, json, subprocess
 
 SKILL = r"D:/Program Files/WorkBuddy/versions/5.12.3/resources/app.asar.unpacked/resources/plugins/workbuddy-builtin/skills/library"
 SPACE = "u4HMyJl80XTbk4XkBEuOiP"
-HERE = _boot.ROOT
+HERE = boot.ROOT
 SITE = os.path.join(HERE, 'site')
 RESULT = os.path.join(HERE, 'library_nodes.json')
 

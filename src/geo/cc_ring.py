@@ -3,7 +3,7 @@ import os, sys
 _SRC = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if _SRC not in sys.path:
     sys.path.insert(0, _SRC)
-import _boot
+import boot
 """长春：安达街—辽宁路—长白路—亚泰大街—自由大路—工农大路 合围区"""
 import json
 import realgeo as R

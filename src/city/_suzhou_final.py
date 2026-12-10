@@ -3,17 +3,17 @@ import os, sys
 _SRC = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if _SRC not in sys.path:
     sys.path.insert(0, _SRC)
-import _boot
+import boot
 """苏州最终边界：栅格清理（开运算+填洞）→ 单一外轮廓 → 简化 → 分段。"""
 import json, os, sys, math
 import numpy as np
 from matplotlib.path import Path
-sys.path.insert(0, _boot.SRC)
+sys.path.insert(0, boot.SRC)
 import floodgeo as F
 import realgeo as R
 import ringgeo as G
 
-BASE = _boot.ROOT
+BASE = boot.ROOT
 SEED = (31.2989, 120.5853)
 LAT0, LNG0, CELL = 31.15, 120.46, 60.0
 MLAT = 110540.0

@@ -3,14 +3,14 @@ import os, sys
 _SRC = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if _SRC not in sys.path:
     sys.path.insert(0, _SRC)
-import _boot
+import boot
 """苏州中心城区禁摩合围：诊断各段道路链与相邻交点。"""
 import json, os, sys, collections
-sys.path.insert(0, _boot.SRC)
+sys.path.insert(0, boot.SRC)
 import realgeo as R
 import gz_chain2 as G
 
-BASE = _boot.ROOT
+BASE = boot.ROOT
 WAYS = json.load(open(os.path.join(BASE, '_suzhou_all.json'), encoding='utf-8'))
 
 # 通告顺序 -> OSM 现名清单（老地名已按现名对应）

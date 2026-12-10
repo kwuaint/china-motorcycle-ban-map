@@ -3,7 +3,7 @@ import os, sys
 _SRC = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if _SRC not in sys.path:
     sys.path.insert(0, _SRC)
-import _boot
+import boot
 """广州：六区并集 ∩ 北界道路链以南 -> 真实禁摩面。
 
 北界由 gz_chain2.py 逐段核对生成（_gz_chain.json）；

@@ -3,14 +3,14 @@ import os, sys
 _SRC = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if _SRC not in sys.path:
     sys.path.insert(0, _SRC)
-import _boot
+import boot
 """苏州：精简墙（仅通告道路的 OSM 现名对应）后洪水填充。"""
 import json, os, sys
-sys.path.insert(0, _boot.SRC)
+sys.path.insert(0, boot.SRC)
 import floodgeo as F
 from _suzhou_diag import ROADS
 
-BASE = _boot.ROOT
+BASE = boot.ROOT
 WAYS = json.load(open(os.path.join(BASE, '_suzhou_all.json'), encoding='utf-8'))
 
 # 仅通告道路的现名对应；剔除 2010 年后新建的中环/春申湖路等内部路

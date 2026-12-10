@@ -3,10 +3,10 @@ import os, sys
 _SRC = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if _SRC not in sys.path:
     sys.path.insert(0, _SRC)
-import _boot
+import boot
 """南京：stitch 链级拼接绕城南半环 + 长江主干，闭合真实边界（纯 Python）。"""
 import json, os, sys, math, heapq
-BASE = _boot.ROOT
+BASE = boot.ROOT
 sys.path.insert(0, BASE)
 import realgeo as R
 import ringgeo as G

@@ -3,7 +3,7 @@ import os, sys
 _SRC = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if _SRC not in sys.path:
     sys.path.insert(0, _SRC)
-import _boot
+import boot
 """广州通告 18 段道路：把 OSM 命中链画成一张图，肉眼逐段核对。"""
 import json
 

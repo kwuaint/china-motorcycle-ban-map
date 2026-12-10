@@ -3,12 +3,12 @@ import os, sys
 _SRC = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if _SRC not in sys.path:
     sys.path.insert(0, _SRC)
-import _boot
+import boot
 """把资料库节点标题改为与 GitHub 一致的英文文件名。"""
 import json, os, subprocess, sys, time
 
 SKILL = r"D:/Program Files/WorkBuddy/resources/app.asar.unpacked/resources/plugins/workbuddy-builtin/skills/library"
-HERE = _boot.ROOT
+HERE = boot.ROOT
 RESULT = os.path.join(HERE, 'library_nodes.json')
 
 nodes = json.load(open(RESULT, encoding='utf-8'))

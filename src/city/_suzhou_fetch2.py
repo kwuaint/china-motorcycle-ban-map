@@ -3,11 +3,11 @@ import os, sys
 _SRC = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if _SRC not in sys.path:
     sys.path.insert(0, _SRC)
-import _boot
+import boot
 """苏州：补齐剩余 bbox 块（504 的块用更严等级 / 更小 bbox）。"""
 import json, os, sys, time, urllib.parse, urllib.request
 
-BASE = _boot.ROOT
+BASE = boot.ROOT
 OUT = os.path.join(BASE, '_suzhou_net.json')
 EP = 'https://maps.mail.ru/osm/tools/overpass/api/interpreter'
 HW_FULL = '^(motorway|trunk|primary|secondary|tertiary|motorway_link|trunk_link|primary_link|secondary_link|tertiary_link)$'

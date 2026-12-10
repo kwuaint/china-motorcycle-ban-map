@@ -3,7 +3,7 @@ import os, sys
 _SRC = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if _SRC not in sys.path:
     sys.path.insert(0, _SRC)
-import _boot
+import boot
 """画出广州最终禁摩面（红填充）+ 六区区界 + 北界链，供人工确认。"""
 import json
 

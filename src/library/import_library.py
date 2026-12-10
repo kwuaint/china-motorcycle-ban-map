@@ -3,15 +3,15 @@ import os, sys
 _SRC = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if _SRC not in sys.path:
     sys.path.insert(0, _SRC)
-import _boot
+import boot
 """逐城导入资料库，记录 node_block_id / url；最后生成指向节点的汇总页。"""
 import os, sys, json, subprocess, io
-sys.path.insert(0, _boot.SRC)
+sys.path.insert(0, boot.SRC)
 from build_all import PINYIN
 
 SKILL = r"D:/Program Files/WorkBuddy/resources/app.asar.unpacked/resources/plugins/workbuddy-builtin/skills/library"
 SPACE = "u4HMyJl80XTbk4XkBEuOiP"
-HERE = _boot.ROOT
+HERE = boot.ROOT
 SITE = os.path.join(HERE, 'site')
 RESULT = os.path.join(HERE, 'library_nodes.json')
 

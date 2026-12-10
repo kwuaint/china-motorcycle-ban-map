@@ -3,7 +3,7 @@ import os, sys
 _SRC = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if _SRC not in sys.path:
     sys.path.insert(0, _SRC)
-import _boot
+import boot
 """城市禁摩区域页面生成器：纯数据驱动，输出单文件 HTML。
 用法: python render.py <data.json> <out.html>
 数据字段见 data/README.md / 示例 data/changsha.json
