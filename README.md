@@ -14,8 +14,8 @@ provincial-level administrative region (31 regions covered). Each city is a stan
 | Item | Status |
 | --- | --- |
 | Notices, regulations, road lists, official source links | Verified city by city |
-| Real, geometry-derived boundary polygons | **16 cities** (see table below) |
-| Schematic boundary polygons | **32 cities** — a city-sized ring, clearly labelled, not the real boundary |
+| Real, geometry-derived boundary polygons | **17 cities** (see table below) |
+| Schematic boundary polygons | **31 cities** — a city-sized ring, clearly labelled, not the real boundary |
 | 7 cities with no enclosing zone | Notice-only pages, **no polygon and no point-in-area test** |
 
 Cities whose boundary is now traced on the real OpenStreetMap road network:
@@ -38,6 +38,7 @@ Cities whose boundary is now traced on the real OpenStreetMap road network:
 | Dalian | `cities/dalian.html` | 559 km² | Union of Zhongshan, Xigang, Shahekou and Ganjingzi districts, clipped to land by the coastline; applies to non-local plates |
 | Changchun | `cities/changchun.html` | 18 km² | Six-road enclosure (Anda–Liaoning–Changbai–Yatai–Ziyou–Gongnong) traced road by road; the city is not banned city-wide |
 | Harbin | `cities/haerbin.html` | 240 km² | 3rd Ring Road enclosure incl. Yangmingtan Bridge and Binbei Bridge crossing the Songhua River; applies to local (黑A) plates |
+| Nanjing | `cities/nanjing.html` | 627 km² | South side of the G2503 ring expressway traced from OSM, closed by the Yangtze main channel; applies to non-local plates (incl. Jiangning/Pukou/Luhe/Lishui/Gaochun plates) |
 
 Three cities need a note on representation:
 
@@ -50,6 +51,12 @@ Three cities need a note on representation:
   in total) are straight connectors because OSM has 中成路 as a dead-end spur and no 元岗路–天源路 link.
 - **Shanghai** restricts by plate class. The polygon shown is the **沪C plate area** (central 7 districts);
   the 三纵三横 main-road ban for 沪A/沪B and the wider non-local plate area differ and are described in text.
+- **Nanjing** restricts by plate origin: the polygon is the area south of the Yangtze inside the ring
+  expressway, where non-local plates (including Jiangning, Pukou, Luhe, Lishui and Gaochun district
+  plates) are banned. The northern edge follows the Yangtze **main channel centreline** (not the
+  riverbank); the ring-expressway bridge ends are joined to the channel by short straight links
+  (about 3.5 km each, around the Nanjing Yangtze River Bridge). Local urban plates are not restricted
+  by this area.
 - **Dalian** restricts by plate origin: the polygon is the four central districts where **non-local plates**
   are banned all day. Local-plate motorcycles may ride freely except on the listed roads, tunnels and
   elevated sections, so the polygon does not apply to them. A draft core-area restriction planned for
