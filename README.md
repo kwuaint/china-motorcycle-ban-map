@@ -14,8 +14,8 @@ provincial-level administrative region (31 regions covered). Each city is a stan
 | Item | Status |
 | --- | --- |
 | Notices, regulations, road lists, official source links | Verified city by city |
-| Real, geometry-derived boundary polygons | **17 cities** (see table below) |
-| Schematic boundary polygons | **31 cities** — a city-sized ring, clearly labelled, not the real boundary |
+| Real, geometry-derived boundary polygons | **18 cities** (see table below) |
+| Schematic boundary polygons | **30 cities** — a city-sized ring, clearly labelled, not the real boundary |
 | 7 cities with no enclosing zone | Notice-only pages, **no polygon and no point-in-area test** |
 
 Cities whose boundary is now traced on the real OpenStreetMap road network:
@@ -39,8 +39,9 @@ Cities whose boundary is now traced on the real OpenStreetMap road network:
 | Changchun | `cities/changchun.html` | 18 km² | Six-road enclosure (Anda–Liaoning–Changbai–Yatai–Ziyou–Gongnong) traced road by road; the city is not banned city-wide |
 | Harbin | `cities/haerbin.html` | 240 km² | 3rd Ring Road enclosure incl. Yangmingtan Bridge and Binbei Bridge crossing the Songhua River; applies to local (黑A) plates |
 | Nanjing | `cities/nanjing.html` | 627 km² | South side of the G2503 ring expressway traced from OSM, closed by the Yangtze main channel; applies to non-local plates (incl. Jiangning/Pukou/Luhe/Lishui/Gaochun plates) |
+| Suzhou | `cities/suzhou.html` | 339 km² | 18-road central-city enclosure (苏府通〔2007〕40号) rebuilt from present-day OSM arterials; flood-fill enclosure with internal through-roads removed |
 
-Three cities need a note on representation:
+Several cities need a note on representation:
 
 - **Chongqing** (`cities/chongqing.html`, 说明页) has no city-wide enclosed ban zone: motorcycles are
   banned from expressways and the Inner Ring Expressway, plus a few road/time-specific restrictions.
@@ -57,6 +58,13 @@ Three cities need a note on representation:
   riverbank); the ring-expressway bridge ends are joined to the channel by short straight links
   (about 3.5 km each, around the Nanjing Yangtze River Bridge). Local urban plates are not restricted
   by this area.
+- **Suzhou**'s enclosure comes from a 2007 notice (苏府通〔2007〕40号, confirmed still in force by
+  苏府通〔2023〕1号 and cited in a 2025 administrative review). Several listed names — 阳澄路, 双阳路,
+  新机场路, 227省道分流线 — no longer exist under those names in OSM, so the polygon was rebuilt from
+  present-day equivalents (阳澄湖大道, 苏虹路, 吴中大道, 苏虞张公路连接线, 中环北线 / 中环西线 and others)
+  using flood-fill enclosure, with roads crossing the interior removed. The southern edge near
+  吴东路–东吴南路 indents with the current network and may differ from the notice's original intent.
+  The notice also excludes the 312国道 segment *inside* the zone.
 - **Dalian** restricts by plate origin: the polygon is the four central districts where **non-local plates**
   are banned all day. Local-plate motorcycles may ride freely except on the listed roads, tunnels and
   elevated sections, so the polygon does not apply to them. A draft core-area restriction planned for
