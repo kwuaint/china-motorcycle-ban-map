@@ -1,0 +1,204 @@
+[
+ {
+  "city": "南宁",
+  "has_ban": true,
+  "notice_title": "关于南宁市城市道路交通管理的通告（南公交规〔2024〕11号）",
+  "notice_url": "https://gaj.nanning.gov.cn/ztzl/jjzl/jttg/t5885749.html",
+  "boundary_type": "ring_road",
+  "roads": [
+   "那安快速路",
+   "庆玉快速路",
+   "银海大道",
+   "那洪大道",
+   "洪历路",
+   "三津大道",
+   "西明大桥",
+   "罗文大道",
+   "可利大道",
+   "高新大道",
+   "安吉大道",
+   "西津路",
+   "连畴路"
+  ],
+  "area_desc": "禁止摩托车在绕城环道以内道路通行。绕城环道由那安快速路、庆玉快速路、银海大道、那洪大道、洪历路、三津大道、西明大桥、罗文大道、可利大道、高新大道、安吉大道、西津路、连畴路合围组成。2024-05-01施行，有效期5年。",
+  "exceptions": "应急抢险和执勤执法专用摩托车（须申领通行证明）；2019-03-31前登记的本市区籍摩托车可在环道以外通行",
+  "sources": [
+   "https://www.nanning.gov.cn/ggfw/bmfw/jtcx/jdcyw/cjwt_53516/t6009284.html"
+  ]
+ },
+ {
+  "city": "贵阳",
+  "has_ban": true,
+  "notice_title": "贵阳市普通二轮摩托车限行规定",
+  "notice_url": "https://www.guiyang.gov.cn/govmsgbox/202401/tGovMsgBox_27566498.html",
+  "boundary_type": "road_list",
+  "roads": [
+   "中华北路",
+   "中华中路",
+   "中华南路",
+   "中山东路",
+   "中山西路",
+   "延安中路",
+   "瑞金中路",
+   "遵义路",
+   "一环路"
+  ],
+  "area_desc": "贵A·A号牌普通二轮摩托车全天禁止驶入中华北路、中华中路、中华南路（大十字至邮电大楼）、中山东路、中山西路、延安中路、瑞金中路、遵义路（服务大楼至邮电大楼）；非贵A·A号牌全天禁止驶入一环路以内（含一环路）各条道路。",
+  "exceptions": "执法、抢险等特种车辆按相关规定执行",
+  "sources": [
+   "https://news.qq.com/rain/a/20240731A05WG100"
+  ]
+ },
+ {
+  "city": "石家庄",
+  "has_ban": true,
+  "notice_title": "石家庄市人民政府关于市区道路通行管理的通告",
+  "notice_url": "https://www.sjz.gov.cn/columns/cc9885b6-c241-4241-a121-91dcdea2185a/202408/22/3ffbe420-8d01-45a9-a59d-1624f6426586.html",
+  "boundary_type": "ring_road",
+  "roads": [
+   "三环路",
+   "复兴大街"
+  ],
+  "area_desc": "摩托车限制通行三环路（含主路、辅路）以内道路、复兴大街（安济路至衡井公路），全天24小时禁行。2026年3月公安答复仍确认有效。",
+  "exceptions": "军用、警用、消防用摩托车执行任务时不受限制",
+  "sources": [
+   "https://gaj.sjz.gov.cn/columns/8b1f0c74-b14b-4979-a0d1-77274c117892/202112/15/d8243766-0bcc-4c9d-b41b-9638ec66944a.html"
+  ]
+ },
+ {
+  "city": "太原",
+  "has_ban": false,
+  "notice_title": "太原市公安局关于网民咨询限摩问题的答复",
+  "notice_url": "https://www.toutiao.com/w/1699455490914307/",
+  "boundary_type": "none",
+  "roads": [],
+  "area_desc": "太原市已解除禁摩，无全市范围摩托车禁行规定，市区未设置摩托车禁行路段。自2027-01-01起摩托车也不受滨河东西路尾号限行调控限制。",
+  "exceptions": "执行任务的特种车辆除外",
+  "sources": [
+   "https://news.qq.com/rain/a/20261201A0BLLQ00"
+  ]
+ },
+ {
+  "city": "珠海",
+  "has_ban": true,
+  "notice_title": "珠海经济特区道路交通安全管理条例",
+  "notice_url": "http://jj.ga.zhuhai.gov.cn/ConvenienceGuide/Details/165",
+  "boundary_type": "admin_area",
+  "roads": [
+   "香洲区",
+   "金湾区",
+   "斗门区"
+  ],
+  "area_desc": "香洲区行政区域范围内摩托车不予注册登记（执法机关工作用车除外）；金湾区、斗门区严格控制核发摩托车号牌并可设禁行路段；禁止金湾、斗门登记摩托车进入香洲区行驶。2025-06-30第二次修正，现行有效。",
+  "exceptions": "经市政府批准的执法机关工作用车；金湾斗门按生产生活需要核发的号牌（不得进入香洲区）",
+  "sources": [
+   "https://ga.zhuhai.gov.cn/hdjl/rdwt/jtgl/content/post_3869718.html"
+  ]
+ },
+ {
+  "city": "嘉兴",
+  "has_ban": true,
+  "notice_title": "嘉兴市关于市区部分道路实施部分两轮摩托车限行的通告",
+  "notice_url": "https://gaj.jiaxing.gov.cn/col/col1666383/art/2026/art_fa53e90013fa46bd91db9a33f223b5f3.html",
+  "boundary_type": "ring_road",
+  "roads": [
+   "内环快速路",
+   "机场快速路",
+   "湘家荡快速路",
+   "嘉平快速路",
+   "三环东路",
+   "三环南路",
+   "三环西路",
+   "三环北路"
+  ],
+  "area_desc": "市区快速路（内环、机场、湘家荡、嘉平等）全天禁止摩托车通行；三环线（不含）以内区域每日22:00-06:00禁止排量250mL及以上两轮摩托车通行；三环内7:00-21:00禁止正三轮摩托车、电动三轮车通行。",
+  "exceptions": "军警、消防、应急抢险摩托车除外；电动摩托车和踏板摩托车不受大排量限行；可申领通行证",
+  "sources": [
+   "https://www.jiaxing.gov.cn/art/2025/5/15/art_1578778_59662422.html"
+  ]
+ },
+ {
+  "city": "金华",
+  "has_ban": true,
+  "notice_title": "双龙风景旅游区周边道路摩托车限行公告",
+  "notice_url": "http://gaj.jinhua.gov.cn/art/2025/8/5/art_1229321281_4270915.html",
+  "boundary_type": "road_list",
+  "roads": [
+   "罗电线",
+   "新朝线",
+   "金九线",
+   "赤黄公路",
+   "一环快速路"
+  ],
+  "area_desc": "婺城区罗店镇部分道路（罗电线路段、新朝线路段、金九线路段、赤黄公路婺城段）每日20:00-06:00禁止排量250CC以上摩托车通行；市区一环快速路禁止摩托车通行。2025-08-11施行。",
+  "exceptions": "警用摩托车不受限制；可申领通行证",
+  "sources": [
+   "https://www.jhnews.com.cn/xw/1808303"
+  ]
+ },
+ {
+  "city": "绍兴",
+  "has_ban": true,
+  "notice_title": "绍兴市区扩大摩托车禁驶区域实施方案",
+  "notice_url": "https://www.shaoxing.com.cn/p/2938768.html",
+  "boundary_type": "ring_road",
+  "roads": [
+   "环城河（环城路）",
+   "解放路",
+   "胜利路"
+  ],
+  "area_desc": "环城河以内8.3平方公里老城区（包括环城路）禁摩；本地牌照摩托车可在规定夜间时段驶入；外来摩托车和尾气超标摩托车24小时禁止在环城河以内行驶。电动摩托车同样禁行。",
+  "exceptions": "本地牌照摩托车夜间可驶入；执法、抢险、邮政车辆除外",
+  "sources": [
+   "https://m.shaoxing.com.cn/p/2864658.html"
+  ]
+ },
+ {
+  "city": "潍坊",
+  "has_ban": false,
+  "notice_title": "潍坊市宝通街快速路通车公告",
+  "notice_url": "https://m.thepaper.cn/baijiahao_16038818",
+  "boundary_type": "none",
+  "roads": [
+   "宝通街高架路"
+  ],
+  "area_desc": "潍坊市区无全域摩托车禁行规定。现行限制：宝通街（和平路—志远路）高架路禁止摩托车通行（地面路可通行）；噪声超过80分贝的机动车限时段禁行。",
+  "exceptions": "警用摩托车；宝通街地面路允许通行",
+  "sources": [
+   "https://www.weifang.gov.cn/xxgk/webapp/doc/wordnew/5689335"
+  ]
+ },
+ {
+  "city": "徐州",
+  "has_ban": true,
+  "notice_title": "徐州市主城区高架快速路禁限行提示",
+  "notice_url": "https://m.xz.bendibao.com/news/70313.shtm",
+  "boundary_type": "ring_road",
+  "roads": [
+   "东三环高架快速路",
+   "西三环高架快速路",
+   "南三环高架快速路",
+   "北三环高架快速路",
+   "城东快速路",
+   "迎宾快速路"
+  ],
+  "area_desc": "摩托车全天全路段禁止在徐州市主城区高架快速路通行（不含徐贾、徐沛快速通道）。",
+  "exceptions": "道路养护、维修、保洁和执行任务的专用车辆除外",
+  "sources": [
+   "https://www.thepaper.cn/newsDetail_forward_24838786"
+  ]
+ },
+ {
+  "city": "呼和浩特",
+  "has_ban": false,
+  "notice_title": "关于废止摩托车通行管理相关文件的通告（呼公交管通〔2025〕20号）",
+  "notice_url": "https://gaj.huhhot.gov.cn/gaj_jmhd/jffb/202508/t20250815_1922346.html",
+  "boundary_type": "none",
+  "roads": [],
+  "area_desc": "2025-08-14起废止原有市区摩托车禁行通告，无统一公告的书面合围禁摩区域；仅在重点路口、路段设置禁行标志，按标志指示通行。",
+  "exceptions": "按重点路口、路段的禁行标志指示通行",
+  "sources": [
+   "https://inews.nmgnews.com.cn/system/2025/08/14/030207775.shtml"
+  ]
+ }
+]

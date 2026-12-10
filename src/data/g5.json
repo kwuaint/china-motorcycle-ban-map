@@ -1,0 +1,239 @@
+[
+ {
+  "city": "惠州",
+  "has_ban": true,
+  "notice_title": "惠州市公安局关于在惠城中心区实施摩托车限制通行措施的通告",
+  "notice_url": "https://www.huizhou.gov.cn/hdjlpt/yjzj/api/attachments/view/7b39260669adda64cf3f84fda83b87e5",
+  "boundary_type": "road_list",
+  "roads": [
+   "三环东路",
+   "三环南路",
+   "金榜路",
+   "金恺大道",
+   "惠城区与仲恺区分界线",
+   "惠新大道",
+   "三环西路",
+   "三环北路"
+  ],
+  "area_desc": "全天24小时禁止摩托车在三环东路、三环南路、金榜路、金恺大道、惠城区与仲恺区分界线、惠新大道、三环西路、三环北路合围以内区域行驶（上述路段可过境通行）。",
+  "exceptions": "城市管理、抢险救灾、邮政快递等保障行业摩托车经备案登记后不受限",
+  "sources": [
+   "https://gaj.huizhou.gov.cn/gkmlpt/content/3/3840/post_3840229.html"
+  ]
+ },
+ {
+  "city": "台州",
+  "has_ban": true,
+  "notice_title": "台州市公安局交通警察局关于市区部分路段对大排量摩托车实施限行措施的通告",
+  "notice_url": "https://www.zjtz.gov.cn/art/2024/5/27/art_1229049739_59090231.html",
+  "boundary_type": "road_list",
+  "roads": [
+   "白云山中路",
+   "市府大道",
+   "枫南路",
+   "县前街",
+   "文化路",
+   "南官大道",
+   "双水路",
+   "内环快速路主线",
+   "一江山大道主线"
+  ],
+  "area_desc": "排量300ml及以上二轮普通摩托车在椒江、黄岩、路桥部分道路分时段限行；2026-05-01起内环快速路主线、一江山大道主线禁止摩托车通行。",
+  "exceptions": "军警、消防、应急抢险摩托车除外；排量低于300ml及无离合换挡式摩托车不限",
+  "sources": [
+   "https://www.zjtz.gov.cn/col/col1229198170/art/2026/art_ce8ca9ada93248c8a021041920397960.html"
+  ]
+ },
+ {
+  "city": "乌鲁木齐",
+  "has_ban": true,
+  "notice_title": "乌鲁木齐市公安局交警支队关于摩托车通行政策的答复",
+  "notice_url": "https://mp.weixin.qq.com/s?__biz=MzI5MDE5NzE2Mw==&mid=2651737969&idx=8&sn=a8b5144fee2b014517c34fe1ac3e333e",
+  "boundary_type": "ring_road",
+  "roads": [
+   "城区快速路",
+   "高架路段"
+  ],
+  "area_desc": "城区快速路、高架路段为摩托车禁行路段；城区市政道路摩托车可正常通行。",
+  "exceptions": "警用摩托车除外；城区普通市政道路可通行",
+  "sources": [
+   "https://www.toutiao.com/article/7330462576695837235"
+  ]
+ },
+ {
+  "city": "扬州",
+  "has_ban": true,
+  "notice_title": "扬州市公安局关于调整市区二轮摩托车限制通行道路的通告",
+  "notice_url": "https://yangzhou.gov.cn/hdjl/zsk/jtcx/art/2023/art_95c938497d1043bebdb3723a1af9ec8c.html",
+  "boundary_type": "road_list",
+  "roads": [
+   "运河西路",
+   "江阳东路",
+   "江阳中路",
+   "新城河路",
+   "四望亭路",
+   "维扬路",
+   "平山堂西路",
+   "平山堂东路",
+   "上方寺路",
+   "黄金坝路",
+   "竹西路",
+   "运河北路",
+   "万福西路",
+   "江都路"
+  ],
+  "area_desc": "市区禁止二轮摩托车驶入运河西路、江阳东路、江阳中路、新城河路、四望亭路、维扬路、平山堂西路、平山堂东路、上方寺路、黄金坝路、竹西路、运河北路、万福西路、江都路围成的区域以内道路（不含上述道路）。",
+  "exceptions": "边界道路本身不在禁行范围内（通告明确不含上述道路）",
+  "sources": [
+   "https://scjgj.yangzhou.gov.cn/zfxxgk/fdzdgk/jytabl/zxta/art/2024/art_92952aa669ae48c5aa880a554b2bf252.html"
+  ]
+ },
+ {
+  "city": "中山",
+  "has_ban": true,
+  "notice_title": "中山市人民政府办公室转发市公安局《关于限制外地摩托车进入中山辖区行驶管理办法》的通知",
+  "notice_url": "https://www.zs.gov.cn/zwgk/fggw/bsgfxwj/content/mpost_740249.html",
+  "boundary_type": "admin_area",
+  "roads": [
+   "中山市辖区全境（外地摩托车禁入）",
+   "国道G228民众快线",
+   "南三公路主线",
+   "富华立交桥",
+   "博爱立交桥",
+   "南外环立交桥"
+  ],
+  "area_desc": "非中山核发号牌的外地摩托车，除国道省道过境通行外，禁止进入中山辖区其他道路；本市号牌摩托车不得驶入高架桥、下穿隧道及快速路主路。",
+  "exceptions": "外地摩托车可在国道省道过境通行；军警消防应急抢险摩托车除外",
+  "sources": [
+   "https://gaj.zs.gov.cn/gkmlpt/content/2/2619/post_2619088.html"
+  ]
+ },
+ {
+  "city": "海口",
+  "has_ban": true,
+  "notice_title": "海口市公安局关于海口市城区禁止摩托车通行的通告",
+  "notice_url": "https://police.haikou.gov.cn/xxgk/gsgg/202411/t1391234.shtml",
+  "boundary_type": "road_list",
+  "roads": [
+   "白驹大道",
+   "琼山大道",
+   "椰海大道",
+   "滨江西路",
+   "新大洲大道",
+   "S81公路",
+   "龙昆南延长线",
+   "学院路",
+   "丘海大道",
+   "海榆中线",
+   "南海大道",
+   "科技大道",
+   "海盛路",
+   "长秀路",
+   "滨海大道"
+  ],
+  "area_desc": "海口市城区内道路一律禁止摩托车通行。城区范围：以白驹大道、琼山大道、椰海大道、滨江西路、新大洲大道、S81公路、龙昆南延长线、学院路、丘海大道、海榆中线、南海大道、科技大道、海盛路、长秀路、滨海大道等道路交叉路口连线，与北侧海岸线及东侧南渡江沿线（含海甸岛、新埠岛）形成闭合区域。",
+  "exceptions": "执法摩托车除外",
+  "sources": [
+   "https://www.haikou.gov.cn/xxgk/szfbjxxgk/xzfy/xzfyjdgk/202512/t1480448.shtml"
+  ]
+ },
+ {
+  "city": "拉萨",
+  "has_ban": false,
+  "notice_title": "拉萨市区无摩托车禁行通告（西藏全境高速禁止摩托车）",
+  "notice_url": "https://lasa.gov.cn/lasa/zfdt/202608/2488555d67ca4f8098d01465bd6d4425.shtml",
+  "boundary_type": "none",
+  "roads": [
+   "西藏全境高速公路",
+   "G4218雅叶高速拉林段"
+  ],
+  "area_desc": "未检索到拉萨市区摩托车禁行通告。市区摩托车证照齐全可正常通行；西藏全境高速公路禁止摩托车驶入。",
+  "exceptions": "警用等特种车辆除外；市区须证照齐全、佩戴头盔、禁止非法改装",
+  "sources": [
+   "https://ga.lasa.gov.cn/lsga/jqtb/202005/804113cdfd0d4b33b527d73021f9a74b.shtml"
+  ]
+ },
+ {
+  "city": "兰州",
+  "has_ban": false,
+  "notice_title": "兰州市公安局关于城区道路机动车限行措施的通告（已到期）",
+  "notice_url": "https://www.lanzhou.gov.cn/art/2018/8/28/art_122_503691.html",
+  "boundary_type": "none",
+  "roads": [],
+  "area_desc": "未检索到现行有效的兰州市区摩托车禁行通告。2018年通告曾限制正三轮摩托车在特定范围通行，有效期五年，现已到期。",
+  "exceptions": "两轮摩托车未见市区禁行规定",
+  "sources": [
+   "https://gaj.lanzhou.gov.cn/art/2025/10/24/art_21617_1567288.html"
+  ]
+ },
+ {
+  "city": "西宁",
+  "has_ban": true,
+  "notice_title": "西宁市人民政府关于西宁市城区道路和车辆限行管理的通告（宁政〔2025〕14号）",
+  "notice_url": "https://www.xining.gov.cn/zwgk/fdzdgknr/zcwj/szfwj_35/202504/P020250429667102435468.pdf",
+  "boundary_type": "road_list",
+  "roads": [
+   "东关大街",
+   "东大街",
+   "西大街",
+   "黄河路",
+   "凤凰山快速路",
+   "同仁路高架桥",
+   "昆仑路高架桥",
+   "共和路高架桥",
+   "海湖路高架桥",
+   "湟水路高架桥",
+   "峡口路高架桥"
+  ],
+  "area_desc": "2025年3月放宽摩托车限行：东关大街、东大街、西大街、黄河路每日07:00-21:00限行；各高架桥、下穿隧道24小时禁行；其他道路允许摩托车正常通行，基本等同解禁。",
+  "exceptions": "高架桥、下穿隧道24小时禁行；其他道路正常通行",
+  "sources": [
+   "https://www.xining.gov.cn/zwgk/zcjd/202511/t20251126_221230.html"
+  ]
+ },
+ {
+  "city": "银川",
+  "has_ban": false,
+  "notice_title": "关于在市区部分道路对摩托车实施限行的通告（征求意见稿，未正式施行）",
+  "notice_url": "https://mp.weixin.qq.com/s?__biz=MzIyNjE3NDQwNQ==&mid=2650264163&idx=1&sn=88bd8fbfb0f4b7d7efb3d23e157b3c0a",
+  "boundary_type": "none",
+  "roads": [],
+  "area_desc": "未检索到银川市区摩托车限行正式通告施行文本；仅征求意见稿拟对250CC以上摩托车在特定道路21:00-次日7:00限行。宁夏境内所有高速公路禁止摩托车通行。",
+  "exceptions": "征求意见稿拟规定正三轮载货摩托车、250CC以下摩托车不限行",
+  "sources": [
+   "https://www.nxrb.cn/nxrb/template/displayTemplate/news/newsDetail/8220/8126140.html"
+  ]
+ },
+ {
+  "city": "长沙",
+  "has_ban": true,
+  "notice_title": "长沙市公安局交通警察支队关于市区部分区域道路禁止摩托车通行的通告（长公交发〔2025〕04号）",
+  "notice_url": "https://www.changsha.gov.cn/zsszzzq2023/wxk/zcsl/202502/P020250212575318792470.pdf",
+  "boundary_type": "road_list",
+  "roads": [
+   "北二环",
+   "岳麓大道",
+   "麓谷大道",
+   "枫林路",
+   "麓景路",
+   "梅溪湖北路",
+   "西二环",
+   "南二环",
+   "湘江路",
+   "绕城高速",
+   "京港澳高速",
+   "香樟路",
+   "新花侯路",
+   "长沙大道",
+   "汽配城路",
+   "锦绣路",
+   "福元路",
+   "芙蓉北路"
+  ],
+  "area_desc": "北二环、岳麓大道、麓谷大道、枫林路、麓景路、梅溪湖北路、西二环、南二环、湘江路、绕城高速、京港澳高速、香樟路、新花侯路、长沙大道、汽配城路、锦绣路、福元路、芙蓉北路合围区域内的道路，包括边界道路。绕城高速、京港澳高速除外。",
+  "exceptions": "警用摩托车除外；绕城高速、京港澳高速除外",
+  "sources": [
+   "https://www.yuelu.gov.cn/yl_xxgk/bmxxgkml/qsfj/xzfy/fyws/202604/t20260428_12370881.html"
+  ]
+ }
+]
