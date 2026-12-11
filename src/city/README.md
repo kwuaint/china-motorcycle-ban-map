@@ -13,3 +13,10 @@ One-off scripts that reconstruct the real boundary for a specific city. Each cit
 - `_suzhou_flood2.py` — Suzhou: refined flood fill after adjusting the wall road set.
 - `_suzhou_wallfix.py` — Suzhou: separates inner walls from outer walls (with WGS-84/GCJ-02 alignment) before re-flooding.
 - `_suzhou_final.py` — Suzhou: raster cleanup (opening + hole fill + contour retrace) to produce the final single outer ring and boundary segments.
+- `wx_build.py` — Wuxi: first-pass assembly of the seven-road central-city enclosure.
+- `wx_build2.py` — Wuxi: refined road-chain stitching, fixing interchange crossings.
+- `wx_build3.py` — Wuxi: corner anchoring and gap check before the final build.
+- `wx_final.py` — Wuxi: final seven-road enclosure (81 km²); corrects the 惠钱路 cutoff and the 江海路 direction, bridges the 金城 elevated-road gap, and validates landmarks.
+- `nt_final.py` — Nantong: main-city enclosure from notice roads plus the Yangtze relation (27303398) and the Kuzi Port river (160 km²); validates 濠河 / city hall / station inside and 狼山 outside.
+- `xz_final.py` — Xuzhou: 3rd Ring Road enclosure (108 km²); the four elevated expressways split into opposing carriageways at interchanges, so corners are stitched by slicing opposite-direction chains and joining with short real-road links.
+- `yz_final.py` — Yangzhou: 14-notice-road enclosure (26 km²); corners from pairwise junction search, multi-chain stitching with shortest-path gap walks; skips the isolated west segment of 平山堂西路 and the 运河北路 fork at the 竹西路 interchange.

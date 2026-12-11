@@ -14,8 +14,8 @@ provincial-level administrative region (31 regions covered). Each city is a stan
 | Item | Status |
 | --- | --- |
 | Notices, regulations, road lists, official source links | Verified city by city |
-| Real, geometry-derived boundary polygons | **18 cities** (see table below) |
-| Schematic boundary polygons | **30 cities** — a city-sized ring, clearly labelled, not the real boundary |
+| Real, geometry-derived boundary polygons | **21 cities** (see table below) |
+| Schematic boundary polygons | **27 cities** — a city-sized ring, clearly labelled, not the real boundary |
 | 7 cities with no enclosing zone | Notice-only pages, **no polygon and no point-in-area test** |
 
 Cities whose boundary is now traced on the real OpenStreetMap road network:
@@ -27,7 +27,7 @@ Cities whose boundary is now traced on the real OpenStreetMap road network:
 | Nanning | `cities/nanning.html` | 314 km² | Flood-fill enclosure, boundary snapped to the ring expressway |
 | Shijiazhuang | `cities/shijiazhuang.html` | 96 km² | Flood-fill enclosure, boundary snapped to the 3rd Ring Road |
 | Changzhou | `cities/changzhou.html` | 85 km² | Flood-fill enclosure, boundary snapped to the ring roads |
-| Yangzhou | `cities/yangzhou.html` | 23 km² | Flood-fill enclosure, boundary snapped to the ring roads |
+| Yangzhou | `cities/yangzhou.html` | 26 km² | 14 notice roads traced and checked one by one (万福西路 = former 五台山路) |
 | Changsha | `cities/changsha.html` | 243 km² | 19 boundary roads traced and checked one by one |
 | Tianjin | `cities/tianjin.html` | 430 km² | Outer Ring Road taken from its OSM route relation; interior enclosed |
 | Shenzhen | `cities/shenzhen.html` | 1935 km² | Union of 9 districts + Dapeng New Area, clipped to land by the coastline |
@@ -40,6 +40,9 @@ Cities whose boundary is now traced on the real OpenStreetMap road network:
 | Harbin | `cities/haerbin.html` | 240 km² | 3rd Ring Road enclosure incl. Yangmingtan Bridge and Binbei Bridge crossing the Songhua River; applies to local (黑A) plates |
 | Nanjing | `cities/nanjing.html` | 627 km² | South side of the G2503 ring expressway traced from OSM, closed by the Yangtze main channel; applies to non-local plates (incl. Jiangning/Pukou/Luhe/Lishui/Gaochun plates) |
 | Suzhou | `cities/suzhou.html` | 339 km² | 18-road central-city enclosure (苏府通〔2007〕40号) rebuilt from present-day OSM arterials; flood-fill enclosure with internal through-roads removed |
+| Wuxi | `cities/wuxi.html` | 81 km² | Seven-road central-city enclosure traced road by road; interchange gaps bridged along the real network |
+| Nantong | `cities/nantong.html` | 160 km² | Main-city enclosure from notice roads plus the Yangtze shoreline (relation 27303398) and Kuzi Port river; applies all day to all two-/three-wheelers |
+| Xuzhou | `cities/xuzhou.html` | 108 km² | 3rd Ring Road enclosure (four elevated expressways), stitched by opposite-carriageway chain slicing at interchanges; applies to non-local plates |
 
 Several cities need a note on representation:
 
@@ -69,6 +72,16 @@ Several cities need a note on representation:
   are banned all day. Local-plate motorcycles may ride freely except on the listed roads, tunnels and
   elevated sections, so the polygon does not apply to them. A draft core-area restriction planned for
   2027 is not yet in force and is not shown.
+- **Xuzhou** restricts by plate origin: the polygon is the area inside the 3rd Ring Road, where **non-local
+  plates** (including Tongshan and Jiawang district plates) are banned all day on interior roads; local
+  plates are not subject to this area. A separate 2025 rule bans motorcycles from all main-city elevated
+  expressways — a linear ban, not drawn here. The notice's second enclosed area (新城区, bounded by
+  Yingbin Avenue / Hanyuan Avenue / the Old Yellow River) and 40 named banned roads are likewise not drawn.
+- **Wuxi**'s enclosure is the seven-road central-city area; the notice's boundary roads meet at elevated
+  interchanges where the carriageways split, and those short gaps are bridged along the real road network.
+- **Nantong**'s enclosure follows notice roads on the west/north/east and closes along the **Yangtze
+  shoreline** plus the Kuzi Port river on the south; interior roads named in the notice (江海大道, 通京大道)
+  are not treated as boundaries. Historical breaks where roads no longer meet are joined by short straight links.
 
 **Why the rest are still schematic**: a real boundary needs the listed roads to form a *closed* loop in
 OpenStreetMap. Many notices only name the roads where riding is banned (not a closed perimeter), several
