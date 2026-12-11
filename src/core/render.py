@@ -208,7 +208,7 @@ def render(data, out_path):
                           if d.get('has_ban', True) and d['ring_data'].get('meta', {}).get('mode') == 'schematic' else ''),
         '__GEOM_SOURCE__': (
             '<a href="https://www.openstreetmap.org/copyright" rel="noopener" target="_blank">边界几何：OpenStreetMap 贡献者（ODbL，经 GCJ-02 转换）</a>'
-            if d['ring_data'].get('meta', {}).get('mode') == 'road' else
+            if d['ring_data'].get('meta', {}).get('mode') in ('road', 'admin') else
             ('<span style="display:block;font-size:11px;color:#0f766e;margin-top:5px">边界几何：本页不绘制禁摩范围（该市无禁摩合围区）</span>'
              if d['ring_data'].get('meta', {}).get('mode') == 'none' else
              '<span style="display:block;font-size:11px;color:#92400e;margin-top:5px">边界几何：暂缺（示意范围由城市中心点生成，非路网数据）</span>')
