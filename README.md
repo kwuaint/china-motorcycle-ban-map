@@ -14,8 +14,8 @@ provincial-level administrative region (31 regions covered). Each city is a stan
 | Item | Status |
 | --- | --- |
 | Notices, regulations, road lists, official source links | Verified city by city |
-| Real, geometry-derived boundary polygons | **24 cities** (see table below) |
-| Schematic boundary polygons | **24 cities** — a city-sized ring, clearly labelled, not the real boundary |
+| Real, geometry-derived boundary polygons | **25 cities** (see table below) |
+| Schematic boundary polygons | **23 cities** — a city-sized ring, clearly labelled, not the real boundary |
 | 7 cities with no enclosing zone | Notice-only pages, **no polygon and no point-in-area test** |
 
 Cities whose boundary is now traced on the real OpenStreetMap road network:
@@ -46,6 +46,7 @@ Cities whose boundary is now traced on the real OpenStreetMap road network:
 | Hangzhou | `cities/hangzhou.html` | 597 km² | Union of Shangcheng, Gongshu, Xihu and Binjiang districts (the post-2021 four districts corresponding to the notice's original six), administrative borders |
 | Ningbo | `cities/ningbo.html` | 211 km² | Eight-road central-city enclosure traced road by road; interchange gaps bridged along the real network, northern edge follows the continuous elevated ring |
 | Wenzhou | `cities/wenzhou.html` | 70 km² | Ten notice roads plus the Oujiang river centreline; junctions from pairwise intersection, gaps filled along the real road network |
+| Jiaxing | `cities/jiaxing.html` | 101 km² | 3rd Ring Road enclosure; south/east/north-west sides from OSM roads, the two gaps closed along the real road network |
 
 Several cities need a note on representation:
 
@@ -100,6 +101,13 @@ Several cities need a note on representation:
   corner goes directly 翠微大道 → 泰力路; other gaps are filled by real-network shortest paths and short
   straight links along road direction. Three smaller time-limited zones and line-based bans elsewhere in
   the notice are not drawn.
+- **Jiaxing** restricts by time window and vehicle type inside the 3rd Ring Road: 7:00–21:00 for
+  three-wheelers (正三轮 / 电动三轮) and 22:00–06:00 for two-wheelers of 250 mL or more (excluding
+  scooters without a manual clutch); other motorcycles are not restricted by this area. OSM labels the
+  east (三环东路), south (三环南路) and north-west (三环北路) sides but has no 三环西路, so the south-west
+  and north-east gaps were closed along the real road network (lon 120.70 and lat 30.805 respectively),
+  not by straight shape-fitting. The all-day ban on the urban expressways (内环 / 机场 / 湘家荡 / 嘉平)
+  is a line-based rule and is not drawn on this area map.
 
 **Why the rest are still schematic**: a real boundary needs the listed roads to form a *closed* loop in
 OpenStreetMap. Many notices only name the roads where riding is banned (not a closed perimeter), several
