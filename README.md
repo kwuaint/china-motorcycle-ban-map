@@ -14,8 +14,8 @@ provincial-level administrative region (31 regions covered). Each city is a stan
 | Item | Status |
 | --- | --- |
 | Notices, regulations, road lists, official source links | Verified city by city |
-| Real, geometry-derived boundary polygons | **21 cities** (see table below) |
-| Schematic boundary polygons | **27 cities** — a city-sized ring, clearly labelled, not the real boundary |
+| Real, geometry-derived boundary polygons | **24 cities** (see table below) |
+| Schematic boundary polygons | **24 cities** — a city-sized ring, clearly labelled, not the real boundary |
 | 7 cities with no enclosing zone | Notice-only pages, **no polygon and no point-in-area test** |
 
 Cities whose boundary is now traced on the real OpenStreetMap road network:
@@ -43,6 +43,9 @@ Cities whose boundary is now traced on the real OpenStreetMap road network:
 | Wuxi | `cities/wuxi.html` | 81 km² | Seven-road central-city enclosure traced road by road; interchange gaps bridged along the real network |
 | Nantong | `cities/nantong.html` | 160 km² | Main-city enclosure from notice roads plus the Yangtze shoreline (relation 27303398) and Kuzi Port river; applies all day to all two-/three-wheelers |
 | Xuzhou | `cities/xuzhou.html` | 108 km² | 3rd Ring Road enclosure (four elevated expressways), stitched by opposite-carriageway chain slicing at interchanges; applies to non-local plates |
+| Hangzhou | `cities/hangzhou.html` | 597 km² | Union of Shangcheng, Gongshu, Xihu and Binjiang districts (the post-2021 four districts corresponding to the notice's original six), administrative borders |
+| Ningbo | `cities/ningbo.html` | 211 km² | Eight-road central-city enclosure traced road by road; interchange gaps bridged along the real network, northern edge follows the continuous elevated ring |
+| Wenzhou | `cities/wenzhou.html` | 70 km² | Ten notice roads plus the Oujiang river centreline; junctions from pairwise intersection, gaps filled along the real road network |
 
 Several cities need a note on representation:
 
@@ -82,6 +85,21 @@ Several cities need a note on representation:
 - **Nantong**'s enclosure follows notice roads on the west/north/east and closes along the **Yangtze
   shoreline** plus the Kuzi Port river on the south; interior roads named in the notice (江海大道, 通京大道)
   are not treated as boundaries. Historical breaks where roads no longer meet are joined by short straight links.
+- **Hangzhou** restricts by administrative area: the polygon is the four districts Shangcheng, Gongshu,
+  Xihu and Binjiang. The 2017 notice names six pre-2021 districts (上城, 下城, 江干, 拱墅, 西湖, 滨江);
+  after the 2021 reorganisation 下城 merged into 拱墅 and 江干 into 上城, so the four current districts cover
+  the same area. Motorcycles registered in the six districts before the notice may ride on designated
+  routes with police approval.
+- **Ningbo**'s enclosure follows the eight roads named in the 2012 notice (北环东路/西路, 机场北路/机场路,
+  鄞州大道, 鄞县大道, 东环南路/北路); a 2026 administrative-review decision confirms it is still in force.
+  Several roads exist as both ground level and elevated carriageways in OSM, so the boundary follows one
+  continuous layer; gaps at interchanges are filled by shortest paths on the real network, with one short
+  straight link at the north-east interchange. Some interior roads and the airport are exempt corridors.
+- **Wenzhou**'s enclosure follows the ten roads listed in the 2025-04-11 notice plus the **Oujiang river
+  centreline** on the north. The notice's 双南线 has moved and no longer meets the north-west corner, so the
+  corner goes directly 翠微大道 → 泰力路; other gaps are filled by real-network shortest paths and short
+  straight links along road direction. Three smaller time-limited zones and line-based bans elsewhere in
+  the notice are not drawn.
 
 **Why the rest are still schematic**: a real boundary needs the listed roads to form a *closed* loop in
 OpenStreetMap. Many notices only name the roads where riding is banned (not a closed perimeter), several
