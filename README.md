@@ -16,7 +16,8 @@ provincial-level administrative region (31 regions covered). Each city is a stan
 | Notices, regulations, road lists, official source links | Verified city by city |
 | Real, geometry-derived boundary polygons | **29 cities** (see table below) |
 | Schematic boundary polygons | **12 cities** — a city-sized ring, clearly labelled, not the real boundary |
-| 14 cities with no enclosing zone | Notice-only pages, **no polygon and no point-in-area test** |
+| 11 cities with linear restrictions only | Notice pages with **drawn ban road segments**, no polygon and no point-in-area test |
+| 3 cities with no drawable restriction | Notice-only pages, **no polygon and no point-in-area test** |
 
 Cities whose boundary is now traced on the real OpenStreetMap road network:
 
@@ -56,9 +57,12 @@ Several cities need a note on representation:
   bureaus, transport departments, 12345 answers and administrative-review decisions). A few cities still
   cite a police WeChat account or a local government media report when no web page from the issuing
   department is publicly available; those are marked as such on the page.
-- **Beijing, Xi'an, Jinan, Xining and Urumqi** were changed from drawn areas to notice-only pages: their
-  latest official rules are plate-, road-, time- or displacement-based, not a single closed polygon, so
-  drawing a ring would be misleading. The pages list the restricted roads/conditions instead.
+- **Beijing, Xi'an, Jinan, Xining, Urumqi, Chongqing, Jinhua, Taizhou, Weifang, Lhasa and Yinchuan**
+  have no single closed ban polygon: their latest official rules are plate-, road-, time- or
+  displacement-based. Their pages remain notice pages, but the restricted roads / expressways / tunnels
+  are now drawn as magenta line segments from the real OpenStreetMap network. No closed area is drawn and
+  no point-in-area test is offered. Three remaining cities (Taiyuan, Hohhot, Lanzhou) have no currently
+  effective, publicly specified city ban roads, so their pages stay text-only.
 - **Chongqing** (`cities/chongqing.html`, 说明页) has no city-wide enclosed ban zone: motorcycles are
   banned from expressways and the Inner Ring Expressway, plus a few road/time-specific restrictions.
   Drawing a closed polygon would be misleading, so the page lists the restricted roads instead.

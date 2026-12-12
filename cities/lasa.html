@@ -49,26 +49,28 @@ button.primary:hover{background:#b8005e;color:#fff}
 .wm{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:6;pointer-events:none;font-size:15px;font-weight:700;letter-spacing:.08em;color:#92400e;opacity:.8;text-shadow:0 1px 0 #fff,0 0 10px #fff,0 0 3px #fff;white-space:nowrap}
 body.noban .legend{background:#f0fdf4;border-color:#bbf7d0}
 body.noban .legend .swatch{display:none}
-body.noban .toggles label.tgl-poly,body.noban .toggles label.tgl-road,body.noban .probe{display:none}
+body.noban .toggles label.tgl-poly,body.noban .probe{display:none}
+body.noban:not(.lineonly) .toggles label.tgl-road,body.noban:not(.lineonly) .legend .swatch{display:none}
+body.lineonly .legend .swatch{background:transparent;border:0;border-top:3px solid var(--accent);border-radius:0;height:0;margin-top:12px}
 @media (max-width:760px){.panel{left:8px;right:8px;top:auto;bottom:8px;width:auto;max-height:46vh;padding:14px}.credit{display:none}}
 </style>
 <script src="https://map.qq.com/api/gljs?v=1.exp&key=OB4BZ-D4W3U-B7VVO-4PJWW-6TKDJ-WPB77"></script>
 </head>
-<body class="noban">
+<body class="noban lineonly">
 <div id="map"></div>
 
 <aside class="panel">
   <div class="eyebrow">腾讯地图 · 政策区域叠加</div>
   <h1>拉萨禁摩区域</h1>
   <div class="badges">
-    <span class="badge hot">已解禁 / 无禁摩区</span>
+    <span class="badge hot">高速禁摩 · 市区不限</span>
     <span class="badge">拉萨市区无摩托车禁行通告（西藏全境高速禁止摩托车）</span>
     <span class="badge">GCJ-02</span>
-    <span class="badge">无合围区</span>
+    <span class="badge">线状禁摩路段 · 不闭合</span>
   </div>
   <div class="legend">
     <div class="swatch"></div>
-    <p>该市无明确禁摩合围区，本页不绘制禁摩范围。<span class="sub">已解禁 / 无禁摩区，以下为通告与通行说明。</span></p>
+    <p>紫红色线为官方通告列明的禁摩/限行路段；本城没有统一闭合禁摩面，因此不绘制面状范围。<span class="sub">西藏全境高速公路禁止摩托车驶入，含 G4218 雅叶高速拉林段；本图仅绘制城市周边高速路段。</span></p>
   </div>
   <div class="controls">
     <h2>图层与操作</h2>
@@ -86,7 +88,7 @@ body.noban .toggles label.tgl-poly,body.noban .toggles label.tgl-road,body.noban
   <div class="status" id="status">正在加载边界几何…</div>
   <div class="probe">
     <h2>点击地图测一测</h2>
-    <p>本页不绘制禁摩范围，无需测点。</p>
+    <p>本页仅绘制禁摩路段，不做面状范围判定。</p>
     <div class="result" id="result">尚未选点 · 点击地图后显示结果</div>
   </div>
   <div class="roads">
@@ -95,19 +97,19 @@ body.noban .toggles label.tgl-poly,body.noban .toggles label.tgl-road,body.noban
   </div>
   <div class="warning">
     <h2>精度与免责</h2>
-    <p>该市无明确禁摩合围区。本页不绘制禁摩范围，仅提供通告与通行说明；内容已核实，但不构成通行建议，以现场标志和警方最新通告为准。</p>
+    <p>高速禁行依据自治区层面规定，市区没有统一禁摩通告，不具法定效力，以现场标志和警方最新通告为准。 路段几何取自 OpenStreetMap 同名道路真实走线并转换为 GCJ-02，按通告所列道路绘制、未逐路口裁切到通告端点，不强行闭合。不具法定效力，以现场标志和警方最新通告为准。</p>
   </div>
   <div class="sources">
     <h2>资料来源</h2>
     <a href="https://lasa.gov.cn/lasa/zfdt/202608/2488555d67ca4f8098d01465bd6d4425.shtml" rel="noopener" target="_blank">拉萨市区无摩托车禁行通告（西藏全境高速禁止摩托车）</a>
     <a href="https://ga.lasa.gov.cn/lsga/jqtb/202005/804113cdfd0d4b33b527d73021f9a74b.shtml" rel="noopener" target="_blank">补充来源</a>
-    <span style="display:block;font-size:11px;color:#0f766e;margin-top:5px">边界几何：本页不绘制禁摩范围（该市无禁摩合围区）</span>
+    <a href="https://www.openstreetmap.org/copyright" rel="noopener" target="_blank">路段几何：OpenStreetMap 贡献者（ODbL，经 GCJ-02 转换）</a>
   </div>
 </aside>
-<div class="credit">底图：腾讯地图 · GCJ-02 · 该市无现行禁摩合围区（已解禁 / 未检索到禁摩通告）</div>
+<div class="credit">底图：腾讯地图 · GCJ-02 · 已绘制城市周边高速禁摩路段 · 非闭合禁摩面</div>
 <div class="fatal" id="fatal"><div><strong>地图未能加载</strong><br>请检查网络后刷新。图层操作与坐标数据仍可正常使用。</div></div>
 <script>
-const RING_DATA = {"segments":[],"ring":[],"meta":{"points":0,"area_km2":0,"mode":"none","matched":0,"total":0}};
+const RING_DATA = {"ring":[],"segments":[{"name":"雅叶高速拉林段（高速禁摩）","path":[[29.619322,91.045238],[29.618905,91.044649],[29.618241,91.043879],[29.616812,91.042524],[29.616102,91.041958],[29.61541,91.041539],[29.614836,91.041233],[29.614174,91.040967],[29.613546,91.040773],[29.61291,91.040635],[29.611644,91.040453],[29.608327,91.040139],[29.599091,91.03909],[29.598569,91.039052],[29.58995,91.038134],[29.586522,91.037443],[29.585072,91.037062],[29.583301,91.036539],[29.581691,91.035994],[29.579654,91.035152],[29.57793,91.034361],[29.576044,91.033399],[29.574948,91.032752],[29.570734,91.030183],[29.563649,91.025827],[29.561226,91.024377],[29.560019,91.023758],[29.559027,91.023361],[29.557882,91.022953],[29.556822,91.022684],[29.555331,91.022397],[29.553739,91.022237],[29.549415,91.021875],[29.548114,91.02158],[29.547051,91.021234]],"length_km":8.47},{"name":"雅叶高速拉林段（高速禁摩）","path":[[29.575225,91.033056],[29.576194,91.033625],[29.577928,91.034501],[29.579684,91.035312],[29.580876,91.035811],[29.582911,91.036583],[29.583201,91.036676],[29.585084,91.037212],[29.586737,91.03763],[29.589937,91.038255],[29.603605,91.039726],[29.607934,91.040249],[29.612155,91.040654],[29.612904,91.040776]],"length_km":4.26},{"name":"林拉公路（高速禁摩）","path":[[29.660903,91.323503],[29.659816,91.322603],[29.65777,91.320639],[29.656151,91.319031],[29.655937,91.318794],[29.655677,91.318445],[29.655309,91.317883],[29.654848,91.317091],[29.654268,91.315872],[29.653948,91.315051],[29.653724,91.314196],[29.653495,91.313133],[29.653419,91.312575],[29.653349,91.311853],[29.65334,91.311517],[29.653352,91.310264],[29.653414,91.309588],[29.653532,91.308772],[29.654035,91.306131],[29.654162,91.304898],[29.654206,91.304023],[29.654187,91.303121],[29.654129,91.302412],[29.654045,91.301758],[29.65366,91.299534],[29.653573,91.298889],[29.660903,91.323503],[29.662227,91.324629],[29.663123,91.32556],[29.663916,91.326659],[29.664499,91.327587],[29.665107,91.328723],[29.665574,91.329805],[29.666042,91.331379],[29.666309,91.33291],[29.66635,91.33355],[29.666337,91.335387],[29.666294,91.336234],[29.666184,91.337076],[29.66603,91.337855],[29.665915,91.338273],[29.66555,91.339357],[29.664745,91.341999],[29.664074,91.344633],[29.66356,91.346387],[29.66297,91.348529],[29.662847,91.349056],[29.662586,91.3504],[29.662456,91.351396],[29.662342,91.352963],[29.662187,91.359113]],"length_km":8.94},{"name":"林拉公路（高速禁摩）","path":[[29.661068,91.323322],[29.662512,91.324593],[29.663272,91.325352],[29.661068,91.323322],[29.660032,91.322491],[29.659107,91.321681],[29.65752,91.320227],[29.656073,91.318794],[29.655759,91.318392],[29.654994,91.317134],[29.65458,91.316299],[29.654306,91.315696],[29.65409,91.315148],[29.65395,91.314728],[29.653691,91.313624],[29.653588,91.313059],[29.653468,91.312145],[29.653438,91.311538],[29.653457,91.310243],[29.653515,91.309615],[29.653608,91.30892],[29.654121,91.30622],[29.654193,91.305686],[29.654274,91.304757],[29.654295,91.304015],[29.654284,91.303117],[29.654231,91.302396],[29.653947,91.30061],[29.65377,91.299768],[29.653631,91.298761],[29.653588,91.298113],[29.653577,91.297498],[29.653585,91.296846],[29.653648,91.296046],[29.653738,91.295461],[29.653869,91.294784],[29.654506,91.292891],[29.65511,91.291315],[29.655446,91.290142],[29.655539,91.289656],[29.655717,91.288501],[29.655847,91.2874],[29.655851,91.286665],[29.655824,91.285563],[29.655508,91.28062],[29.654921,91.27201],[29.654867,91.271478],[29.654755,91.270798],[29.654634,91.270217],[29.654472,91.26965],[29.654155,91.268727],[29.653968,91.268244],[29.653621,91.267493],[29.653323,91.266951],[29.65301,91.266462],[29.651564,91.264428]],"length_km":6.82}],"meta":{"mode":"line","points":156,"segments":4,"length_km":28.5,"method":"OpenStreetMap named road chains, WGS-84 to GCJ-02"}};
 const BAN_PATH = RING_DATA.ring;
 const ROAD_SEGMENTS = RING_DATA.segments || [];
 const LANDMARKS = [];
@@ -115,7 +117,7 @@ const CENTER = [29.652, 91.1721];
 const ZOOM = 11;
 const SCHEMATIC = false;
 const HAS_BAN = false;
-const STATUS_TEXT = "该市无现行禁摩合围区（已解禁 / 未检索到禁摩通告） · 供参考，非权威边界";
+const STATUS_TEXT = "已绘制城市周边高速禁摩路段 · 非闭合禁摩面 · 供参考，非权威边界";
 let map, polygonLayer, roadLayer, roadLabelLayer, labelLayer, clickLayer, bounds, bound=false, activeRing=BAN_PATH.map(p=>[p[0],p[1]]);
 
 function setStatus(t,w){const e=document.getElementById('status');if(!e)return;e.textContent=t;e.className=w?'status warn':'status';}
@@ -146,7 +148,10 @@ function init(){
     const hasRing=BAN_PATH.length>=3;
     if(hasRing){const lats=BAN_PATH.map(p=>p[0]),lngs=BAN_PATH.map(p=>p[1]);
       bounds=new TMap.LatLngBounds(new TMap.LatLng(Math.min.apply(null,lats),Math.min.apply(null,lngs)),new TMap.LatLng(Math.max.apply(null,lats),Math.max.apply(null,lngs)));}
-    else{bounds=new TMap.LatLngBounds(new TMap.LatLng(CENTER[0]-0.03,CENTER[1]-0.03),new TMap.LatLng(CENTER[0]+0.03,CENTER[1]+0.03));}
+    else{const pts=[];ROAD_SEGMENTS.forEach(s=>(s.path||[]).forEach(p=>pts.push(p)));
+      if(pts.length){const lats=pts.map(p=>p[0]),lngs=pts.map(p=>p[1]);
+        bounds=new TMap.LatLngBounds(new TMap.LatLng(Math.min.apply(null,lats),Math.min.apply(null,lngs)),new TMap.LatLng(Math.max.apply(null,lats),Math.max.apply(null,lngs)));}
+      else{bounds=new TMap.LatLngBounds(new TMap.LatLng(CENTER[0]-0.03,CENTER[1]-0.03),new TMap.LatLng(CENTER[0]+0.03,CENTER[1]+0.03));}}
     map=new TMap.Map('map',{center:new TMap.LatLng(CENTER[0],CENTER[1]),zoom:ZOOM,pitch:0,rotation:0});
     if(HAS_BAN&&hasRing){polygonLayer=new TMap.MultiPolygon({id:'ban-area',map:map,styles:{ban:new TMap.PolygonStyle({color:SCHEMATIC?'rgba(214,0,110,0.03)':'rgba(214,0,110,0.16)',showBorder:true,borderColor:SCHEMATIC?'#b45c86':'#d6006e',borderWidth:SCHEMATIC?2:3})},geometries:[{id:'ban',styleId:'ban',paths:BAN_PATH.map(p=>new TMap.LatLng(p[0],p[1]))}]});}
     roadLayer=new TMap.MultiPolyline({id:'roads',map:map,styles:{road:new TMap.PolylineStyle({color:'#d6006e',width:5,borderWidth:1,borderColor:'#ffffff'})},geometries:[]});

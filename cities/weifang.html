@@ -49,26 +49,28 @@ button.primary:hover{background:#b8005e;color:#fff}
 .wm{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:6;pointer-events:none;font-size:15px;font-weight:700;letter-spacing:.08em;color:#92400e;opacity:.8;text-shadow:0 1px 0 #fff,0 0 10px #fff,0 0 3px #fff;white-space:nowrap}
 body.noban .legend{background:#f0fdf4;border-color:#bbf7d0}
 body.noban .legend .swatch{display:none}
-body.noban .toggles label.tgl-poly,body.noban .toggles label.tgl-road,body.noban .probe{display:none}
+body.noban .toggles label.tgl-poly,body.noban .probe{display:none}
+body.noban:not(.lineonly) .toggles label.tgl-road,body.noban:not(.lineonly) .legend .swatch{display:none}
+body.lineonly .legend .swatch{background:transparent;border:0;border-top:3px solid var(--accent);border-radius:0;height:0;margin-top:12px}
 @media (max-width:760px){.panel{left:8px;right:8px;top:auto;bottom:8px;width:auto;max-height:46vh;padding:14px}.credit{display:none}}
 </style>
 <script src="https://map.qq.com/api/gljs?v=1.exp&key=OB4BZ-D4W3U-B7VVO-4PJWW-6TKDJ-WPB77"></script>
 </head>
-<body class="noban">
+<body class="noban lineonly">
 <div id="map"></div>
 
 <aside class="panel">
   <div class="eyebrow">腾讯地图 · 政策区域叠加</div>
   <h1>潍坊禁摩区域</h1>
   <div class="badges">
-    <span class="badge hot">已解禁 / 无禁摩区</span>
+    <span class="badge hot">高架路禁摩</span>
     <span class="badge">潍坊市公安局交通警察支队关于宝通街快速路限制通行的规定（2021-12-27公告</span>
     <span class="badge">GCJ-02</span>
-    <span class="badge">无合围区</span>
+    <span class="badge">线状禁摩路段 · 不闭合</span>
   </div>
   <div class="legend">
     <div class="swatch"></div>
-    <p>该市无明确禁摩合围区，本页不绘制禁摩范围。<span class="sub">已解禁 / 无禁摩区，以下为通告与通行说明。</span></p>
+    <p>紫红色线为官方通告列明的禁摩/限行路段；本城没有统一闭合禁摩面，因此不绘制面状范围。<span class="sub">宝通街（和平路—志远路）高架路禁止摩托车通行，地面道路可正常通行；噪声超过 80 分贝的机动车另有分时段禁行。</span></p>
   </div>
   <div class="controls">
     <h2>图层与操作</h2>
@@ -86,7 +88,7 @@ body.noban .toggles label.tgl-poly,body.noban .toggles label.tgl-road,body.noban
   <div class="status" id="status">正在加载边界几何…</div>
   <div class="probe">
     <h2>点击地图测一测</h2>
-    <p>本页不绘制禁摩范围，无需测点。</p>
+    <p>本页仅绘制禁摩路段，不做面状范围判定。</p>
     <div class="result" id="result">尚未选点 · 点击地图后显示结果</div>
   </div>
   <div class="roads">
@@ -95,20 +97,20 @@ body.noban .toggles label.tgl-poly,body.noban .toggles label.tgl-road,body.noban
   </div>
   <div class="warning">
     <h2>精度与免责</h2>
-    <p>该市无明确禁摩合围区。本页不绘制禁摩范围，仅提供通告与通行说明；内容已核实，但不构成通行建议，以现场标志和警方最新通告为准。</p>
+    <p>现行规定为按道路管理，不构成闭合禁摩面，不具法定效力，以现场标志和警方最新通告为准。 路段几何取自 OpenStreetMap 同名道路真实走线并转换为 GCJ-02，按通告所列道路绘制、未逐路口裁切到通告端点，不强行闭合。不具法定效力，以现场标志和警方最新通告为准。</p>
   </div>
   <div class="sources">
     <h2>资料来源</h2>
     <a href="https://mp.weixin.qq.com/s?__biz=MzA4MjM5MTMyMQ==&amp;mid=2653028369&amp;idx=1&amp;sn=9ac3f757330aadc77d52b7b16b132cb8" rel="noopener" target="_blank">潍坊市公安局交通警察支队关于宝通街快速路限制通行的规定（2021-12-27公告）</a>
     <a href="https://www.weifang.gov.cn/xxgk/webapp/doc/wordnew/5689335" rel="noopener" target="_blank">补充来源</a>
     <a href="http://wfwb.wfnews.com.cn/content/20211230/Articel03002EL.htm" rel="noopener" target="_blank">补充来源</a>
-    <span style="display:block;font-size:11px;color:#0f766e;margin-top:5px">边界几何：本页不绘制禁摩范围（该市无禁摩合围区）</span>
+    <a href="https://www.openstreetmap.org/copyright" rel="noopener" target="_blank">路段几何：OpenStreetMap 贡献者（ODbL，经 GCJ-02 转换）</a>
   </div>
 </aside>
-<div class="credit">底图：腾讯地图 · GCJ-02 · 该市无现行禁摩合围区（已解禁 / 未检索到禁摩通告）</div>
+<div class="credit">底图：腾讯地图 · GCJ-02 · 已绘制宝通街高架禁摩路段 · 非闭合禁摩面</div>
 <div class="fatal" id="fatal"><div><strong>地图未能加载</strong><br>请检查网络后刷新。图层操作与坐标数据仍可正常使用。</div></div>
 <script>
-const RING_DATA = {"segments":[],"ring":[],"meta":{"points":0,"area_km2":0,"mode":"none","matched":0,"total":0}};
+const RING_DATA = {"ring":[],"segments":[{"name":"宝通街高架路（禁摩，地面可通行）","path":[[36.670374,119.093599],[36.670405,119.091487],[36.670329,119.099206],[36.67034,119.10094],[36.67041,119.102946],[36.670676,119.107198],[36.671037,119.111979],[36.671212,119.115055],[36.672292,119.13122],[36.672333,119.13205],[36.67252,119.134577],[36.67264,119.135447],[36.672741,119.135896],[36.672926,119.136506],[36.673165,119.13719],[36.673578,119.138007],[36.673882,119.138491],[36.674279,119.139038],[36.675545,119.140444],[36.678059,119.143144],[36.678922,119.144175],[36.679412,119.144992],[36.679752,119.145704],[36.6801,119.146573],[36.680321,119.147429],[36.680497,119.148466],[36.680549,119.149592],[36.680455,119.167565],[36.680474,119.174438],[36.680404,119.184894],[36.680408,119.189768],[36.680388,119.192104]],"length_km":9.52}],"meta":{"mode":"line","points":32,"segments":1,"length_km":9.5,"method":"OpenStreetMap named road chains, WGS-84 to GCJ-02"}};
 const BAN_PATH = RING_DATA.ring;
 const ROAD_SEGMENTS = RING_DATA.segments || [];
 const LANDMARKS = [];
@@ -116,7 +118,7 @@ const CENTER = [36.7073, 126.7069];
 const ZOOM = 11;
 const SCHEMATIC = false;
 const HAS_BAN = false;
-const STATUS_TEXT = "该市无现行禁摩合围区（已解禁 / 未检索到禁摩通告） · 供参考，非权威边界";
+const STATUS_TEXT = "已绘制宝通街高架禁摩路段 · 非闭合禁摩面 · 供参考，非权威边界";
 let map, polygonLayer, roadLayer, roadLabelLayer, labelLayer, clickLayer, bounds, bound=false, activeRing=BAN_PATH.map(p=>[p[0],p[1]]);
 
 function setStatus(t,w){const e=document.getElementById('status');if(!e)return;e.textContent=t;e.className=w?'status warn':'status';}
@@ -147,7 +149,10 @@ function init(){
     const hasRing=BAN_PATH.length>=3;
     if(hasRing){const lats=BAN_PATH.map(p=>p[0]),lngs=BAN_PATH.map(p=>p[1]);
       bounds=new TMap.LatLngBounds(new TMap.LatLng(Math.min.apply(null,lats),Math.min.apply(null,lngs)),new TMap.LatLng(Math.max.apply(null,lats),Math.max.apply(null,lngs)));}
-    else{bounds=new TMap.LatLngBounds(new TMap.LatLng(CENTER[0]-0.03,CENTER[1]-0.03),new TMap.LatLng(CENTER[0]+0.03,CENTER[1]+0.03));}
+    else{const pts=[];ROAD_SEGMENTS.forEach(s=>(s.path||[]).forEach(p=>pts.push(p)));
+      if(pts.length){const lats=pts.map(p=>p[0]),lngs=pts.map(p=>p[1]);
+        bounds=new TMap.LatLngBounds(new TMap.LatLng(Math.min.apply(null,lats),Math.min.apply(null,lngs)),new TMap.LatLng(Math.max.apply(null,lats),Math.max.apply(null,lngs)));}
+      else{bounds=new TMap.LatLngBounds(new TMap.LatLng(CENTER[0]-0.03,CENTER[1]-0.03),new TMap.LatLng(CENTER[0]+0.03,CENTER[1]+0.03));}}
     map=new TMap.Map('map',{center:new TMap.LatLng(CENTER[0],CENTER[1]),zoom:ZOOM,pitch:0,rotation:0});
     if(HAS_BAN&&hasRing){polygonLayer=new TMap.MultiPolygon({id:'ban-area',map:map,styles:{ban:new TMap.PolygonStyle({color:SCHEMATIC?'rgba(214,0,110,0.03)':'rgba(214,0,110,0.16)',showBorder:true,borderColor:SCHEMATIC?'#b45c86':'#d6006e',borderWidth:SCHEMATIC?2:3})},geometries:[{id:'ban',styleId:'ban',paths:BAN_PATH.map(p=>new TMap.LatLng(p[0],p[1]))}]});}
     roadLayer=new TMap.MultiPolyline({id:'roads',map:map,styles:{road:new TMap.PolylineStyle({color:'#d6006e',width:5,borderWidth:1,borderColor:'#ffffff'})},geometries:[]});

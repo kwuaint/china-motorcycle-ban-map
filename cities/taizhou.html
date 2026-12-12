@@ -49,12 +49,14 @@ button.primary:hover{background:#b8005e;color:#fff}
 .wm{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:6;pointer-events:none;font-size:15px;font-weight:700;letter-spacing:.08em;color:#92400e;opacity:.8;text-shadow:0 1px 0 #fff,0 0 10px #fff,0 0 3px #fff;white-space:nowrap}
 body.noban .legend{background:#f0fdf4;border-color:#bbf7d0}
 body.noban .legend .swatch{display:none}
-body.noban .toggles label.tgl-poly,body.noban .toggles label.tgl-road,body.noban .probe{display:none}
+body.noban .toggles label.tgl-poly,body.noban .probe{display:none}
+body.noban:not(.lineonly) .toggles label.tgl-road,body.noban:not(.lineonly) .legend .swatch{display:none}
+body.lineonly .legend .swatch{background:transparent;border:0;border-top:3px solid var(--accent);border-radius:0;height:0;margin-top:12px}
 @media (max-width:760px){.panel{left:8px;right:8px;top:auto;bottom:8px;width:auto;max-height:46vh;padding:14px}.credit{display:none}}
 </style>
 <script src="https://map.qq.com/api/gljs?v=1.exp&key=OB4BZ-D4W3U-B7VVO-4PJWW-6TKDJ-WPB77"></script>
 </head>
-<body class="noban">
+<body class="noban lineonly">
 <div id="map"></div>
 
 <aside class="panel">
@@ -64,11 +66,11 @@ body.noban .toggles label.tgl-poly,body.noban .toggles label.tgl-road,body.noban
     <span class="badge hot">线状限行 · 无闭合面</span>
     <span class="badge">台州市公安局交通警察局关于市区部分路段对大排量摩托车实施限行措施的通告</span>
     <span class="badge">GCJ-02</span>
-    <span class="badge">线状/分时段限行</span>
+    <span class="badge">线状禁摩路段 · 不闭合</span>
   </div>
   <div class="legend">
     <div class="swatch"></div>
-    <p>台州的摩托车限行均为线状路段，不构成闭合区域，因此本页不绘制范围。<span class="sub">排量 300ml 及以上二轮普通摩托车（无离合换挡式除外）在以下路段分时段禁行：椒江区白云山中路（市府大道—中心大道）、市府大道（机场路—学院路）、枫南路（机场路—东环大道）8:30—17:30 与 22:00—次日 7:00；黄岩区县前街（劳动北路—环城西路）8:30—17:30；路桥区文化路（财富大道—灵山街）8:30—17:30，南官大道（路桥大道—文化路）、双水路（银座街—灵山街）8:30—17:30 与 22:00—次日 7:00。内环快速路主线、一江山大道主线全程禁止摩托车通行。</span></p>
+    <p>紫红色线为官方通告列明的禁摩/限行路段；本城没有统一闭合禁摩面，因此不绘制面状范围。<span class="sub">排量 300ml 及以上二轮普通摩托车（无离合换挡式除外）在以下路段分时段禁行：椒江区白云山中路（市府大道—中心大道）、市府大道（机场路—学院路）、枫南路（机场路—东环大道）8:30—17:30 与 22:00—次日 7:00；黄岩区县前街（劳动北路—环城西路）8:30—17:30；路桥区文化路（财富大道—灵山街）8:30—17:30，南官大道（路桥大道—文化路）、双水路（银座街—灵山街）8:30—17:30 与 22:00—次日 7:00。内环快速路主线、一江山大道主线全程禁止摩托车通行。</span></p>
   </div>
   <div class="controls">
     <h2>图层与操作</h2>
@@ -86,7 +88,7 @@ body.noban .toggles label.tgl-poly,body.noban .toggles label.tgl-road,body.noban
   <div class="status" id="status">正在加载边界几何…</div>
   <div class="probe">
     <h2>点击地图测一测</h2>
-    <p>本页不绘制禁摩范围，无需测点。</p>
+    <p>本页仅绘制禁摩路段，不做面状范围判定。</p>
     <div class="result" id="result">尚未选点 · 点击地图后显示结果</div>
   </div>
   <div class="roads">
@@ -95,19 +97,19 @@ body.noban .toggles label.tgl-poly,body.noban .toggles label.tgl-road,body.noban
   </div>
   <div class="warning">
     <h2>精度与免责</h2>
-    <p>上述限行均为按道路/路段的线状管理（快速路主线全天禁摩，普通路段分车型分时段禁行），画成闭合面会误导，故本页只列限行道路与时段。排量低于 300ml 及无离合换挡式摩托车不受普通路段限行约束；军警、消防、应急抢险摩托车除外。不构成通行建议，以现场标志和警方最新通告为准。</p>
+    <p>上述限行均为按道路/路段的线状管理（快速路主线全天禁摩，普通路段分车型分时段禁行），画成闭合面会误导，故本页只列限行道路与时段。排量低于 300ml 及无离合换挡式摩托车不受普通路段限行约束；军警、消防、应急抢险摩托车除外。不构成通行建议，以现场标志和警方最新通告为准。 路段几何取自 OpenStreetMap 同名道路真实走线并转换为 GCJ-02，按通告所列道路绘制、未逐路口裁切到通告端点，不强行闭合。不具法定效力，以现场标志和警方最新通告为准。</p>
   </div>
   <div class="sources">
     <h2>资料来源</h2>
     <a href="https://www.zjtz.gov.cn/art/2024/5/27/art_1229049739_59090231.html" rel="noopener" target="_blank">台州市公安局交通警察局关于市区部分路段对大排量摩托车实施限行措施的通告</a>
     <a href="https://www.zjtz.gov.cn/col/col1229198170/art/2026/art_ce8ca9ada93248c8a021041920397960.html" rel="noopener" target="_blank">补充来源</a>
-    <span style="display:block;font-size:11px;color:#0f766e;margin-top:5px">边界几何：本页不绘制禁摩范围（该市无禁摩合围区）</span>
+    <a href="https://www.openstreetmap.org/copyright" rel="noopener" target="_blank">路段几何：OpenStreetMap 贡献者（ODbL，经 GCJ-02 转换）</a>
   </div>
 </aside>
-<div class="credit">底图：腾讯地图 · GCJ-02 · 无闭合禁摩面：椒江/黄岩/路桥若干路段线状分时段限行 + 两条快速路主线禁摩</div>
+<div class="credit">底图：腾讯地图 · GCJ-02 · 已绘制快速路主线与分时段限行路段 · 非闭合禁摩面</div>
 <div class="fatal" id="fatal"><div><strong>地图未能加载</strong><br>请检查网络后刷新。图层操作与坐标数据仍可正常使用。</div></div>
 <script>
-const RING_DATA = {"ring":[],"segments":[],"meta":{"mode":"none"}};
+const RING_DATA = {"ring":[],"segments":[{"name":"白云山中路（300ml+ 分时段）","path":[[28.662199,121.419785],[28.657465,121.42291],[28.657136,121.423096],[28.6567,121.423267],[28.656181,121.42341],[28.655691,121.423468],[28.655377,121.423484],[28.655037,121.423468],[28.654564,121.423392],[28.653372,121.423098]],"length_km":1.07},{"name":"市府大道（300ml+ 分时段）","path":[[28.652742,121.511663],[28.652265,121.509234],[28.651701,121.505876],[28.651032,121.501099],[28.649974,121.493802],[28.649673,121.491414],[28.649354,121.488115],[28.649293,121.485957],[28.648995,121.480451],[28.648114,121.467335],[28.647875,121.463074],[28.647879,121.462208],[28.648324,121.458725],[28.650783,121.440966],[28.651756,121.432935],[28.651872,121.432092],[28.655019,121.414891],[28.655725,121.41142],[28.655879,121.40323],[28.656059,121.39623],[28.656077,121.394233],[28.656188,121.389931],[28.656244,121.386371],[28.656292,121.38487],[28.656282,121.383541],[28.65624,121.382632],[28.656055,121.38041],[28.655809,121.377836],[28.655503,121.374324],[28.655019,121.369328]],"length_km":14.05},{"name":"枫南路（300ml+ 分时段）","path":[[28.660812,121.448582],[28.660749,121.452474],[28.660812,121.448582],[28.660787,121.443592],[28.660875,121.437263]],"length_km":1.87},{"name":"县前街（300ml+ 分时段）","path":[[28.648495,121.266687],[28.648452,121.265383],[28.648495,121.266687],[28.648582,121.266817],[28.64857,121.269192],[28.648495,121.266687],[28.648466,121.26682],[28.648444,121.271093],[28.648414,121.271492],[28.64824,121.272441],[28.647851,121.273683],[28.647881,121.27386],[28.648237,121.27292],[28.648346,121.272547],[28.64855,121.271425],[28.648554,121.271092]],"length_km":1.74},{"name":"文化路（300ml+ 分时段）","path":[[28.567795,121.369748],[28.567869,121.368977],[28.567902,121.36842],[28.567996,121.367912],[28.568073,121.367663],[28.56828,121.367136],[28.568397,121.36691],[28.569238,121.365812],[28.569488,121.365265],[28.569752,121.364462],[28.572234,121.353331],[28.572591,121.35183],[28.574955,121.348267],[28.575191,121.347841],[28.575587,121.346834],[28.576034,121.346295],[28.576568,121.345741],[28.577076,121.345032],[28.577622,121.344082],[28.578365,121.34228],[28.580841,121.332813],[28.584166,121.319905],[28.58473,121.317162],[28.584865,121.316578],[28.584881,121.316022],[28.584818,121.315416],[28.584712,121.314953],[28.584498,121.31447],[28.584061,121.313659],[28.583921,121.313458]],"length_km":5.93},{"name":"南官大道（300ml+ 分时段）","path":[[28.569113,121.36598],[28.574639,121.370218],[28.575832,121.370643],[28.575883,121.370676],[28.579544,121.371217],[28.584541,121.371808],[28.585687,121.371991],[28.587432,121.372237],[28.589447,121.372437]],"length_km":2.39},{"name":"双水路（300ml+ 分时段）","path":[[28.592174,121.395474],[28.592289,121.394197],[28.59276,121.386284],[28.592932,121.385183],[28.593115,121.382877],[28.593433,121.378081],[28.593565,121.375738],[28.593774,121.373123],[28.594375,121.363419],[28.594805,121.355731],[28.594828,121.354275],[28.594797,121.353223],[28.594816,121.352598],[28.595066,121.349937],[28.595579,121.346404],[28.595946,121.34443],[28.597124,121.337682],[28.597645,121.334529],[28.598145,121.33173],[28.59802,121.331727],[28.597516,121.334516],[28.597001,121.337663],[28.595695,121.344699],[28.594957,121.349924],[28.594695,121.352665],[28.594605,121.353255],[28.594567,121.354177]],"length_km":8.51},{"name":"一江山大道主线（全天禁摩）","path":[[28.630843,121.335642],[28.630673,121.337236],[28.630061,121.342437],[28.629572,121.346953],[28.629486,121.34804],[28.629443,121.349029],[28.629446,121.349722],[28.629482,121.350699],[28.630341,121.358779],[28.630356,121.359861],[28.630242,121.361877],[28.630138,121.363059],[28.630003,121.364358],[28.629736,121.366579],[28.629533,121.368078],[28.629363,121.370113],[28.629363,121.370817],[28.629468,121.371971],[28.629646,121.375095],[28.629752,121.377331],[28.630348,121.38789],[28.630572,121.392352],[28.630572,121.394415],[28.630174,121.409629],[28.630111,121.413097],[28.630043,121.414756],[28.630054,121.416999],[28.629935,121.420792],[28.629884,121.4219],[28.62982,121.422709],[28.629738,121.423391],[28.628004,121.433403],[28.626958,121.439292],[28.624519,121.453494],[28.623876,121.456963],[28.623494,121.460963],[28.623954,121.468952],[28.624592,121.477983],[28.625318,121.490424],[28.625472,121.492072],[28.62563,121.493445],[28.626226,121.497856],[28.626469,121.499324],[28.626748,121.501198],[28.627704,121.508247],[28.627889,121.509382],[28.629809,121.523062]],"length_km":18.47}],"meta":{"mode":"line","points":174,"segments":8,"length_km":54.0,"method":"OpenStreetMap named road chains, WGS-84 to GCJ-02"}};
 const BAN_PATH = RING_DATA.ring;
 const ROAD_SEGMENTS = RING_DATA.segments || [];
 const LANDMARKS = [];
@@ -115,7 +117,7 @@ const CENTER = [28.6564, 121.4208];
 const ZOOM = 12;
 const SCHEMATIC = false;
 const HAS_BAN = false;
-const STATUS_TEXT = "无闭合禁摩面：椒江/黄岩/路桥若干路段线状分时段限行 + 两条快速路主线禁摩 · 供参考，非权威边界";
+const STATUS_TEXT = "已绘制快速路主线与分时段限行路段 · 非闭合禁摩面 · 供参考，非权威边界";
 let map, polygonLayer, roadLayer, roadLabelLayer, labelLayer, clickLayer, bounds, bound=false, activeRing=BAN_PATH.map(p=>[p[0],p[1]]);
 
 function setStatus(t,w){const e=document.getElementById('status');if(!e)return;e.textContent=t;e.className=w?'status warn':'status';}
@@ -146,7 +148,10 @@ function init(){
     const hasRing=BAN_PATH.length>=3;
     if(hasRing){const lats=BAN_PATH.map(p=>p[0]),lngs=BAN_PATH.map(p=>p[1]);
       bounds=new TMap.LatLngBounds(new TMap.LatLng(Math.min.apply(null,lats),Math.min.apply(null,lngs)),new TMap.LatLng(Math.max.apply(null,lats),Math.max.apply(null,lngs)));}
-    else{bounds=new TMap.LatLngBounds(new TMap.LatLng(CENTER[0]-0.03,CENTER[1]-0.03),new TMap.LatLng(CENTER[0]+0.03,CENTER[1]+0.03));}
+    else{const pts=[];ROAD_SEGMENTS.forEach(s=>(s.path||[]).forEach(p=>pts.push(p)));
+      if(pts.length){const lats=pts.map(p=>p[0]),lngs=pts.map(p=>p[1]);
+        bounds=new TMap.LatLngBounds(new TMap.LatLng(Math.min.apply(null,lats),Math.min.apply(null,lngs)),new TMap.LatLng(Math.max.apply(null,lats),Math.max.apply(null,lngs)));}
+      else{bounds=new TMap.LatLngBounds(new TMap.LatLng(CENTER[0]-0.03,CENTER[1]-0.03),new TMap.LatLng(CENTER[0]+0.03,CENTER[1]+0.03));}}
     map=new TMap.Map('map',{center:new TMap.LatLng(CENTER[0],CENTER[1]),zoom:ZOOM,pitch:0,rotation:0});
     if(HAS_BAN&&hasRing){polygonLayer=new TMap.MultiPolygon({id:'ban-area',map:map,styles:{ban:new TMap.PolygonStyle({color:SCHEMATIC?'rgba(214,0,110,0.03)':'rgba(214,0,110,0.16)',showBorder:true,borderColor:SCHEMATIC?'#b45c86':'#d6006e',borderWidth:SCHEMATIC?2:3})},geometries:[{id:'ban',styleId:'ban',paths:BAN_PATH.map(p=>new TMap.LatLng(p[0],p[1]))}]});}
     roadLayer=new TMap.MultiPolyline({id:'roads',map:map,styles:{road:new TMap.PolylineStyle({color:'#d6006e',width:5,borderWidth:1,borderColor:'#ffffff'})},geometries:[]});

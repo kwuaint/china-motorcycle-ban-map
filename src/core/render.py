@@ -63,7 +63,9 @@ button.primary:hover{background:#b8005e;color:#fff}
 .wm{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:6;pointer-events:none;font-size:15px;font-weight:700;letter-spacing:.08em;color:#92400e;opacity:.8;text-shadow:0 1px 0 #fff,0 0 10px #fff,0 0 3px #fff;white-space:nowrap}
 body.noban .legend{background:#f0fdf4;border-color:#bbf7d0}
 body.noban .legend .swatch{display:none}
-body.noban .toggles label.tgl-poly,body.noban .toggles label.tgl-road,body.noban .probe{display:none}
+body.noban .toggles label.tgl-poly,body.noban .probe{display:none}
+body.noban:not(.lineonly) .toggles label.tgl-road,body.noban:not(.lineonly) .legend .swatch{display:none}
+body.lineonly .legend .swatch{background:transparent;border:0;border-top:3px solid var(--accent);border-radius:0;height:0;margin-top:12px}
 @media (max-width:760px){.panel{left:8px;right:8px;top:auto;bottom:8px;width:auto;max-height:46vh;padding:14px}.credit{display:none}}
 </style>
 <script src="https://map.qq.com/api/gljs?v=1.exp&key=__TMAP_KEY__"></script>
@@ -159,7 +161,10 @@ function init(){
     const hasRing=BAN_PATH.length>=3;
     if(hasRing){const lats=BAN_PATH.map(p=>p[0]),lngs=BAN_PATH.map(p=>p[1]);
       bounds=new TMap.LatLngBounds(new TMap.LatLng(Math.min.apply(null,lats),Math.min.apply(null,lngs)),new TMap.LatLng(Math.max.apply(null,lats),Math.max.apply(null,lngs)));}
-    else{bounds=new TMap.LatLngBounds(new TMap.LatLng(CENTER[0]-0.03,CENTER[1]-0.03),new TMap.LatLng(CENTER[0]+0.03,CENTER[1]+0.03));}
+    else{const pts=[];ROAD_SEGMENTS.forEach(s=>(s.path||[]).forEach(p=>pts.push(p)));
+      if(pts.length){const lats=pts.map(p=>p[0]),lngs=pts.map(p=>p[1]);
+        bounds=new TMap.LatLngBounds(new TMap.LatLng(Math.min.apply(null,lats),Math.min.apply(null,lngs)),new TMap.LatLng(Math.max.apply(null,lats),Math.max.apply(null,lngs)));}
+      else{bounds=new TMap.LatLngBounds(new TMap.LatLng(CENTER[0]-0.03,CENTER[1]-0.03),new TMap.LatLng(CENTER[0]+0.03,CENTER[1]+0.03));}}
     map=new TMap.Map('map',{center:new TMap.LatLng(CENTER[0],CENTER[1]),zoom:ZOOM,pitch:0,rotation:0});
     if(HAS_BAN&&hasRing){polygonLayer=new TMap.MultiPolygon({id:'ban-area',map:map,styles:{ban:new TMap.PolygonStyle({color:SCHEMATIC?'rgba(214,0,110,0.03)':'rgba(214,0,110,0.16)',showBorder:true,borderColor:SCHEMATIC?'#b45c86':'#d6006e',borderWidth:SCHEMATIC?2:3})},geometries:[{id:'ban',styleId:'ban',paths:BAN_PATH.map(p=>new TMap.LatLng(p[0],p[1]))}]});}
     roadLayer=new TMap.MultiPolyline({id:'roads',map:map,styles:{road:new TMap.PolylineStyle({color:'#d6006e',width:5,borderWidth:1,borderColor:'#ffffff'})},geometries:[]});
@@ -200,18 +205,22 @@ def render(data, out_path):
         '__CENTER__': json.dumps(d['center'], ensure_ascii=False),
         '__ZOOM__': str(d.get('zoom', 11)),
         '__STATUS_TEXT__': json.dumps(d.get('status_text', '已加载边界几何 · OpenStreetMap 真实路网 / 官方通告，仅供参考'), ensure_ascii=False),
-        '__PROBE_TEXT__': ('本页不绘制禁摩范围，无需测点。'
-                           if not d.get('has_ban', True) or not d['ring_data'].get('ring')
-                           else '点击任意位置，判断该点是否落在合围范围内。'),
+        '__PROBE_TEXT__': ('本页仅绘制禁摩路段，不做面状范围判定。'
+                           if d['ring_data'].get('meta', {}).get('mode') == 'line' else
+                           ('本页不绘制禁摩范围，无需测点。'
+                            if not d.get('has_ban', True) or not d['ring_data'].get('ring')
+                            else '点击任意位置，判断该点是否落在合围范围内。')),
         '__SCHEMATIC__': 'true' if d['ring_data'].get('meta', {}).get('mode') == 'schematic' else 'false',
         '__HAS_BAN__': 'true' if d.get('has_ban', True) else 'false',
-        '__BODY_CLASS__': ('noban' if not d.get('has_ban', True) else
+        '__BODY_CLASS__': ('noban lineonly' if not d.get('has_ban', True) and d['ring_data'].get('meta', {}).get('mode') == 'line' else
+                           'noban' if not d.get('has_ban', True) else
                            ('schematic' if d['ring_data'].get('meta', {}).get('mode') == 'schematic' else '')),
         '__WATERMARK__': ('<div class="wm">示意范围 · 非真实边界</div>'
                           if d.get('has_ban', True) and d['ring_data'].get('meta', {}).get('mode') == 'schematic' else ''),
         '__GEOM_SOURCE__': (
-            '<a href="https://www.openstreetmap.org/copyright" rel="noopener" target="_blank">边界几何：OpenStreetMap 贡献者（ODbL，经 GCJ-02 转换）</a>'
-            if d['ring_data'].get('meta', {}).get('mode') in ('road', 'admin') else
+            ('<a href="https://www.openstreetmap.org/copyright" rel="noopener" target="_blank">%s：OpenStreetMap 贡献者（ODbL，经 GCJ-02 转换）</a>'
+             % ('路段几何' if d['ring_data'].get('meta', {}).get('mode') == 'line' else '边界几何'))
+            if d['ring_data'].get('meta', {}).get('mode') in ('road', 'admin', 'line') else
             ('<span style="display:block;font-size:11px;color:#0f766e;margin-top:5px">边界几何：本页不绘制禁摩范围（该市无禁摩合围区）</span>'
              if d['ring_data'].get('meta', {}).get('mode') == 'none' else
              '<span style="display:block;font-size:11px;color:#92400e;margin-top:5px">边界几何：暂缺（示意范围由城市中心点生成，非路网数据）</span>')
