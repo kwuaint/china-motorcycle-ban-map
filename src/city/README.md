@@ -37,3 +37,4 @@ One-off scripts that reconstruct the real boundary for a specific city. Each cit
 - `qz_final.py` — Quanzhou: central-city enclosure (16 km²); east/south sides from real OSM chains, north/west sides along the notice road alignment.
 - `gy_final.py` — Guiyang: 1st Ring enclosure (8.6 km²); Beijing/Baoshan/Jiefang/Huaxi road chains stitched by corner direction with alignment gaps.
 - `qd_final.py` — Qingdao: southern coastal enclosure (1.2 km²); Huiquan/Nanhai/Wengdeng/Hong Kong W. road chains plus coastline alignment.
+- `zz_admin.py` — Zhengzhou: union of five central districts (1037 km²) approximating the statutory "built-up area" ban.

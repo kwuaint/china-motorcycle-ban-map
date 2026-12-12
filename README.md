@@ -14,8 +14,8 @@ provincial-level administrative region (31 regions covered). Each city is a stan
 | Item | Status |
 | --- | --- |
 | Notices, regulations, road lists, official source links | Verified city by city |
-| Real, geometry-derived boundary polygons | **39 cities** (see table below) |
-| Schematic boundary polygons | **2 cities** — a city-sized ring, clearly labelled, not the real boundary |
+| Real, geometry-derived boundary polygons | **40 cities** (see table below) |
+| Schematic boundary polygons | **1 city** — a city-sized ring, clearly labelled, not the real boundary |
 | 11 cities with linear restrictions only | Notice pages with **drawn ban road segments**, no polygon and no point-in-area test |
 | 3 cities with no drawable restriction | Notice-only pages, **no polygon and no point-in-area test** |
 
@@ -59,6 +59,7 @@ Cities whose boundary is now traced on the real OpenStreetMap road network:
 | Quanzhou | `cities/quanzhou.html` | 16 km² | Central-city enclosure (Pingshan/ Jiangbinbei / Chengxi roads), boundary roads excluded |
 | Guiyang | `cities/guiyang.html` | 8.6 km² | 1st Ring Road enclosure (Beijing/Baoshan/Jiefang/Huaxi roads), non-local plate ban |
 | Qingdao | `cities/qingdao.html` | 1.2 km² | Southern coastal enclosure (Huiquan/Nanhai/Wengdeng/Hong Kong W. roads + coastline), 24h ban |
+| Zhengzhou | `cities/zhengzhou.html` | 1037 km² | Five central districts union, approximating the statutory "built-up area" ban |
 
 Several cities need a note on representation:
 
