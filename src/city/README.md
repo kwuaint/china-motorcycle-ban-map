@@ -30,3 +30,4 @@ One-off scripts that reconstruct the real boundary for a specific city. Each cit
 - `fz_final.py` — Fuzhou: 2nd Ring Road enclosure (46 km²); four named sides (南二环路 / 北二环 / 西二环 / 连江路 as the east side) traced from OSM chains, corner gaps filled by real-network shortest paths. Validates 三坊七巷 / 五一广场 inside and 福州南站 / 鼓山 outside.
 - `xm_admin.py` — Xiamen: union of Siming and Huli districts (Xiamen Island, ~255 km²) from OSM administrative relations via mask-flood; coastline closes the polygon. Also handles retries for flaky Overpass responses.
 - `zh_admin.py` — Zhuhai: Xiangzhou district (535 km²) from its OSM relation, clipped by a rectangle to exclude the Wanshan archipelago / sea area.
+- `km_admin.py` — Kunming: union of Wuhua/Panlong/Guandu/Xishan/Chenggong districts (~3198 km²) via mask-flood; retries flaky Overpass responses.
