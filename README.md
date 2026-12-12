@@ -15,8 +15,8 @@ provincial-level administrative region (31 regions covered). Each city is a stan
 | --- | --- |
 | Notices, regulations, road lists, official source links | Verified city by city |
 | Real, geometry-derived boundary polygons | **26 cities** (see table below) |
-| Schematic boundary polygons | **21 cities** — a city-sized ring, clearly labelled, not the real boundary |
-| 8 cities with no enclosing zone | Notice-only pages, **no polygon and no point-in-area test** |
+| Schematic boundary polygons | **20 cities** — a city-sized ring, clearly labelled, not the real boundary |
+| 9 cities with no enclosing zone | Notice-only pages, **no polygon and no point-in-area test** |
 
 Cities whose boundary is now traced on the real OpenStreetMap road network:
 
@@ -60,6 +60,10 @@ Several cities need a note on representation:
   赤黄公路). A draft rule for the area inside the 2nd Ring Road (≥240 mL, 22:00–06:00) had completed
   public consultation but, as of 2026-01, had no formally published commencement notice, so no polygon
   is drawn from it. Drawing a closed polygon for line-based rules would be misleading.
+- **Taizhou** (`cities/taizhou.html`, 说明页) is also line-based only: ≥300 mL two-wheelers are banned
+  at set times on a handful of roads in Jiaojiang (白云山中路, 市府大道, 枫南路), Huangyan (县前街) and
+  Luqiao (文化路, 南官大道, 双水路), and motorcycles are barred from the 内环快速路主线 and
+  一江山大道主线. These are separate road segments, not a closed zone, so no polygon is drawn.
 - **Guangzhou**'s notice also names two detached zones, the Guangzhou Higher Education Mega Center
   (大学城) and the Guangzhou South Railway Station area (广州南站). Neither is drawn on the page; the
   polygon covers the central-urban area only. On the northern boundary, two short links (about 1.4 km
@@ -138,7 +142,7 @@ bridges under their own names. Schematic pages are labelled
 | Ring road / expressway `ring_road` | 17 | Defined by ring roads or expressways (e.g. Beijing rings, Tianjin outer ring) |
 | Entire administrative area `admin_area` | 8 | Ban covers the whole district (e.g. Shenzhen, Hangzhou, Xiamen Island) |
 | No ban / lifted `none` | 6 | No enclosing zone or already repealed (Taiyuan, Hohhot, Lhasa, Lanzhou, Yinchuan, Weifang) |
-| No enclosing zone, road/time-based `none` | 2 | Chongqing: expressway / Inner Ring ban; Jinhua: 1st Ring + scenic-road line bans, 2nd Ring area rule still draft |
+| No enclosing zone, road/time-based `none` | 3 | Chongqing: expressway / Inner Ring ban; Jinhua: 1st Ring + scenic-road lines, 2nd Ring area rule still draft; Taizhou: line/time-based bans in three districts |
 
 > Dalian (`dalian.html`) is classified as **restricted**, not lifted: under the 2025-04-21 notice local
 > plates may use most roads except 32 expressways, tunnels and viaducts, while **non-local plates are
