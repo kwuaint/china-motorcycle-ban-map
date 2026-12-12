@@ -14,8 +14,8 @@ provincial-level administrative region (31 regions covered). Each city is a stan
 | Item | Status |
 | --- | --- |
 | Notices, regulations, road lists, official source links | Verified city by city |
-| Real, geometry-derived boundary polygons | **26 cities** (see table below) |
-| Schematic boundary polygons | **20 cities** — a city-sized ring, clearly labelled, not the real boundary |
+| Real, geometry-derived boundary polygons | **27 cities** (see table below) |
+| Schematic boundary polygons | **19 cities** — a city-sized ring, clearly labelled, not the real boundary |
 | 9 cities with no enclosing zone | Notice-only pages, **no polygon and no point-in-area test** |
 
 Cities whose boundary is now traced on the real OpenStreetMap road network:
@@ -48,6 +48,7 @@ Cities whose boundary is now traced on the real OpenStreetMap road network:
 | Wenzhou | `cities/wenzhou.html` | 70 km² | Ten notice roads plus the Oujiang river centreline; junctions from pairwise intersection, gaps filled along the real road network |
 | Jiaxing | `cities/jiaxing.html` | 101 km² | 3rd Ring Road enclosure; south/east/north-west sides from OSM roads, the two gaps closed along the real road network |
 | Shaoxing | `cities/shaoxing.html` | 7.4 km² | Old town inside the ring road / moat (环城河); four named ring roads stitched, north-east gap filled along the real network |
+| Hefei | `cities/hefei.html` | 19.4 km² | 1st Ring Road enclosure (2014 notice, 24h ban); south/west sides from named OSM roads, north/east sides filled along the ring's real-network alignment |
 
 Several cities need a note on representation:
 
@@ -124,6 +125,11 @@ Several cities need a note on representation:
   18:00–07:00 otherwise; 解放路 and 胜利路 from 21:00), while non-local and high-emission bikes are
   barred around the clock. The polygon follows the four named OSM ring roads; 解放路 / 胜利路 are
   internal roads with special night hours and are not used as the boundary.
+- **Hefei**'s 2014 notice bans motorcycles around the clock inside the 1st Ring Road (17.2 km, excluding
+  the ring itself). The ring was elevated/grade-separated, so OSM only labels fragments of the four
+  一环 roads; the south and west sides follow the named OSM ways, while the north (lat 31.88) and east
+  (lon 117.30) sides are filled along the real network in the ring's direction. The 2nd Ring rule for
+  non-local plates and the elevated-road/overpass bans are line- or plate-based and are not drawn.
 
 **Why the rest are still schematic**: a real boundary needs the listed roads to form a *closed* loop in
 OpenStreetMap. Many notices only name the roads where riding is banned (not a closed perimeter), several
