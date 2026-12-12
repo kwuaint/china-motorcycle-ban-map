@@ -14,8 +14,8 @@ provincial-level administrative region (31 regions covered). Each city is a stan
 | Item | Status |
 | --- | --- |
 | Notices, regulations, road lists, official source links | Verified city by city |
-| Real, geometry-derived boundary polygons | **31 cities** (see table below) |
-| Schematic boundary polygons | **10 cities** — a city-sized ring, clearly labelled, not the real boundary |
+| Real, geometry-derived boundary polygons | **32 cities** (see table below) |
+| Schematic boundary polygons | **9 cities** — a city-sized ring, clearly labelled, not the real boundary |
 | 11 cities with linear restrictions only | Notice pages with **drawn ban road segments**, no polygon and no point-in-area test |
 | 3 cities with no drawable restriction | Notice-only pages, **no polygon and no point-in-area test** |
 
@@ -51,6 +51,7 @@ Cities whose boundary is now traced on the real OpenStreetMap road network:
 | Hefei | `cities/hefei.html` | 19.4 km² | 1st Ring Road enclosure (2014 notice, 24h ban); south/west sides from named OSM roads, north/east sides filled along the ring's real-network alignment |
 | Fuzhou | `cities/fuzhou.html` | 46 km² | 2nd Ring Road enclosure (2013 notice, incl. main and service roads); four named sides (南二环/北二环/西二环/连江路 east side), corner gaps filled along the real network |
 | Xiamen | `cities/xiamen.html` | 255 km² | Siming + Huli districts (Xiamen Island), administrative borders union; island-wide ban under the special-zone traffic regulation |
+| Zhuhai | `cities/zhuhai.html` | 535 km² | Xiangzhou district administrative border (islands clipped); no motorcycle registration and non-local entry ban |
 
 Several cities need a note on representation:
 
