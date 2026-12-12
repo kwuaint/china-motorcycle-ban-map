@@ -33,3 +33,4 @@ One-off scripts that reconstruct the real boundary for a specific city. Each cit
 - `km_admin.py` — Kunming: union of Wuhua/Panlong/Guandu/Xishan/Chenggong districts (~3198 km²) via mask-flood; retries flaky Overpass responses.
 - `zs_admin.py` — Zhongshan: whole-city administrative border (1893 km²) for the non-local motorcycle entry ban.
 - `hz_final.py` — Huizhou: 3rd Ring enclosure (78 km²); named sides traced from OSM, river/interchange gaps closed along the road alignment.
+- `dg_admin.py` — Dongguan: union of four urban subdistricts (223 km²) approximating the ring-road city ban; OSM names use 街道 not 区.
