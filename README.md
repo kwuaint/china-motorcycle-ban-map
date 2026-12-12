@@ -14,8 +14,8 @@ provincial-level administrative region (31 regions covered). Each city is a stan
 | Item | Status |
 | --- | --- |
 | Notices, regulations, road lists, official source links | Verified city by city |
-| Real, geometry-derived boundary polygons | **29 cities** (see table below) |
-| Schematic boundary polygons | **12 cities** — a city-sized ring, clearly labelled, not the real boundary |
+| Real, geometry-derived boundary polygons | **30 cities** (see table below) |
+| Schematic boundary polygons | **11 cities** — a city-sized ring, clearly labelled, not the real boundary |
 | 11 cities with linear restrictions only | Notice pages with **drawn ban road segments**, no polygon and no point-in-area test |
 | 3 cities with no drawable restriction | Notice-only pages, **no polygon and no point-in-area test** |
 
@@ -49,6 +49,7 @@ Cities whose boundary is now traced on the real OpenStreetMap road network:
 | Jiaxing | `cities/jiaxing.html` | 101 km² | 3rd Ring Road enclosure; south/east/north-west sides from OSM roads, the two gaps closed along the real road network |
 | Shaoxing | `cities/shaoxing.html` | 7.4 km² | Old town inside the ring road / moat (环城河); four named ring roads stitched, north-east gap filled along the real network |
 | Hefei | `cities/hefei.html` | 19.4 km² | 1st Ring Road enclosure (2014 notice, 24h ban); south/west sides from named OSM roads, north/east sides filled along the ring's real-network alignment |
+| Fuzhou | `cities/fuzhou.html` | 46 km² | 2nd Ring Road enclosure (2013 notice, incl. main and service roads); four named sides (南二环/北二环/西二环/连江路 east side), corner gaps filled along the real network |
 
 Several cities need a note on representation:
 
