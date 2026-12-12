@@ -14,8 +14,8 @@ provincial-level administrative region (31 regions covered). Each city is a stan
 | Item | Status |
 | --- | --- |
 | Notices, regulations, road lists, official source links | Verified city by city |
-| Real, geometry-derived boundary polygons | **33 cities** (see table below) |
-| Schematic boundary polygons | **8 cities** — a city-sized ring, clearly labelled, not the real boundary |
+| Real, geometry-derived boundary polygons | **34 cities** (see table below) |
+| Schematic boundary polygons | **7 cities** — a city-sized ring, clearly labelled, not the real boundary |
 | 11 cities with linear restrictions only | Notice pages with **drawn ban road segments**, no polygon and no point-in-area test |
 | 3 cities with no drawable restriction | Notice-only pages, **no polygon and no point-in-area test** |
 
@@ -53,6 +53,7 @@ Cities whose boundary is now traced on the real OpenStreetMap road network:
 | Xiamen | `cities/xiamen.html` | 255 km² | Siming + Huli districts (Xiamen Island), administrative borders union; island-wide ban under the special-zone traffic regulation |
 | Zhuhai | `cities/zhuhai.html` | 535 km² | Xiangzhou district administrative border (islands clipped); no motorcycle registration and non-local entry ban |
 | Kunming | `cities/kunming.html` | 3198 km² | Union of Wuhua/Panlong/Guandu/Xishan/Chenggong districts; ban on newly registered and out-of-area motorcycles |
+| Zhongshan | `cities/zhongshan.html` | 1893 km² | Whole-city administrative border; non-local motorcycles banned except national/provincial through-routes |
 
 Several cities need a note on representation:
 
