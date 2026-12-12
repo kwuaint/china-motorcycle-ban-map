@@ -110,8 +110,8 @@
  {
   "city": "南昌",
   "has_ban": true,
-  "notice_title": "南昌市公安局交通管理局关于摩托车禁止通行范围的通告",
-  "notice_url": "https://ncjj.nc.gov.cn/ncjtglj/jtgg/201609/4cbbf3909ace4965b47d70e6a703f9a1.shtml",
+  "notice_title": "南昌市公安局交通管理局关于摩托车禁止通行范围的通告（2016-10-08施行）",
+  "notice_url": "https://ncga.nc.gov.cn/ncgaj/gkgsgg/201806/f5e355abca814862a981a99a03383b72.shtml",
   "boundary_type": "road_list",
   "roads": [
    "昌南大道（不含）",
@@ -148,8 +148,7 @@
   "exceptions": "过境的摩托车、轻便摩托车允许在祥云大道通行；执行任务的警用摩托车、工程救险摩托车不受本通告限制",
   "sources": [
    "https://ncjj.nc.gov.cn/ncjtglj/jtgg/201609/4cbbf3909ace4965b47d70e6a703f9a1.shtml",
-   "https://www.nc.gov.cn/ncszf/gzk/202112/cd371425223340f6a231848796a9b113/files/792e299947264f1db7737defd12d1237.pdf",
-   "https://wenz.jxnews.com.cn/ms/index.php/Home/Index/tsdetail/id/546399"
+   "https://www.nc.gov.cn/ncszf/gzk/202112/cd371425223340f6a231848796a9b113/files/792e299947264f1db7737defd12d1237.pdf"
   ]
  },
  {
@@ -272,8 +271,8 @@
  {
   "city": "烟台",
   "has_ban": true,
-  "notice_title": "烟台市公安局交通警察支队关于在市区部分道路实施摩托车限行管理措施的通告",
-  "notice_url": "https://mp.weixin.qq.com/s?__biz=MjM5OTA2NDkzNw==&mid=2654904438&idx=3&sn=32787141ace54782820c9b6914fe8e90",
+  "notice_title": "烟台市公安局交通警察支队《关于在市区部分道路实施摩托车限行管理措施的通告》（2022-07-09施行）",
+  "notice_url": "https://sfj.yantai.gov.cn/art/2024/3/4/art_108067_2901721.html",
   "boundary_type": "road_list",
   "roads": [
    "滨海北路",
@@ -292,12 +291,11 @@
    "观海路",
    "迎春大街"
   ],
-  "area_desc": "2022年7月3日通告：滨海北路、滨海中路、滨海东路，禁止悬挂军、警号牌以外的各类摩托车通行，自2022年7月9日起施行。另据《关于加强和改进市区摩托车管理的通告》（车管所答复）：芝罘区滨海北路—迎宾路—环山路—南迎祥路—红旗中路—青年南路—青年路—北马路（含以上道路）区域内道路，以及山海路北段（塔山隧道南口以北），禁止悬挂芝罘区及军、警号牌以外的各类摩托车通行，禁止悬挂芝罘区号牌的三轮摩托车通行；芝罘区南大街（建设路至解放路）禁止悬挂军、警号牌以外的各类摩托车通行；莱山区滨海中路—港城东大街—山海路（含以上道路）区域内道路，以及观海路、迎春大街全路段，禁止悬挂芝罘区、莱山区及军、警号牌以外的各类摩托车通行。2024年烟台市政府行政复议决定书仍援引并维持该2022年通告的执法。",
+  "area_desc": "烟台市公安局交警支队2022-07-03通告：滨海北路、滨海中路、滨海东路禁止悬挂军、警号牌以外的各类摩托车通行（2022-07-09施行）。另据烟政办发〔2006〕11号，芝罘区滨海北路—迎宾路—环山路—南迎祥路—红旗中路—青年南路—青年路—北马路区域（含以上道路）及山海路北段，禁止非芝罘区及军警号牌摩托车；莱山区滨海中路—港城东大街—山海路区域（含以上道路）、观海路、迎春大街禁止非芝罘/莱山区及军警号牌摩托车。",
   "exceptions": "军、警号牌摩托车不受限制；开发区、莱山区普通二轮摩托车、轻便二轮摩托车挂牌限制已取消（三轮摩托车除外）",
   "sources": [
-   "https://sfj.yantai.gov.cn/art/2024/3/4/art_108067_2901721.html",
-   "https://mp.weixin.qq.com/s?__biz=MjM5OTA2NDkzNw==&mid=2654904438&idx=3&sn=32787141ace54782820c9b6914fe8e90",
-   "https://m.163.com/dy/article/GOVJ5J360514TTO1.html"
+   "https://www.yantai.gov.cn/art/2020/12/7/art_41808_3979.html",
+   "https://mp.weixin.qq.com/s?__biz=MjM5OTA2NDkzNw==&mid=2654904438&idx=3&sn=32787141ace54782820c9b6914fe8e90"
   ]
  },
  {

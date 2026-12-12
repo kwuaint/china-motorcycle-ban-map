@@ -47,31 +47,34 @@ button.primary:hover{background:#b8005e;color:#fff}
 .credit{position:absolute;right:12px;bottom:10px;z-index:15;font-size:11px;color:#4b5563;background:rgba(255,255,255,.88);border:1px solid var(--line);border-radius:7px;padding:5px 9px}
 .fatal{position:absolute;inset:0;z-index:1;pointer-events:none;display:none;place-items:center;background:#f3f4f6;padding:24px}.fatal div{max-width:460px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px;font-size:13px;line-height:1.8}
 .wm{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:6;pointer-events:none;font-size:15px;font-weight:700;letter-spacing:.08em;color:#92400e;opacity:.8;text-shadow:0 1px 0 #fff,0 0 10px #fff,0 0 3px #fff;white-space:nowrap}
+body.noban .legend{background:#f0fdf4;border-color:#bbf7d0}
+body.noban .legend .swatch{display:none}
+body.noban .toggles label.tgl-poly,body.noban .toggles label.tgl-road,body.noban .probe{display:none}
 @media (max-width:760px){.panel{left:8px;right:8px;top:auto;bottom:8px;width:auto;max-height:46vh;padding:14px}.credit{display:none}}
 </style>
 <script src="https://map.qq.com/api/gljs?v=1.exp&key=OB4BZ-D4W3U-B7VVO-4PJWW-6TKDJ-WPB77"></script>
 </head>
-<body class="schematic">
+<body class="noban">
 <div id="map"></div>
-<div class="wm">示意范围 · 非真实边界</div>
+
 <aside class="panel">
   <div class="eyebrow">腾讯地图 · 政策区域叠加</div>
   <h1>西安禁摩区域</h1>
   <div class="badges">
-    <span class="badge hot">中心城区禁摩</span>
-    <span class="badge">西安市公安局交通管理局《关于加强摩托车城市通行管理的通告》</span>
+    <span class="badge hot">精细化管控 · 无闭合面</span>
+    <span class="badge">西安市公安局交通管理局《关于加强摩托车城市通行管理的通告》（2026-10-08</span>
     <span class="badge">GCJ-02</span>
-    <span class="badge">通告道路合围</span>
+    <span class="badge">线状/分车型限行</span>
   </div>
   <div class="legend">
     <div class="swatch"></div>
-    <p>当前为城市示意范围（路网数据源暂不可用），不代表真实禁摩边界。<span class="sub">例外情形以官方通告为准。</span></p>
+    <p>西安自2026-10-08起实行精准管理，没有全域闭合禁摩区，因此本页不绘制范围。<span class="sub">设置禁止摩托车通行标志的城市高架桥、隧道禁行；东三环、西三环全段及南三环东段有主辅路的应走辅路、禁入主路；北三环全段及南三环中段、西段按标志限速。灞河东路、河堤路、欧亚大道、太华北路、北辰大道、北关正街—未央路等六条路段每日22:00—次日6:00禁止排量400CC及以上摩托车通行（可申办临时通行证）。</span></p>
   </div>
   <div class="controls">
     <h2>图层与操作</h2>
     <div class="toggles">
-      <label><input checked id="tglPoly" type="checkbox">禁摩多边形</label>
-      <label><input checked id="tglRoad" type="checkbox">边界道路</label>
+      <label class="tgl-poly"><input checked id="tglPoly" type="checkbox">禁摩多边形</label>
+      <label class="tgl-road"><input checked id="tglRoad" type="checkbox">边界道路</label>
       <label><input checked id="tglLabel" type="checkbox">参考地标</label>
     </div>
     <div class="btns">
@@ -81,9 +84,9 @@ button.primary:hover{background:#b8005e;color:#fff}
     </div>
   </div>
   <div class="status" id="status">正在加载边界几何…</div>
-  <div>
+  <div class="probe">
     <h2>点击地图测一测</h2>
-    <p>点击任意位置，判断该点是否落在合围范围内。</p>
+    <p>本页不绘制禁摩范围，无需测点。</p>
     <div class="result" id="result">尚未选点 · 点击地图后显示结果</div>
   </div>
   <div class="roads">
@@ -92,27 +95,28 @@ button.primary:hover{background:#b8005e;color:#fff}
   </div>
   <div class="warning">
     <h2>精度与免责</h2>
-    <p>路网数据源暂不可用。图中圆形范围为城市示意，不代表真实边界；本页的通告内容、道路清单与来源链接均已核实，可作信息参考，但不构成通行建议，以现场标志和警方最新通告为准。</p>
+    <p>以上均为按道路、按时段、按排量的线状管理，画成闭合面会误导，故本页只列限行道路与时段。不具法定效力，以现场标志和警方最新通告为准。</p>
   </div>
   <div class="sources">
     <h2>资料来源</h2>
-    <a href="https://www.xa.gov.cn/xw/zwzx/bmdt/2104473585674469378.html" rel="noopener" target="_blank">西安市公安局交通管理局《关于加强摩托车城市通行管理的通告》</a>
-    <a href="http://pufa.xa.gov.cn/gzdt/zxfg/2109466762298867713.html" rel="noopener" target="_blank">补充来源</a>
+    <a href="https://www.xa.gov.cn/xw/zwzx/bmdt/2104473585674469378.html" rel="noopener" target="_blank">西安市公安局交通管理局《关于加强摩托车城市通行管理的通告》（2026-10-08施行）</a>
+    <a href="https://police.xa.gov.cn/zwgk/jytabl/1979095719992713218.html" rel="noopener" target="_blank">补充来源</a>
     <a href="https://www.xiancn.com/content/2026-09/23/content_7527144.htm" rel="noopener" target="_blank">补充来源</a>
-    <span style="display:block;font-size:11px;color:#92400e;margin-top:5px">边界几何：暂缺（示意范围由城市中心点生成，非路网数据）</span>
+    <span style="display:block;font-size:11px;color:#0f766e;margin-top:5px">边界几何：本页不绘制禁摩范围（该市无禁摩合围区）</span>
   </div>
 </aside>
-<div class="credit">底图：腾讯地图 · GCJ-02 · 示意版 · 路网数据源恢复后将替换为真实边界</div>
+<div class="credit">底图：腾讯地图 · GCJ-02 · 无闭合禁摩面：高架隧道禁行 + 三环主辅路分流 + 六路段夜间大排量限行</div>
 <div class="fatal" id="fatal"><div><strong>地图未能加载</strong><br>请检查网络后刷新。图层操作与坐标数据仍可正常使用。</div></div>
 <script>
-const RING_DATA = {"segments":[],"ring":[[34.3416,109.0378],[34.358618,109.036311],[34.375118,109.03189],[34.3906,109.02467],[34.404593,109.014872],[34.416672,109.002793],[34.42647,108.9888],[34.43369,108.973318],[34.438111,108.956818],[34.4396,108.9398],[34.438111,108.922782],[34.43369,108.906282],[34.42647,108.8908],[34.416672,108.876807],[34.404593,108.864728],[34.3906,108.85493],[34.375118,108.84771],[34.358618,108.843289],[34.3416,108.8418],[34.324582,108.843289],[34.308082,108.84771],[34.2926,108.85493],[34.278607,108.864728],[34.266528,108.876807],[34.25673,108.8908],[34.24951,108.906282],[34.245089,108.922782],[34.2436,108.9398],[34.245089,108.956818],[34.24951,108.973318],[34.25673,108.9888],[34.266528,109.002793],[34.278607,109.014872],[34.2926,109.02467],[34.308082,109.03189],[34.324582,109.036311]],"meta":{"points":36,"area_km2":0,"mode":"schematic","matched":0,"total":0}};
+const RING_DATA = {"ring":[],"segments":[],"meta":{"mode":"none"}};
 const BAN_PATH = RING_DATA.ring;
 const ROAD_SEGMENTS = RING_DATA.segments || [];
 const LANDMARKS = [];
 const CENTER = [34.3416, 108.9398];
-const ZOOM = 11;
-const SCHEMATIC = true;
-const STATUS_TEXT = "示意版 · 路网数据源恢复后将替换为真实边界 · 供参考，非权威边界";
+const ZOOM = 12;
+const SCHEMATIC = false;
+const HAS_BAN = false;
+const STATUS_TEXT = "无闭合禁摩面：高架隧道禁行 + 三环主辅路分流 + 六路段夜间大排量限行 · 供参考，非权威边界";
 let map, polygonLayer, roadLayer, roadLabelLayer, labelLayer, clickLayer, bounds, bound=false, activeRing=BAN_PATH.map(p=>[p[0],p[1]]);
 
 function setStatus(t,w){const e=document.getElementById('status');if(!e)return;e.textContent=t;e.className=w?'status warn':'status';}
@@ -140,15 +144,17 @@ function init(){
   bindUI();
   if(typeof TMap==='undefined'){setStatus('地图组件未加载，图层操作仍可用但地图不显示',true);return;}
   try{
-    const lats=BAN_PATH.map(p=>p[0]),lngs=BAN_PATH.map(p=>p[1]);
-    bounds=new TMap.LatLngBounds(new TMap.LatLng(Math.min.apply(null,lats),Math.min.apply(null,lngs)),new TMap.LatLng(Math.max.apply(null,lats),Math.max.apply(null,lngs)));
+    const hasRing=BAN_PATH.length>=3;
+    if(hasRing){const lats=BAN_PATH.map(p=>p[0]),lngs=BAN_PATH.map(p=>p[1]);
+      bounds=new TMap.LatLngBounds(new TMap.LatLng(Math.min.apply(null,lats),Math.min.apply(null,lngs)),new TMap.LatLng(Math.max.apply(null,lats),Math.max.apply(null,lngs)));}
+    else{bounds=new TMap.LatLngBounds(new TMap.LatLng(CENTER[0]-0.03,CENTER[1]-0.03),new TMap.LatLng(CENTER[0]+0.03,CENTER[1]+0.03));}
     map=new TMap.Map('map',{center:new TMap.LatLng(CENTER[0],CENTER[1]),zoom:ZOOM,pitch:0,rotation:0});
-    polygonLayer=new TMap.MultiPolygon({id:'ban-area',map:map,styles:{ban:new TMap.PolygonStyle({color:SCHEMATIC?'rgba(214,0,110,0.03)':'rgba(214,0,110,0.16)',showBorder:true,borderColor:SCHEMATIC?'#b45c86':'#d6006e',borderWidth:SCHEMATIC?2:3})},geometries:[{id:'ban',styleId:'ban',paths:BAN_PATH.map(p=>new TMap.LatLng(p[0],p[1]))}]});
+    if(HAS_BAN&&hasRing){polygonLayer=new TMap.MultiPolygon({id:'ban-area',map:map,styles:{ban:new TMap.PolygonStyle({color:SCHEMATIC?'rgba(214,0,110,0.03)':'rgba(214,0,110,0.16)',showBorder:true,borderColor:SCHEMATIC?'#b45c86':'#d6006e',borderWidth:SCHEMATIC?2:3})},geometries:[{id:'ban',styleId:'ban',paths:BAN_PATH.map(p=>new TMap.LatLng(p[0],p[1]))}]});}
     roadLayer=new TMap.MultiPolyline({id:'roads',map:map,styles:{road:new TMap.PolylineStyle({color:'#d6006e',width:5,borderWidth:1,borderColor:'#ffffff'})},geometries:[]});
     roadLabelLayer=new TMap.MultiLabel({id:'roadlabels',map:map,styles:{roadlabel:new TMap.LabelStyle({color:'#a10054',size:12,offset:{x:0,y:-10},alignment:'center',verticalAlignment:'middle',strokeColor:'#ffffff',strokeWidth:4})},geometries:[]});
     labelLayer=new TMap.MultiLabel({id:'landmarks',map:map,styles:{lm:new TMap.LabelStyle({color:'#1f2430',size:12,offset:{x:0,y:0},alignment:'center',verticalAlignment:'middle',strokeColor:'#ffffff',strokeWidth:3})},geometries:LANDMARKS.map((d,i)=>({id:'lm'+i,styleId:'lm',position:new TMap.LatLng(d[1],d[2]),content:d[0]}))});
     clickLayer=new TMap.MultiCircle({id:'probe',map:map,styles:{dot:new TMap.CircleStyle({color:'rgba(31,36,48,0.90)',showBorder:true,borderColor:'#ffffff',borderWidth:2})},geometries:[]});
-    map.on('click',evt=>{const lat=evt.latLng.lat,lng=evt.latLng.lng;clickLayer.setGeometries([{id:'probe-1',styleId:'dot',center:new TMap.LatLng(lat,lng),radius:130}]);const inside=pointInPolygon(lat,lng,activeRing);const b=document.getElementById('result');b.className='result '+(SCHEMATIC?'':(inside?'inside':'outside'));b.innerHTML='<strong>'+(SCHEMATIC?'该点在示意范围内（示意范围不代表真实禁摩边界）':(inside?'该点位于禁摩合围范围内':'该点在禁摩合围范围外'))+'</strong><span class="coord">'+lat.toFixed(5)+', '+lng.toFixed(5)+' · '+(SCHEMATIC?'示意范围，不可作为执法或通行依据':'依据道路合围线，仅供参考')+'</span>';});
+    map.on('click',evt=>{if(!HAS_BAN)return;const lat=evt.latLng.lat,lng=evt.latLng.lng;clickLayer.setGeometries([{id:'probe-1',styleId:'dot',center:new TMap.LatLng(lat,lng),radius:130}]);const inside=pointInPolygon(lat,lng,activeRing);const b=document.getElementById('result');b.className='result '+(SCHEMATIC?'':(inside?'inside':'outside'));b.innerHTML='<strong>'+(SCHEMATIC?'该点在示意范围内（示意范围不代表真实禁摩边界）':(inside?'该点位于禁摩合围范围内':'该点在禁摩合围范围外'))+'</strong><span class="coord">'+lat.toFixed(5)+', '+lng.toFixed(5)+' · '+(SCHEMATIC?'示意范围，不可作为执法或通行依据':'依据道路合围线，仅供参考')+'</span>';});
     drawSegments();fit();setStatus(STATUS_TEXT,false);
   }catch(err){setStatus('地图初始化异常，图层操作仍可用；请刷新重试',true);}
 }

@@ -47,6 +47,9 @@ button.primary:hover{background:#b8005e;color:#fff}
 .credit{position:absolute;right:12px;bottom:10px;z-index:15;font-size:11px;color:#4b5563;background:rgba(255,255,255,.88);border:1px solid var(--line);border-radius:7px;padding:5px 9px}
 .fatal{position:absolute;inset:0;z-index:1;pointer-events:none;display:none;place-items:center;background:#f3f4f6;padding:24px}.fatal div{max-width:460px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px;font-size:13px;line-height:1.8}
 .wm{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:6;pointer-events:none;font-size:15px;font-weight:700;letter-spacing:.08em;color:#92400e;opacity:.8;text-shadow:0 1px 0 #fff,0 0 10px #fff,0 0 3px #fff;white-space:nowrap}
+body.noban .legend{background:#f0fdf4;border-color:#bbf7d0}
+body.noban .legend .swatch{display:none}
+body.noban .toggles label.tgl-poly,body.noban .toggles label.tgl-road,body.noban .probe{display:none}
 @media (max-width:760px){.panel{left:8px;right:8px;top:auto;bottom:8px;width:auto;max-height:46vh;padding:14px}.credit{display:none}}
 </style>
 <script src="https://map.qq.com/api/gljs?v=1.exp&key=OB4BZ-D4W3U-B7VVO-4PJWW-6TKDJ-WPB77"></script>
@@ -59,7 +62,7 @@ button.primary:hover{background:#b8005e;color:#fff}
   <h1>青岛禁摩区域</h1>
   <div class="badges">
     <span class="badge hot">中心城区禁摩</span>
-    <span class="badge">青岛市公安局、青岛市生态环境局、青岛市交通运输局《关于加强机动车非法改装治理和噪</span>
+    <span class="badge">青岛市公安局交通管理支队市南区大队关于市南区沿海一线相关车辆通行管理的通告（20</span>
     <span class="badge">GCJ-02</span>
     <span class="badge">通告道路合围</span>
   </div>
@@ -70,8 +73,8 @@ button.primary:hover{background:#b8005e;color:#fff}
   <div class="controls">
     <h2>图层与操作</h2>
     <div class="toggles">
-      <label><input checked id="tglPoly" type="checkbox">禁摩多边形</label>
-      <label><input checked id="tglRoad" type="checkbox">边界道路</label>
+      <label class="tgl-poly"><input checked id="tglPoly" type="checkbox">禁摩多边形</label>
+      <label class="tgl-road"><input checked id="tglRoad" type="checkbox">边界道路</label>
       <label><input checked id="tglLabel" type="checkbox">参考地标</label>
     </div>
     <div class="btns">
@@ -81,24 +84,24 @@ button.primary:hover{background:#b8005e;color:#fff}
     </div>
   </div>
   <div class="status" id="status">正在加载边界几何…</div>
-  <div>
+  <div class="probe">
     <h2>点击地图测一测</h2>
     <p>点击任意位置，判断该点是否落在合围范围内。</p>
     <div class="result" id="result">尚未选点 · 点击地图后显示结果</div>
   </div>
   <div class="roads">
     <h2>通告中的边界道路 / 区域</h2>
-    <p>青岛无全域禁摩。根据《关于加强机动车非法改装治理和噪声污染防治的通告》（青公规〔2023〕3号，2023年9月1日施行，有效期至2028年8月31日），市南区、市北区、李沧区、崂山区城市道路全天24小时禁止噪声超过85分贝的7座以下（含7座）载客汽车、摩托车通行；其他区（市）禁行路段和时间由区（市）生态环境部门会同公安机关依法划定并公告。另据公安交管部门答复，八大关景区、太平角景区、高架路、海底隧道、崂山旅游专用路（流清河到仰口）等区域路段禁止摩托车通行。</p>
+    <p>2026-09-21起，市南区沿海一线汇泉路、南海路、文登路、香港西路、太平角六路与海岸线合围区域内道路全天24小时禁止摩托车驶入；兰山路、太平路、广西路、大学路（太平路至黄县路段）、鱼山路、莱阳路、香港西路、香港中路（延安三路至燕儿岛路段）、太平角六路、东海西路、澳门路每日7:00—22:00禁行。另依青公规〔2023〕3号，市南、市北、李沧、崂山四区城市道路全天禁止噪声超过85分贝的摩托车通行（有效期至2028-08-31）。</p>
   </div>
   <div class="warning">
     <h2>精度与免责</h2>
-    <p>路网数据源暂不可用。图中圆形范围为城市示意，不代表真实边界；本页的通告内容、道路清单与来源链接均已核实，可作信息参考，但不构成通行建议，以现场标志和警方最新通告为准。</p>
+    <p>路网数据源暂不可用。图中虚线范围为城市示意，不代表真实边界；本页的通告内容、道路清单与来源链接均已核实，可作信息参考，但不构成通行建议，以现场标志和警方最新通告为准。</p>
   </div>
   <div class="sources">
     <h2>资料来源</h2>
-    <a href="https://www.qingdao.gov.cn/ywdt/zwzl/yxzcjdal2023/yxzcjd2023/202311/P020231116605923514983.pdf" rel="noopener" target="_blank">青岛市公安局、青岛市生态环境局、青岛市交通运输局《关于加强机动车非法改装治理和噪声污染防治的通告》（青公规〔2023〕3号）</a>
-    <a href="https://epaper.qingdaonews.com/qdwb/resfile/2023-08-04/A10/qdwb-20230804-A10.pdf" rel="noopener" target="_blank">补充来源</a>
-    <a href="https://m.gmw.cn/2023-08/03/content_1303466665.htm" rel="noopener" target="_blank">补充来源</a>
+    <a href="https://www.qingdao.gov.cn/zwgk/xxgk/gaj/xxgkml_551/jfgg2024/202609/t20260916_10731843.shtml" rel="noopener" target="_blank">青岛市公安局交通管理支队市南区大队关于市南区沿海一线相关车辆通行管理的通告（2026-09-16）</a>
+    <a href="https://www.qingdao.gov.cn/ywdt/zwzl/yxzcjdal2023/yxzcjd2023/202311/P020231116605923514983.pdf" rel="noopener" target="_blank">补充来源</a>
+    <a href="http://police.qingdao.gov.cn/fb/gsgg/202608/t20260821_10706453.shtml" rel="noopener" target="_blank">补充来源</a>
     <span style="display:block;font-size:11px;color:#92400e;margin-top:5px">边界几何：暂缺（示意范围由城市中心点生成，非路网数据）</span>
   </div>
 </aside>
@@ -112,6 +115,7 @@ const LANDMARKS = [];
 const CENTER = [36.0671, 120.3826];
 const ZOOM = 11;
 const SCHEMATIC = true;
+const HAS_BAN = true;
 const STATUS_TEXT = "示意版 · 路网数据源恢复后将替换为真实边界 · 供参考，非权威边界";
 let map, polygonLayer, roadLayer, roadLabelLayer, labelLayer, clickLayer, bounds, bound=false, activeRing=BAN_PATH.map(p=>[p[0],p[1]]);
 
@@ -140,15 +144,17 @@ function init(){
   bindUI();
   if(typeof TMap==='undefined'){setStatus('地图组件未加载，图层操作仍可用但地图不显示',true);return;}
   try{
-    const lats=BAN_PATH.map(p=>p[0]),lngs=BAN_PATH.map(p=>p[1]);
-    bounds=new TMap.LatLngBounds(new TMap.LatLng(Math.min.apply(null,lats),Math.min.apply(null,lngs)),new TMap.LatLng(Math.max.apply(null,lats),Math.max.apply(null,lngs)));
+    const hasRing=BAN_PATH.length>=3;
+    if(hasRing){const lats=BAN_PATH.map(p=>p[0]),lngs=BAN_PATH.map(p=>p[1]);
+      bounds=new TMap.LatLngBounds(new TMap.LatLng(Math.min.apply(null,lats),Math.min.apply(null,lngs)),new TMap.LatLng(Math.max.apply(null,lats),Math.max.apply(null,lngs)));}
+    else{bounds=new TMap.LatLngBounds(new TMap.LatLng(CENTER[0]-0.03,CENTER[1]-0.03),new TMap.LatLng(CENTER[0]+0.03,CENTER[1]+0.03));}
     map=new TMap.Map('map',{center:new TMap.LatLng(CENTER[0],CENTER[1]),zoom:ZOOM,pitch:0,rotation:0});
-    polygonLayer=new TMap.MultiPolygon({id:'ban-area',map:map,styles:{ban:new TMap.PolygonStyle({color:SCHEMATIC?'rgba(214,0,110,0.03)':'rgba(214,0,110,0.16)',showBorder:true,borderColor:SCHEMATIC?'#b45c86':'#d6006e',borderWidth:SCHEMATIC?2:3})},geometries:[{id:'ban',styleId:'ban',paths:BAN_PATH.map(p=>new TMap.LatLng(p[0],p[1]))}]});
+    if(HAS_BAN&&hasRing){polygonLayer=new TMap.MultiPolygon({id:'ban-area',map:map,styles:{ban:new TMap.PolygonStyle({color:SCHEMATIC?'rgba(214,0,110,0.03)':'rgba(214,0,110,0.16)',showBorder:true,borderColor:SCHEMATIC?'#b45c86':'#d6006e',borderWidth:SCHEMATIC?2:3})},geometries:[{id:'ban',styleId:'ban',paths:BAN_PATH.map(p=>new TMap.LatLng(p[0],p[1]))}]});}
     roadLayer=new TMap.MultiPolyline({id:'roads',map:map,styles:{road:new TMap.PolylineStyle({color:'#d6006e',width:5,borderWidth:1,borderColor:'#ffffff'})},geometries:[]});
     roadLabelLayer=new TMap.MultiLabel({id:'roadlabels',map:map,styles:{roadlabel:new TMap.LabelStyle({color:'#a10054',size:12,offset:{x:0,y:-10},alignment:'center',verticalAlignment:'middle',strokeColor:'#ffffff',strokeWidth:4})},geometries:[]});
     labelLayer=new TMap.MultiLabel({id:'landmarks',map:map,styles:{lm:new TMap.LabelStyle({color:'#1f2430',size:12,offset:{x:0,y:0},alignment:'center',verticalAlignment:'middle',strokeColor:'#ffffff',strokeWidth:3})},geometries:LANDMARKS.map((d,i)=>({id:'lm'+i,styleId:'lm',position:new TMap.LatLng(d[1],d[2]),content:d[0]}))});
     clickLayer=new TMap.MultiCircle({id:'probe',map:map,styles:{dot:new TMap.CircleStyle({color:'rgba(31,36,48,0.90)',showBorder:true,borderColor:'#ffffff',borderWidth:2})},geometries:[]});
-    map.on('click',evt=>{const lat=evt.latLng.lat,lng=evt.latLng.lng;clickLayer.setGeometries([{id:'probe-1',styleId:'dot',center:new TMap.LatLng(lat,lng),radius:130}]);const inside=pointInPolygon(lat,lng,activeRing);const b=document.getElementById('result');b.className='result '+(SCHEMATIC?'':(inside?'inside':'outside'));b.innerHTML='<strong>'+(SCHEMATIC?'该点在示意范围内（示意范围不代表真实禁摩边界）':(inside?'该点位于禁摩合围范围内':'该点在禁摩合围范围外'))+'</strong><span class="coord">'+lat.toFixed(5)+', '+lng.toFixed(5)+' · '+(SCHEMATIC?'示意范围，不可作为执法或通行依据':'依据道路合围线，仅供参考')+'</span>';});
+    map.on('click',evt=>{if(!HAS_BAN)return;const lat=evt.latLng.lat,lng=evt.latLng.lng;clickLayer.setGeometries([{id:'probe-1',styleId:'dot',center:new TMap.LatLng(lat,lng),radius:130}]);const inside=pointInPolygon(lat,lng,activeRing);const b=document.getElementById('result');b.className='result '+(SCHEMATIC?'':(inside?'inside':'outside'));b.innerHTML='<strong>'+(SCHEMATIC?'该点在示意范围内（示意范围不代表真实禁摩边界）':(inside?'该点位于禁摩合围范围内':'该点在禁摩合围范围外'))+'</strong><span class="coord">'+lat.toFixed(5)+', '+lng.toFixed(5)+' · '+(SCHEMATIC?'示意范围，不可作为执法或通行依据':'依据道路合围线，仅供参考')+'</span>';});
     drawSegments();fit();setStatus(STATUS_TEXT,false);
   }catch(err){setStatus('地图初始化异常，图层操作仍可用；请刷新重试',true);}
 }

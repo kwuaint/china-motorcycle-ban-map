@@ -47,31 +47,34 @@ button.primary:hover{background:#b8005e;color:#fff}
 .credit{position:absolute;right:12px;bottom:10px;z-index:15;font-size:11px;color:#4b5563;background:rgba(255,255,255,.88);border:1px solid var(--line);border-radius:7px;padding:5px 9px}
 .fatal{position:absolute;inset:0;z-index:1;pointer-events:none;display:none;place-items:center;background:#f3f4f6;padding:24px}.fatal div{max-width:460px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px;font-size:13px;line-height:1.8}
 .wm{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:6;pointer-events:none;font-size:15px;font-weight:700;letter-spacing:.08em;color:#92400e;opacity:.8;text-shadow:0 1px 0 #fff,0 0 10px #fff,0 0 3px #fff;white-space:nowrap}
+body.noban .legend{background:#f0fdf4;border-color:#bbf7d0}
+body.noban .legend .swatch{display:none}
+body.noban .toggles label.tgl-poly,body.noban .toggles label.tgl-road,body.noban .probe{display:none}
 @media (max-width:760px){.panel{left:8px;right:8px;top:auto;bottom:8px;width:auto;max-height:46vh;padding:14px}.credit{display:none}}
 </style>
 <script src="https://map.qq.com/api/gljs?v=1.exp&key=OB4BZ-D4W3U-B7VVO-4PJWW-6TKDJ-WPB77"></script>
 </head>
-<body class="schematic">
+<body class="">
 <div id="map"></div>
-<div class="wm">示意范围 · 非真实边界</div>
+
 <aside class="panel">
   <div class="eyebrow">腾讯地图 · 政策区域叠加</div>
   <h1>烟台禁摩区域</h1>
   <div class="badges">
     <span class="badge hot">中心城区禁摩</span>
-    <span class="badge">烟台市公安局交通警察支队关于在市区部分道路实施摩托车限行管理措施的通告</span>
+    <span class="badge">烟台市公安局交通警察支队《关于在市区部分道路实施摩托车限行管理措施的通告》（20</span>
     <span class="badge">GCJ-02</span>
     <span class="badge">通告道路合围</span>
   </div>
   <div class="legend">
     <div class="swatch"></div>
-    <p>当前为城市示意范围（路网数据源暂不可用），不代表真实禁摩边界。<span class="sub">例外情形以官方通告为准。</span></p>
+    <p>紫红色线为禁摩区域边界，闭合形成禁摩合围面。<span class="sub">例外情形以官方通告为准。</span></p>
   </div>
   <div class="controls">
     <h2>图层与操作</h2>
     <div class="toggles">
-      <label><input checked id="tglPoly" type="checkbox">禁摩多边形</label>
-      <label><input checked id="tglRoad" type="checkbox">边界道路</label>
+      <label class="tgl-poly"><input checked id="tglPoly" type="checkbox">禁摩多边形</label>
+      <label class="tgl-road"><input checked id="tglRoad" type="checkbox">边界道路</label>
       <label><input checked id="tglLabel" type="checkbox">参考地标</label>
     </div>
     <div class="btns">
@@ -81,38 +84,39 @@ button.primary:hover{background:#b8005e;color:#fff}
     </div>
   </div>
   <div class="status" id="status">正在加载边界几何…</div>
-  <div>
+  <div class="probe">
     <h2>点击地图测一测</h2>
     <p>点击任意位置，判断该点是否落在合围范围内。</p>
     <div class="result" id="result">尚未选点 · 点击地图后显示结果</div>
   </div>
   <div class="roads">
     <h2>通告中的边界道路 / 区域</h2>
-    <p>2022年7月3日通告：滨海北路、滨海中路、滨海东路，禁止悬挂军、警号牌以外的各类摩托车通行，自2022年7月9日起施行。另据《关于加强和改进市区摩托车管理的通告》（车管所答复）：芝罘区滨海北路—迎宾路—环山路—南迎祥路—红旗中路—青年南路—青年路—北马路（含以上道路）区域内道路，以及山海路北段（塔山隧道南口以北），禁止悬挂芝罘区及军、警号牌以外的各类摩托车通行，禁止悬挂芝罘区号牌的三轮摩托车通行；芝罘区南大街（建设路至解放路）禁止悬挂军、警号牌以外的各类摩托车通行；莱山区滨海中路—港城东大街—山海路（含以上道路）区域内道路，以及观海路、迎春大街全路段，禁止悬挂芝罘区、莱山区及军、警号牌以外的各类摩托车通行。2024年烟台市政府行政复议决定书仍援引并维持该2022年通告的执法。</p>
+    <p>烟台市公安局交警支队2022-07-03通告：滨海北路、滨海中路、滨海东路禁止悬挂军、警号牌以外的各类摩托车通行（2022-07-09施行）。另据烟政办发〔2006〕11号，芝罘区滨海北路—迎宾路—环山路—南迎祥路—红旗中路—青年南路—青年路—北马路区域（含以上道路）及山海路北段，禁止非芝罘区及军警号牌摩托车；莱山区滨海中路—港城东大街—山海路区域（含以上道路）、观海路、迎春大街禁止非芝罘/莱山区及军警号牌摩托车。</p>
   </div>
   <div class="warning">
     <h2>精度与免责</h2>
-    <p>路网数据源暂不可用。图中圆形范围为城市示意，不代表真实边界；本页的通告内容、道路清单与来源链接均已核实，可作信息参考，但不构成通行建议，以现场标志和警方最新通告为准。</p>
+    <p>本图为技术性重建，边界由通告道路名在 OpenStreetMap 路网上自动匹配生成，未经逐路口人工核对，可能存在偏差；不具法定效力，以现场标志和警方最新通告为准。</p>
   </div>
   <div class="sources">
     <h2>资料来源</h2>
-    <a href="https://mp.weixin.qq.com/s?__biz=MjM5OTA2NDkzNw==&amp;mid=2654904438&amp;idx=3&amp;sn=32787141ace54782820c9b6914fe8e90" rel="noopener" target="_blank">烟台市公安局交通警察支队关于在市区部分道路实施摩托车限行管理措施的通告</a>
-    <a href="https://sfj.yantai.gov.cn/art/2024/3/4/art_108067_2901721.html" rel="noopener" target="_blank">补充来源</a>
-    <a href="https://m.163.com/dy/article/GOVJ5J360514TTO1.html" rel="noopener" target="_blank">补充来源</a>
-    <span style="display:block;font-size:11px;color:#92400e;margin-top:5px">边界几何：暂缺（示意范围由城市中心点生成，非路网数据）</span>
+    <a href="https://sfj.yantai.gov.cn/art/2024/3/4/art_108067_2901721.html" rel="noopener" target="_blank">烟台市公安局交通警察支队《关于在市区部分道路实施摩托车限行管理措施的通告》（2022-07-09施行）</a>
+    <a href="https://www.yantai.gov.cn/art/2020/12/7/art_41808_3979.html" rel="noopener" target="_blank">补充来源</a>
+    <a href="https://mp.weixin.qq.com/s?__biz=MjM5OTA2NDkzNw==&amp;mid=2654904438&amp;idx=3&amp;sn=32787141ace54782820c9b6914fe8e90" rel="noopener" target="_blank">补充来源</a>
+    <a href="https://www.openstreetmap.org/copyright" rel="noopener" target="_blank">边界几何：OpenStreetMap 贡献者（ODbL，经 GCJ-02 转换）</a>
   </div>
 </aside>
-<div class="credit">底图：腾讯地图 · GCJ-02 · 示意版 · 路网数据源恢复后将替换为真实边界</div>
+<div class="credit">底图：腾讯地图 · GCJ-02 · 按通告道路在 OpenStreetMap 路网上逐段提取 · 9 km²</div>
 <div class="fatal" id="fatal"><div><strong>地图未能加载</strong><br>请检查网络后刷新。图层操作与坐标数据仍可正常使用。</div></div>
 <script>
-const RING_DATA = {"segments":[],"ring":[[37.4638,121.5357],[37.478994,121.534371],[37.493727,121.530423],[37.50755,121.523977],[37.520044,121.515229],[37.530829,121.504444],[37.539577,121.49195],[37.546023,121.478127],[37.549971,121.463394],[37.5513,121.4482],[37.549971,121.433006],[37.546023,121.418273],[37.539577,121.40445],[37.530829,121.391956],[37.520044,121.381171],[37.50755,121.372423],[37.493727,121.365977],[37.478994,121.362029],[37.4638,121.3607],[37.448606,121.362029],[37.433873,121.365977],[37.42005,121.372423],[37.407556,121.381171],[37.396771,121.391956],[37.388023,121.40445],[37.381577,121.418273],[37.377629,121.433006],[37.3763,121.4482],[37.377629,121.463394],[37.381577,121.478127],[37.388023,121.49195],[37.396771,121.504444],[37.407556,121.515229],[37.42005,121.523977],[37.433873,121.530423],[37.448606,121.534371]],"meta":{"points":36,"area_km2":0,"mode":"schematic","matched":0,"total":0}};
+const RING_DATA = {"segments":[{"name":"港城东大街","mode":"ROAD","path":[[37.45448,121.489628],[37.458068,121.4768],[37.459012,121.473571],[37.459949,121.471288],[37.461425,121.467794],[37.462053,121.46638],[37.462683,121.464815],[37.46275,121.464584],[37.462788,121.464301],[37.462794,121.464038],[37.462753,121.463646],[37.46269,121.463417],[37.46125,121.459353]]},{"name":"观海路","mode":"ROAD","path":[[37.462112,121.454869],[37.463963,121.453838],[37.466328,121.452475],[37.468925,121.451044],[37.470007,121.450413],[37.472223,121.449185],[37.478185,121.445756],[37.479867,121.444833],[37.485862,121.442804],[37.486947,121.442274],[37.490773,121.440981],[37.491278,121.440851],[37.492228,121.440726],[37.493499,121.440769],[37.496996,121.441257],[37.497498,121.441458],[37.498656,121.441618],[37.49918,121.441537],[37.500285,121.441714],[37.501196,121.441821],[37.502147,121.441739],[37.502544,121.44176],[37.503093,121.441748],[37.503718,121.441658],[37.504014,121.441795],[37.508838,121.440218],[37.509832,121.440005],[37.512652,121.440051],[37.514935,121.440194],[37.515286,121.44017],[37.515846,121.440086],[37.516055,121.440026],[37.516553,121.439781],[37.516786,121.439624],[37.517138,121.439352],[37.517523,121.438934],[37.517756,121.43862],[37.519063,121.436401],[37.519921,121.434994],[37.520921,121.433724]]},{"name":"迎宾路","mode":"ROAD","path":[[37.525641,121.435479],[37.525796,121.437747]]},{"name":"滨海中路","mode":"ROAD","path":[[37.524515,121.441268],[37.524025,121.441666],[37.523422,121.442309],[37.523087,121.442764],[37.522383,121.444068],[37.520968,121.446855],[37.520272,121.448107],[37.516646,121.448902],[37.515802,121.448782],[37.515259,121.448836],[37.513332,121.44782],[37.512519,121.447276],[37.512287,121.447164],[37.511716,121.447006],[37.511387,121.446982],[37.511077,121.447014],[37.510557,121.447137],[37.509404,121.447346],[37.509048,121.447466],[37.506219,121.448836],[37.504628,121.449469],[37.50336,121.449547],[37.5029,121.449512],[37.500943,121.448821],[37.499499,121.447969],[37.499186,121.447808]]},{"name":"观海路","mode":"ROAD","path":[[37.500285,121.441714],[37.49918,121.441537],[37.498656,121.441618],[37.498123,121.441544]]},{"name":"滨海中路","mode":"ROAD","path":[[37.497227,121.447427],[37.496743,121.447437],[37.496219,121.447512],[37.494609,121.44783],[37.493949,121.448116],[37.493403,121.448394],[37.492348,121.448867],[37.490994,121.449089],[37.489912,121.449233],[37.489733,121.449285],[37.489452,121.449417],[37.489008,121.449706],[37.488586,121.450211],[37.488347,121.450572],[37.488056,121.451127],[37.487813,121.451817],[37.487222,121.453134],[37.486576,121.454126],[37.485661,121.455334],[37.484704,121.456461],[37.484103,121.457206],[37.483494,121.457857],[37.479862,121.461353],[37.478752,121.462582],[37.478076,121.463435],[37.476547,121.465457],[37.476213,121.465768],[37.47522,121.466357],[37.471855,121.467997],[37.47087,121.46851],[37.470025,121.46909],[37.469228,121.469844],[37.468748,121.470412],[37.468565,121.470669],[37.467893,121.471764],[37.467579,121.47246],[37.467328,121.473166],[37.467038,121.474139],[37.465283,121.482134],[37.465001,121.483125],[37.464588,121.484409],[37.462024,121.489641],[37.460954,121.491601],[37.460234,121.492541],[37.459821,121.492959]]},{"name":"港城东大街","mode":"ROAD","path":[[37.45448,121.489628],[37.454439,121.489789],[37.45448,121.489628]]}],"ring":[[37.45448,121.489628],[37.458068,121.4768],[37.459012,121.473571],[37.459949,121.471288],[37.461425,121.467794],[37.462053,121.46638],[37.462683,121.464815],[37.46275,121.464584],[37.462788,121.464301],[37.462794,121.464038],[37.462753,121.463646],[37.46269,121.463417],[37.46125,121.459353],[37.462112,121.454869],[37.463963,121.453838],[37.466328,121.452475],[37.468925,121.451044],[37.470007,121.450413],[37.472223,121.449185],[37.478185,121.445756],[37.479867,121.444833],[37.485862,121.442804],[37.486947,121.442274],[37.490773,121.440981],[37.491278,121.440851],[37.492228,121.440726],[37.493499,121.440769],[37.496996,121.441257],[37.497498,121.441458],[37.498656,121.441618],[37.49918,121.441537],[37.500285,121.441714],[37.501196,121.441821],[37.502147,121.441739],[37.502544,121.44176],[37.503093,121.441748],[37.503718,121.441658],[37.504014,121.441795],[37.508838,121.440218],[37.509832,121.440005],[37.512652,121.440051],[37.514935,121.440194],[37.515286,121.44017],[37.515846,121.440086],[37.516055,121.440026],[37.516553,121.439781],[37.516786,121.439624],[37.517138,121.439352],[37.517523,121.438934],[37.517756,121.43862],[37.519063,121.436401],[37.519921,121.434994],[37.520921,121.433724],[37.525641,121.435479],[37.525796,121.437747],[37.524515,121.441268],[37.524025,121.441666],[37.523422,121.442309],[37.523087,121.442764],[37.522383,121.444068],[37.520968,121.446855],[37.520272,121.448107],[37.516646,121.448902],[37.515802,121.448782],[37.515259,121.448836],[37.513332,121.44782],[37.512519,121.447276],[37.512287,121.447164],[37.511716,121.447006],[37.511387,121.446982],[37.511077,121.447014],[37.510557,121.447137],[37.509404,121.447346],[37.509048,121.447466],[37.506219,121.448836],[37.504628,121.449469],[37.50336,121.449547],[37.5029,121.449512],[37.500943,121.448821],[37.499499,121.447969],[37.499186,121.447808],[37.500285,121.441714],[37.49918,121.441537],[37.498656,121.441618],[37.498123,121.441544],[37.497227,121.447427],[37.496743,121.447437],[37.496219,121.447512],[37.494609,121.44783],[37.493949,121.448116],[37.493403,121.448394],[37.492348,121.448867],[37.490994,121.449089],[37.489912,121.449233],[37.489733,121.449285],[37.489452,121.449417],[37.489008,121.449706],[37.488586,121.450211],[37.488347,121.450572],[37.488056,121.451127],[37.487813,121.451817],[37.487222,121.453134],[37.486576,121.454126],[37.485661,121.455334],[37.484704,121.456461],[37.484103,121.457206],[37.483494,121.457857],[37.479862,121.461353],[37.478752,121.462582],[37.478076,121.463435],[37.476547,121.465457],[37.476213,121.465768],[37.47522,121.466357],[37.471855,121.467997],[37.47087,121.46851],[37.470025,121.46909],[37.469228,121.469844],[37.468748,121.470412],[37.468565,121.470669],[37.467893,121.471764],[37.467579,121.47246],[37.467328,121.473166],[37.467038,121.474139],[37.465283,121.482134],[37.465001,121.483125],[37.464588,121.484409],[37.462024,121.489641],[37.460954,121.491601],[37.460234,121.492541],[37.459821,121.492959],[37.45448,121.489628],[37.454439,121.489789],[37.45448,121.489628]],"meta":{"mode":"road","source":"OpenStreetMap (ODbL)","method":"flood","area_km2":8.8,"points":133,"segments":7,"roads_used":4,"cell_m":60.0,"wall_r":3,"gap_tol":600}};
 const BAN_PATH = RING_DATA.ring;
 const ROAD_SEGMENTS = RING_DATA.segments || [];
 const LANDMARKS = [];
-const CENTER = [37.4638, 121.4482];
-const ZOOM = 11;
-const SCHEMATIC = true;
-const STATUS_TEXT = "示意版 · 路网数据源恢复后将替换为真实边界 · 供参考，非权威边界";
+const CENTER = [37.49059, 121.45368];
+const ZOOM = 12;
+const SCHEMATIC = false;
+const HAS_BAN = true;
+const STATUS_TEXT = "按通告道路在 OpenStreetMap 路网上逐段提取 · 9 km² · 供参考，非权威边界";
 let map, polygonLayer, roadLayer, roadLabelLayer, labelLayer, clickLayer, bounds, bound=false, activeRing=BAN_PATH.map(p=>[p[0],p[1]]);
 
 function setStatus(t,w){const e=document.getElementById('status');if(!e)return;e.textContent=t;e.className=w?'status warn':'status';}
@@ -140,15 +144,17 @@ function init(){
   bindUI();
   if(typeof TMap==='undefined'){setStatus('地图组件未加载，图层操作仍可用但地图不显示',true);return;}
   try{
-    const lats=BAN_PATH.map(p=>p[0]),lngs=BAN_PATH.map(p=>p[1]);
-    bounds=new TMap.LatLngBounds(new TMap.LatLng(Math.min.apply(null,lats),Math.min.apply(null,lngs)),new TMap.LatLng(Math.max.apply(null,lats),Math.max.apply(null,lngs)));
+    const hasRing=BAN_PATH.length>=3;
+    if(hasRing){const lats=BAN_PATH.map(p=>p[0]),lngs=BAN_PATH.map(p=>p[1]);
+      bounds=new TMap.LatLngBounds(new TMap.LatLng(Math.min.apply(null,lats),Math.min.apply(null,lngs)),new TMap.LatLng(Math.max.apply(null,lats),Math.max.apply(null,lngs)));}
+    else{bounds=new TMap.LatLngBounds(new TMap.LatLng(CENTER[0]-0.03,CENTER[1]-0.03),new TMap.LatLng(CENTER[0]+0.03,CENTER[1]+0.03));}
     map=new TMap.Map('map',{center:new TMap.LatLng(CENTER[0],CENTER[1]),zoom:ZOOM,pitch:0,rotation:0});
-    polygonLayer=new TMap.MultiPolygon({id:'ban-area',map:map,styles:{ban:new TMap.PolygonStyle({color:SCHEMATIC?'rgba(214,0,110,0.03)':'rgba(214,0,110,0.16)',showBorder:true,borderColor:SCHEMATIC?'#b45c86':'#d6006e',borderWidth:SCHEMATIC?2:3})},geometries:[{id:'ban',styleId:'ban',paths:BAN_PATH.map(p=>new TMap.LatLng(p[0],p[1]))}]});
+    if(HAS_BAN&&hasRing){polygonLayer=new TMap.MultiPolygon({id:'ban-area',map:map,styles:{ban:new TMap.PolygonStyle({color:SCHEMATIC?'rgba(214,0,110,0.03)':'rgba(214,0,110,0.16)',showBorder:true,borderColor:SCHEMATIC?'#b45c86':'#d6006e',borderWidth:SCHEMATIC?2:3})},geometries:[{id:'ban',styleId:'ban',paths:BAN_PATH.map(p=>new TMap.LatLng(p[0],p[1]))}]});}
     roadLayer=new TMap.MultiPolyline({id:'roads',map:map,styles:{road:new TMap.PolylineStyle({color:'#d6006e',width:5,borderWidth:1,borderColor:'#ffffff'})},geometries:[]});
     roadLabelLayer=new TMap.MultiLabel({id:'roadlabels',map:map,styles:{roadlabel:new TMap.LabelStyle({color:'#a10054',size:12,offset:{x:0,y:-10},alignment:'center',verticalAlignment:'middle',strokeColor:'#ffffff',strokeWidth:4})},geometries:[]});
     labelLayer=new TMap.MultiLabel({id:'landmarks',map:map,styles:{lm:new TMap.LabelStyle({color:'#1f2430',size:12,offset:{x:0,y:0},alignment:'center',verticalAlignment:'middle',strokeColor:'#ffffff',strokeWidth:3})},geometries:LANDMARKS.map((d,i)=>({id:'lm'+i,styleId:'lm',position:new TMap.LatLng(d[1],d[2]),content:d[0]}))});
     clickLayer=new TMap.MultiCircle({id:'probe',map:map,styles:{dot:new TMap.CircleStyle({color:'rgba(31,36,48,0.90)',showBorder:true,borderColor:'#ffffff',borderWidth:2})},geometries:[]});
-    map.on('click',evt=>{const lat=evt.latLng.lat,lng=evt.latLng.lng;clickLayer.setGeometries([{id:'probe-1',styleId:'dot',center:new TMap.LatLng(lat,lng),radius:130}]);const inside=pointInPolygon(lat,lng,activeRing);const b=document.getElementById('result');b.className='result '+(SCHEMATIC?'':(inside?'inside':'outside'));b.innerHTML='<strong>'+(SCHEMATIC?'该点在示意范围内（示意范围不代表真实禁摩边界）':(inside?'该点位于禁摩合围范围内':'该点在禁摩合围范围外'))+'</strong><span class="coord">'+lat.toFixed(5)+', '+lng.toFixed(5)+' · '+(SCHEMATIC?'示意范围，不可作为执法或通行依据':'依据道路合围线，仅供参考')+'</span>';});
+    map.on('click',evt=>{if(!HAS_BAN)return;const lat=evt.latLng.lat,lng=evt.latLng.lng;clickLayer.setGeometries([{id:'probe-1',styleId:'dot',center:new TMap.LatLng(lat,lng),radius:130}]);const inside=pointInPolygon(lat,lng,activeRing);const b=document.getElementById('result');b.className='result '+(SCHEMATIC?'':(inside?'inside':'outside'));b.innerHTML='<strong>'+(SCHEMATIC?'该点在示意范围内（示意范围不代表真实禁摩边界）':(inside?'该点位于禁摩合围范围内':'该点在禁摩合围范围外'))+'</strong><span class="coord">'+lat.toFixed(5)+', '+lng.toFixed(5)+' · '+(SCHEMATIC?'示意范围，不可作为执法或通行依据':'依据道路合围线，仅供参考')+'</span>';});
     drawSegments();fit();setStatus(STATUS_TEXT,false);
   }catch(err){setStatus('地图初始化异常，图层操作仍可用；请刷新重试',true);}
 }

@@ -14,15 +14,14 @@ provincial-level administrative region (31 regions covered). Each city is a stan
 | Item | Status |
 | --- | --- |
 | Notices, regulations, road lists, official source links | Verified city by city |
-| Real, geometry-derived boundary polygons | **27 cities** (see table below) |
-| Schematic boundary polygons | **19 cities** — a city-sized ring, clearly labelled, not the real boundary |
-| 9 cities with no enclosing zone | Notice-only pages, **no polygon and no point-in-area test** |
+| Real, geometry-derived boundary polygons | **29 cities** (see table below) |
+| Schematic boundary polygons | **12 cities** — a city-sized ring, clearly labelled, not the real boundary |
+| 14 cities with no enclosing zone | Notice-only pages, **no polygon and no point-in-area test** |
 
 Cities whose boundary is now traced on the real OpenStreetMap road network:
 
 | City | Page | Area | Method |
 | --- | --- | --- | --- |
-| Beijing | `cities/beijing.html` | 663 km² | Flood-fill enclosure, boundary snapped to ring roads |
 | Chengdu | `cities/chengdu.html` | 191 km² | Flood-fill enclosure, boundary snapped to the 3rd Ring Road |
 | Nanning | `cities/nanning.html` | 314 km² | Flood-fill enclosure, boundary snapped to the ring expressway |
 | Shijiazhuang | `cities/shijiazhuang.html` | 96 km² | Flood-fill enclosure, boundary snapped to the 3rd Ring Road |
@@ -52,6 +51,14 @@ Cities whose boundary is now traced on the real OpenStreetMap road network:
 
 Several cities need a note on representation:
 
+- **Source refresh (all 55 cities)**: each page's primary source was replaced with the newest available
+  government / police / judicial source where one could be confirmed (government portals, public-security
+  bureaus, transport departments, 12345 answers and administrative-review decisions). A few cities still
+  cite a police WeChat account or a local government media report when no web page from the issuing
+  department is publicly available; those are marked as such on the page.
+- **Beijing, Xi'an, Jinan, Xining and Urumqi** were changed from drawn areas to notice-only pages: their
+  latest official rules are plate-, road-, time- or displacement-based, not a single closed polygon, so
+  drawing a ring would be misleading. The pages list the restricted roads/conditions instead.
 - **Chongqing** (`cities/chongqing.html`, 说明页) has no city-wide enclosed ban zone: motorcycles are
   banned from expressways and the Inner Ring Expressway, plus a few road/time-specific restrictions.
   Drawing a closed polygon would be misleading, so the page lists the restricted roads instead.
@@ -101,8 +108,9 @@ Several cities need a note on representation:
 - **Hangzhou** restricts by administrative area: the polygon is the four districts Shangcheng, Gongshu,
   Xihu and Binjiang. The 2017 notice names six pre-2021 districts (上城, 下城, 江干, 拱墅, 西湖, 滨江);
   after the 2021 reorganisation 下城 merged into 拱墅 and 江干 into 上城, so the four current districts cover
-  the same area. Motorcycles registered in the six districts before the notice may ride on designated
-  routes with police approval.
+  the same area. A 2026 police answer also includes 钱塘区下沙/白杨街道 (the former 江干区下沙片区) in the
+  ban area; that sub-area is described in text but not yet drawn. Motorcycles registered in the six districts
+  before the notice may ride on designated routes with police approval.
 - **Ningbo**'s enclosure follows the eight roads named in the 2012 notice (北环东路/西路, 机场北路/机场路,
   鄞州大道, 鄞县大道, 东环南路/北路); a 2026 administrative-review decision confirms it is still in force.
   Several roads exist as both ground level and elevated carriageways in OSM, so the boundary follows one

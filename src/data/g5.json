@@ -2,7 +2,7 @@
  {
   "city": "惠州",
   "has_ban": true,
-  "notice_title": "惠州市公安局关于在惠城中心区实施摩托车限制通行措施的通告",
+  "notice_title": "惠州市公安局关于在惠城中心区实施摩托车限制通行措施的通告（政策解读与意见反馈）",
   "notice_url": "https://www.huizhou.gov.cn/hdjlpt/yjzj/api/attachments/view/7b39260669adda64cf3f84fda83b87e5",
   "boundary_type": "road_list",
   "roads": [
@@ -18,6 +18,7 @@
   "area_desc": "全天24小时禁止摩托车在三环东路、三环南路、金榜路、金恺大道、惠城区与仲恺区分界线、惠新大道、三环西路、三环北路合围以内区域行驶（上述路段可过境通行）。",
   "exceptions": "城市管理、抢险救灾、邮政快递等保障行业摩托车经备案登记后不受限",
   "sources": [
+   "https://www.huizhou.gov.cn/zmhd/jgfk/content/mpost_5476988.html",
    "https://gaj.huizhou.gov.cn/gkmlpt/content/3/3840/post_3840229.html"
   ]
  },
@@ -47,8 +48,8 @@
  {
   "city": "乌鲁木齐",
   "has_ban": true,
-  "notice_title": "乌鲁木齐市公安局交警支队关于摩托车通行政策的答复",
-  "notice_url": "https://mp.weixin.qq.com/s?__biz=MzI5MDE5NzE2Mw==&mid=2651737969&idx=8&sn=a8b5144fee2b014517c34fe1ac3e333e",
+  "notice_title": "乌鲁木齐市公安局交警支队关于快速路、高架摩托车禁行的整治提示",
+  "notice_url": "https://mp.weixin.qq.com/s?__biz=MzA4ODU2MzgwNQ==&mid=2651662959&idx=1&sn=697a67d1fb2409e033e3667c8b49280b",
   "boundary_type": "ring_road",
   "roads": [
    "城区快速路",
@@ -57,7 +58,8 @@
   "area_desc": "城区快速路、高架路段为摩托车禁行路段；城区市政道路摩托车可正常通行。",
   "exceptions": "警用摩托车除外；城区普通市政道路可通行",
   "sources": [
-   "https://www.toutiao.com/article/7330462576695837235"
+   "https://gat.xinjiang.gov.cn/gat/tzxxcklx/hd_xjxq.shtml?id=2b9b8aaaf1104ca88cf22aceff2d6700",
+   "https://slstnews.xjtvs.com.cn/Share/ArticleShare?ArticleId=4267263"
   ]
  },
  {
@@ -105,13 +107,14 @@
   "area_desc": "非中山核发号牌的外地摩托车，除国道省道过境通行外，禁止进入中山辖区其他道路；本市号牌摩托车不得驶入高架桥、下穿隧道及快速路主路。",
   "exceptions": "外地摩托车可在国道省道过境通行；军警消防应急抢险摩托车除外",
   "sources": [
+   "https://12345.zs.gov.cn/order/scanOrder.do?formId=05ad122284ee4770bca9ee7d5055b893",
    "https://gaj.zs.gov.cn/gkmlpt/content/2/2619/post_2619088.html"
   ]
  },
  {
   "city": "海口",
   "has_ban": true,
-  "notice_title": "海口市公安局关于海口市城区禁止摩托车通行的通告",
+  "notice_title": "海口市公安局关于海口市城区禁止摩托车通行的通告（2012年，2025年复议确认现行有效）",
   "notice_url": "https://police.haikou.gov.cn/xxgk/gsgg/202411/t1391234.shtml",
   "boundary_type": "road_list",
   "roads": [
@@ -134,7 +137,8 @@
   "area_desc": "海口市城区内道路一律禁止摩托车通行。城区范围：以白驹大道、琼山大道、椰海大道、滨江西路、新大洲大道、S81公路、龙昆南延长线、学院路、丘海大道、海榆中线、南海大道、科技大道、海盛路、长秀路、滨海大道等道路交叉路口连线，与北侧海岸线及东侧南渡江沿线（含海甸岛、新埠岛）形成闭合区域。",
   "exceptions": "执法摩托车除外",
   "sources": [
-   "https://www.haikou.gov.cn/xxgk/szfbjxxgk/xzfy/xzfyjdgk/202512/t1480448.shtml"
+   "https://www.haikou.gov.cn/xxgk/szfbjxxgk/xzfy/xzfyjdgk/202512/t1480448.shtml",
+   "https://12345.haikou.gov.cn/appealDetail.shtml?wpid=Fug5SnjCcamRL/Ndsai6VzKT72SG56c+XGmkFwpvDfaNN2qcnxjDZ0NdzqIOpY7jJj3m0sOxE7e1bj6+rr0ARj1w2y5bMgZnFU9xZSSiC3lsvLELLhLWrpld/7HfjS0oLY155kII7ZvqA4shZU+sLHyB+HMPCUba+K5QkYZtbR4="
   ]
  },
  {
@@ -156,14 +160,14 @@
  {
   "city": "兰州",
   "has_ban": false,
-  "notice_title": "兰州市公安局关于城区道路机动车限行措施的通告（已到期）",
-  "notice_url": "https://www.lanzhou.gov.cn/art/2018/8/28/art_122_503691.html",
+  "notice_title": "兰州市公安局关于摩托车通行管理的答复（2025-10-24）",
+  "notice_url": "https://gaj.lanzhou.gov.cn/art/2025/10/24/art_21617_1567288.html",
   "boundary_type": "none",
   "roads": [],
   "area_desc": "未检索到现行有效的兰州市区摩托车禁行通告。2018年通告曾限制正三轮摩托车在特定范围通行，有效期五年，现已到期。",
   "exceptions": "两轮摩托车未见市区禁行规定",
   "sources": [
-   "https://gaj.lanzhou.gov.cn/art/2025/10/24/art_21617_1567288.html"
+   "https://www.lanzhou.gov.cn/art/2018/8/28/art_122_503691.html"
   ]
  },
  {
@@ -194,8 +198,8 @@
  {
   "city": "银川",
   "has_ban": false,
-  "notice_title": "关于在市区部分道路对摩托车实施限行的通告（征求意见稿，未正式施行）",
-  "notice_url": "https://mp.weixin.qq.com/s?__biz=MzIyNjE3NDQwNQ==&mid=2650264163&idx=1&sn=88bd8fbfb0f4b7d7efb3d23e157b3c0a",
+  "notice_title": "银川市公安局交通警察分局《在市区部分道路对摩托车实施限行（征求意见稿）》公开征求意见公告（2025-03-17）",
+  "notice_url": "https://www.ycen.com.cn/xwzx/rd/202503/t20250317_234819.html",
   "boundary_type": "none",
   "roads": [],
   "area_desc": "未检索到银川市区摩托车限行正式通告施行文本；仅征求意见稿拟对250CC以上摩托车在特定道路21:00-次日7:00限行。宁夏境内所有高速公路禁止摩托车通行。",

@@ -100,7 +100,7 @@ __WATERMARK__
   <div class="status" id="status">正在加载边界几何…</div>
   <div class="probe">
     <h2>点击地图测一测</h2>
-    <p>点击任意位置，判断该点是否落在合围范围内。</p>
+    <p>__PROBE_TEXT__</p>
     <div class="result" id="result">尚未选点 · 点击地图后显示结果</div>
   </div>
   <div class="roads">
@@ -200,6 +200,9 @@ def render(data, out_path):
         '__CENTER__': json.dumps(d['center'], ensure_ascii=False),
         '__ZOOM__': str(d.get('zoom', 11)),
         '__STATUS_TEXT__': json.dumps(d.get('status_text', '已加载边界几何 · OpenStreetMap 真实路网 / 官方通告，仅供参考'), ensure_ascii=False),
+        '__PROBE_TEXT__': ('本页不绘制禁摩范围，无需测点。'
+                           if not d.get('has_ban', True) or not d['ring_data'].get('ring')
+                           else '点击任意位置，判断该点是否落在合围范围内。'),
         '__SCHEMATIC__': 'true' if d['ring_data'].get('meta', {}).get('mode') == 'schematic' else 'false',
         '__HAS_BAN__': 'true' if d.get('has_ban', True) else 'false',
         '__BODY_CLASS__': ('noban' if not d.get('has_ban', True) else

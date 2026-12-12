@@ -2,8 +2,8 @@
  {
   "city": "南宁",
   "has_ban": true,
-  "notice_title": "关于南宁市城市道路交通管理的通告（南公交规〔2024〕11号）",
-  "notice_url": "https://gaj.nanning.gov.cn/ztzl/jjzl/jttg/t5885749.html",
+  "notice_title": "南宁市公安局交通警察支队关于南宁市城市道路交通管理的通告（2024-05-01施行）",
+  "notice_url": "https://www.nanning.gov.cn/zwgk/fdzdgknr/zfgb/2024nzfgb/d11q/bmwj/t5945854.html",
   "boundary_type": "ring_road",
   "roads": [
    "那安快速路",
@@ -23,7 +23,7 @@
   "area_desc": "禁止摩托车在绕城环道以内道路通行。绕城环道由那安快速路、庆玉快速路、银海大道、那洪大道、洪历路、三津大道、西明大桥、罗文大道、可利大道、高新大道、安吉大道、西津路、连畴路合围组成。2024-05-01施行，有效期5年。",
   "exceptions": "应急抢险和执勤执法专用摩托车（须申领通行证明）；2019-03-31前登记的本市区籍摩托车可在环道以外通行",
   "sources": [
-   "https://www.nanning.gov.cn/ggfw/bmfw/jtcx/jdcyw/cjwt_53516/t6009284.html"
+   "https://www.nanning.gov.cn/hd/zsk/jtcx_44419/cl/t6290997.html"
   ]
  },
  {
@@ -68,15 +68,13 @@
  {
   "city": "太原",
   "has_ban": false,
-  "notice_title": "太原市公安局关于网民咨询限摩问题的答复",
-  "notice_url": "https://www.toutiao.com/w/1699455490914307/",
+  "notice_title": "太原市公安局关于滨河东路、滨河西路高峰期机动车流量调控的通告（2026-12-01，摩托车豁免）",
+  "notice_url": "https://www.taiyuan.gov.cn/zwyw/20261202/30333015.html",
   "boundary_type": "none",
   "roads": [],
-  "area_desc": "太原市已解除禁摩，无全市范围摩托车禁行规定，市区未设置摩托车禁行路段。自2027-01-01起摩托车也不受滨河东西路尾号限行调控限制。",
+  "area_desc": "太原市无全市范围摩托车禁行规定。依据太原市公安局2026-12-01通告，2027-01-01至2029-12-31滨河东路、滨河西路高峰期机动车流量调控继续实施，摩托车列入豁免车辆；市内其他交通管理措施仍然有效，按禁令标志通行。",
   "exceptions": "执行任务的特种车辆除外",
-  "sources": [
-   "https://news.qq.com/rain/a/20261201A0BLLQ00"
-  ]
+  "sources": []
  },
  {
   "city": "珠海",
@@ -156,8 +154,8 @@
  {
   "city": "潍坊",
   "has_ban": false,
-  "notice_title": "潍坊市宝通街快速路通车公告",
-  "notice_url": "https://m.thepaper.cn/baijiahao_16038818",
+  "notice_title": "潍坊市公安局交通警察支队关于宝通街快速路限制通行的规定（2021-12-27公告）",
+  "notice_url": "https://mp.weixin.qq.com/s?__biz=MzA4MjM5MTMyMQ==&mid=2653028369&idx=1&sn=9ac3f757330aadc77d52b7b16b132cb8",
   "boundary_type": "none",
   "roads": [
    "宝通街高架路"
@@ -165,14 +163,15 @@
   "area_desc": "潍坊市区无全域摩托车禁行规定。现行限制：宝通街（和平路—志远路）高架路禁止摩托车通行（地面路可通行）；噪声超过80分贝的机动车限时段禁行。",
   "exceptions": "警用摩托车；宝通街地面路允许通行",
   "sources": [
-   "https://www.weifang.gov.cn/xxgk/webapp/doc/wordnew/5689335"
+   "https://www.weifang.gov.cn/xxgk/webapp/doc/wordnew/5689335",
+   "http://wfwb.wfnews.com.cn/content/20211230/Articel03002EL.htm"
   ]
  },
  {
   "city": "徐州",
   "has_ban": true,
-  "notice_title": "徐州市主城区高架快速路禁限行提示",
-  "notice_url": "https://m.xz.bendibao.com/news/70313.shtm",
+  "notice_title": "徐州市公安局交通警察支队《关于市区部分路段限制摩托车通行的通告》（2022-11-22施行）",
+  "notice_url": "https://mp.weixin.qq.com/s?__biz=MzAwNzQ5NjgwMg==&mid=2650693282&idx=2&sn=0f61188b2677a6ce444a72a051c7223f",
   "boundary_type": "ring_road",
   "roads": [
    "东三环高架快速路",
@@ -182,9 +181,10 @@
    "城东快速路",
    "迎宾快速路"
   ],
-  "area_desc": "摩托车全天全路段禁止在徐州市主城区高架快速路通行（不含徐贾、徐沛快速通道）。",
+  "area_desc": "徐州市公安局交警支队2022-11-22通告：三环路以内主城区道路全天禁止外地号牌（含铜山区、贾汪区）二轮摩托车通行；迎宾大道、汉源大道和古黄河范围内的新城区道路同样禁外地牌二轮摩托车；淮海路、中山路、建国路等40条道路全天禁止二轮摩托车通行。另据2025年交警提示，主城区高架快速路全天全路段禁摩。",
   "exceptions": "道路养护、维修、保洁和执行任务的专用车辆除外",
   "sources": [
+   "https://www.huaihai.tv/folder17/folder7535/folder7536/folder7553/2025-11-05/roTvASMsiKLd3gPt.html",
    "https://www.thepaper.cn/newsDetail_forward_24838786"
   ]
  },

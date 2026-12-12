@@ -2,8 +2,8 @@
  {
   "city": "北京",
   "has_ban": true,
-  "notice_title": "两轮摩托车禁限行规定",
-  "notice_url": "https://jtgl.beijing.gov.cn/jgj/qaknowledge/325750944/325731508/744062388/index.html",
+  "notice_title": "北京市公安局公安交通管理局《关于对摩托车采取交通管理措施的通告》（2021-05-09施行）",
+  "notice_url": "https://jtgl.beijing.gov.cn/jgj/jgxx/gsgg/jttg/743749766/743750754/index.html",
   "boundary_type": "ring_road",
   "roads": [
    "二环主路",
@@ -17,17 +17,17 @@
    "广场西侧路",
    "府右街"
   ],
-  "area_desc": "长安街及延长线、广场东西侧路等多条道路全天禁摩；二三四五环主路全天禁摩；四环路（不含辅路）以内道路全天禁止京B号牌摩托车；外省市摩托车禁止进入六环路（不含）以内道路。",
+  "area_desc": "依据北京市公安局公安交通管理局2021年通告：四环路（不含辅路）以内道路全天禁止京B号牌摩托车；二、三、四、五环主路全天禁摩；长安街及其延长线（五棵松桥至四惠桥）、广场东侧路、广场西侧路、人大会堂西路、府右街、南长街、北长街、南池子大街、北池子大街，以及西四东大街、西安门大街、西黄城根北街、西黄城根南街全天禁摩；正三轮摩托车（含电动）禁止在六环路（含）以内道路行驶。以上为按号牌和道路管理，不是单一闭合禁摩面。",
   "exceptions": "京A号牌可在四环外及环路辅路通行；警用等特种车辆除外",
   "sources": [
-   "https://www.bjsjs.gov.cn/gongkai/zsk/jjjt/jtcx/index_21.shtml"
+   "https://jtgl.beijing.gov.cn/jgj/qaknowledge/325750944/325731508/744062388/index.html"
   ]
  },
  {
   "city": "上海",
   "has_ban": true,
   "notice_title": "上海市公安局关于本市道路禁止通行、限制通行措施的通告",
-  "notice_url": "https://www.shanghai.gov.cn/nw12344/20200814/0001-12344_28765.html",
+  "notice_url": "https://gaj.sh.gov.cn/shga/wzXxfbGj/detail?pa=110ef360e4374a419ab580e04c856076d99b77015a59f46a6f15269d3427765a",
   "boundary_type": "road_list",
   "roads": [
    "沪太公路",
@@ -55,17 +55,18 @@
    "陆家浜路",
    "南浦大桥地面道路"
   ],
-  "area_desc": "按号牌分类限行：沪A/沪B禁行三纵三横主干道；沪C禁行中心七区及浦东部分围合区域；外地号牌禁行沪太公路—宝钱公路—沪宜公路—外青松公路—沪青平公路—朱枫公路—亭枫公路—S19—新卫公路—卫六路—沪杭公路与省界围合区域。",
+  "area_desc": "按号牌分类限行：沪A/沪B禁行三纵三横主干道及淮海中路、衡山路、世纪大道等；沪C两轮禁行黄浦、徐汇、长宁、静安、普陀、虹口、杨浦七区及浦东三个围合片区；沪C/D/E轻便二轮禁行宁国路—黄兴路—中山北二路—中山西路—中山南路—陆家浜路—南浦大桥地面道路—黄浦江边线围合区；外省市号牌禁行沪太公路—宝钱公路—沪宜公路—外青松公路—沪青平公路—朱枫公路—亭枫公路—S19—新卫公路—卫六路—沪杭公路与省界围合区，以及外青松公路—沪青平公路—复兴路—淀山湖大道—港周路—盈朱路—青赵公路—北青公路围合区，浦东全域禁外牌。",
   "exceptions": "警用、抢险等特种摩托车除外；快速路、高速禁止摩托车通行",
   "sources": [
-   "https://gaj.sh.gov.cn/shga/wzShgarxPjxx/getPjPage?pa=8d4dbfa6d83ec17a6f5d01a6f83999f4"
+   "https://www.shanghai.gov.cn/nw12344/20200814/0001-12344_28765.html",
+   "https://zwgk.shcn.gov.cn/xxgk/xzfyjds-yfxz/2026/244/82266.html"
   ]
  },
  {
   "city": "广州",
   "has_ban": true,
   "notice_title": "广州市人民政府关于继续实施限制摩托车行驶措施的通告（穗府规〔2021〕10号）",
-  "notice_url": "https://www.gz.gov.cn/gkmlpt/content/8/8001/mpost_8001575.html",
+  "notice_url": "https://www.gz.gov.cn/gkmlpt/content/8/8001/post_8001575.html",
   "boundary_type": "road_list",
   "roads": [
    "北环高速公路",
@@ -94,9 +95,10 @@
    "大洲路",
    "石洲西路"
   ],
-  "area_desc": "市中心区：东至黄埔区与增城区交界，南至海珠区、黄埔区与番禺区交界，西至荔湾区、白云区与佛山市交界，北至北环高速—增槎路—西槎路—石潭路—大冈街—黄石西路—黄石东路—白云大道北—同泰路—同和路—同宝路—沙太路—中成路—中元路—天源路—广汕路—开创大道—广深高速一线；另含广州大学城、广州南站禁摩区。",
+  "area_desc": "市中心区（东至黄埔区与增城区交界，南至海珠区、黄埔区与番禺区交界，西至荔湾区、白云区与佛山市交界，北至北环高速—增槎路—西槎路—石潭路—大冈街—黄石西/东路—白云大道北—同泰路—同和路—同宝路—沙太路—中成路—中元路—天源路—广汕路—开创大道—广深高速一线）全天24小时禁摩；另含广州大学城、广州南站两个独立禁摩片区；全天24小时禁止外市籍摩托车在全市行政区域内行驶（特定时间过境除外）。",
   "exceptions": "军警用摩托车除外；特定时间过境的外市籍摩托车除外",
   "sources": [
+   "https://www.panyu.gov.cn/gzhd/rxfw//zsk/cg/content/post_11069104.html",
    "https://sfj.gz.gov.cn/attachment/7/7789/7789337/10191600.pdf"
   ]
  },
@@ -104,7 +106,7 @@
   "city": "深圳",
   "has_ban": true,
   "notice_title": "深圳市公安局交通管理局关于禁止摩托车在部分道路行驶的通告（深公交（规）〔2025〕5号）",
-  "notice_url": "https://ga.sz.gov.cn/gkmlpt/content/12/12556/post_12556590.html",
+  "notice_url": "https://www.sz.gov.cn/zfgb/2025/gb1397/content/post_12554074.html",
   "boundary_type": "admin_area",
   "roads": [
    "福田区",
@@ -121,7 +123,8 @@
   "area_desc": "福田、罗湖、南山、盐田、宝安、龙岗、龙华、坪山、光明九区道路，除107国道、坪山大道外，全天禁摩；大鹏新区除8条指定道路外全天禁摩。有效期2026-01-01至2028-12-31。",
   "exceptions": "警用巡逻、公共设施抢修、备案残疾人机动轮椅车、特种行业备案车辆除外",
   "sources": [
-   "https://szjj.sz.gov.cn/attachment/1/1232/1232083/10745601.doc"
+   "https://ga.sz.gov.cn/gkmlpt/content/12/12556/post_12556590.html",
+   "https://www.sz.gov.cn/zfgb/zcjd/content/post_12554143.html"
   ]
  },
  {
@@ -138,17 +141,19 @@
    "西湖区",
    "滨江区"
   ],
-  "area_desc": "原上城、下城、江干、拱墅、西湖、滨江六区道路禁止各类摩托车通行（下城、江干已于2021年并入拱墅、上城，通告沿用原六区名称）。",
+  "area_desc": "原上城、下城、江干、拱墅、西湖、滨江六区道路禁止各类摩托车通行（2021年区划调整后为现行上城、拱墅、西湖、滨江四区）；钱塘区下沙、白杨街道（原江干区下沙片区）按杭州市公安局口径同样属禁摩区域。高架、隧道、过江桥梁及浙江省全域高速另有禁行。",
   "exceptions": "通告施行前已在六区登记、确因生产生活需要的摩托车经交管部门同意可按指定时间路线通行",
   "sources": [
-   "https://www.hangzhou.gov.cn/art/2017/8/9/art_1229063385_1758652.html"
+   "https://www.hangzhou.gov.cn/art/2017/8/9/art_1229063385_1758652.html",
+   "https://www.hangzhou.gov.cn/art/2022/7/30/art_1229505914_4172305.html",
+   "https://sf.hangzhou.gov.cn/col/col1229325083/art/2026/art_68509b3fe86d415bb53dfa1e8d9723db.html"
   ]
  },
  {
   "city": "成都",
   "has_ban": true,
-  "notice_title": "成都市公安局交通管理局关于摩托车交通秩序管理的通告",
-  "notice_url": "https://cdgaj.chengdu.gov.cn/cdsgaj/tzgg/2022-08/17/content_8b27d6b2cfde4e3d8e3b161cef73fd62.shtml",
+  "notice_title": "成都市公安局交通管理局关于延长《关于摩托车交通秩序管理的通告》有效期限的通告（成公交通字〔2025〕29号）",
+  "notice_url": "https://cdgaj.chengdu.gov.cn/cdsgaj/jgxx/2025-09/09/content_70f7ca4281784ee5918d02dc1793fffd.shtml",
   "boundary_type": "ring_road",
   "roads": [
    "绕城高速（G4202）",
@@ -163,13 +168,14 @@
   "area_desc": "排量150ml以上两轮摩托车及三轮摩托车禁止在绕城高速（G4202）以内（含绕城高速）区域行驶；未取得入城证的摩托车全天禁止在三环路以内及高新南区指定围合区域行驶。有效期延长至2028-08-14。",
   "exceptions": "警用、抢险等特种摩托车除外；已取得入城证的摩托车可在三环内通行",
   "sources": [
-   "https://m.gmw.cn/2025-08/01/content_1304099514.htm"
+   "https://cdgaj.chengdu.gov.cn/cdsgaj/tzgg/2022-08/17/content_8b27d6b2cfde4e3d8e3b161cef73fd62.shtml",
+   "https://cdgaj.chengdu.gov.cn/cdsgaj/jtzcjd/2025-09/05/content_24c1979601e84000b28f3016a0703a3c.shtml"
   ]
  },
  {
   "city": "南京",
   "has_ban": true,
-  "notice_title": "南京市人民政府关于外牌摩托车禁行区域的通告",
+  "notice_title": "南京市人民政府关于外牌摩托车禁行区域的通告（有效期至2027-07-31）",
   "notice_url": "https://www.xwzf.gov.cn/xwqrmzf/202505/t20250530_5575302.html",
   "boundary_type": "ring_road",
   "roads": [
@@ -179,29 +185,32 @@
   "area_desc": "外牌摩托车（含江宁、浦口、六合、溧水、高淳号牌）不得在长江以南绕城公路以内（含南京长江大桥）区域行驶。有效期至2027-07-31。本地市区号段摩托车无全面禁行。",
   "exceptions": "本市市区号段号牌摩托车不受限制；军用、警用等执行公务车辆除外",
   "sources": [
-   "https://www.nanjing.gov.cn/xxgkn/jytabljggk/2025njytabl/shirddbjy/202512/t20251205_5705995.html"
+   "https://www.nanjing.gov.cn/xxgkn/jytabljggk/2025njytabl/shirddbjy/202512/t20251205_5705995.html",
+   "https://www.xwzf.gov.cn/xwqrmzf/202610/t20261020_6022335.html",
+   "http://jtj.nanjing.gov.cn/zwgk/gzk/202511/P020251121406108579637.pdf"
   ]
  },
  {
   "city": "武汉",
   "has_ban": true,
-  "notice_title": "市人民政府关于进一步加强摩托车管理工作的通告（武政规〔2019〕21号）",
-  "notice_url": "https://www.wuchang.gov.cn/ztzl_37/xzfyjd/202601/t20260109_2708710.html",
+  "notice_title": "武汉市人民政府关于进一步加强摩托车管理工作的通告（武政规〔2019〕21号，2026年第三次修订）",
+  "notice_url": "https://www.wuhan.gov.cn/gwfbpt/szf/whsrmzf/202309/W020260710603083078624.pdf",
   "boundary_type": "ring_road",
   "roads": [
    "三环线"
   ],
-  "area_desc": "三环线以内区域（含三环线）全天禁止摩托车通行。2024-03-22第二次修订，有效期至2029-03-21。",
+  "area_desc": "三环线以内区域（含三环线）全天禁止摩托车通行。武政规〔2019〕21号经2021、2024、2026年三次修订，2026-02-05起删除“中心城区停止摩托车注册登记”条款，但三环内禁行条款未变，有效期至2029-03-21。",
   "exceptions": "军用、警用、消防等执行特种任务的摩托车除外；长江大桥另有禁行规定",
   "sources": [
+   "https://www.wuchang.gov.cn/ztzl_37/xzfyjd/202601/t20260109_2708710.html",
    "https://sfj.wuhan.gov.cn/qmyfzs/xzfy/xzfyjdgk/2025/202603/P020260325322927626450.pdf"
   ]
  },
  {
   "city": "重庆",
   "has_ban": true,
-  "notice_title": "重庆市公路管理条例（高速公路、内环快速路摩托车禁行规定）",
-  "notice_url": "https://gaj.cq.gov.cn/zwgk/zcjd/zcwd/zwfw/jtgl/202503/t20250301_14359600.html",
+  "notice_title": "《重庆市主城区城市快速路管理办法》第十五条（禁止摩托车进入封闭管理城市快速路）",
+  "notice_url": "https://cgj.cq.gov.cn/zwgk_173/fdzdgknr/lzyj/zffz/202602/t20260213_15443544.html",
   "boundary_type": "ring_road",
   "roads": [
    "重庆高速公路",
@@ -211,10 +220,11 @@
    "金开大道西段",
    "金州大道"
   ],
-  "area_desc": "全市无统一禁摩令；摩托车禁止驶入高速公路和内环快速路。部分区实施路段/区域限行：渝北区渝都大道全天禁摩；南岸区南滨路及南山片区22:00-06:00限行。",
+  "area_desc": "全市无统一禁摩面：依据《重庆市公路管理条例》禁止摩托车驶入高速公路；依据《重庆市主城区城市快速路管理办法》第十五条，禁止摩托车进入内环快速路、机场快速路等封闭式城市快速路（含南江大道等快速路延伸段）。渝北区渝都大道全天禁摩，南岸区南山片区及南滨路22:00—06:00限行，大渡口、巴南、两江新区另对噪声超80分贝摩托车夜间限行。",
   "exceptions": "军警、消防救援、医疗救治等特种摩托车除外；备案通勤车辆除外",
   "sources": [
-   "https://m.cq.bendibao.com/traffic/160132.shtm"
+   "https://gaj.cq.gov.cn/zwgk/zcjd/zcwd/zwfw/jtgl/202503/t20250301_14359600.html",
+   "https://cqna.gov.cn/bm/qsfj/zwgk_59968/zfxxgkml1/xzfy/202604/t20260413_15606439.html"
   ]
  },
  {
@@ -246,6 +256,7 @@
   "area_desc": "中心城区（312国道、阳澄路、双阳路、星华街、新机场路、星塘街、东方大道、吴东路、东吴南路、越湖路、木东公路、金枫路、泰山路、长江路、312国道、苏虞张一级公路、太阳路、227省道分流线以内区域，不含上述道路、区域内的312国道除外）全天禁止二三轮摩托车通行。",
   "exceptions": "中心城区内单位个人的二三轮摩托车可申领通行标识；快速路禁摩",
   "sources": [
+   "https://gonganju.suzhou.gov.cn/lxxd/202007/fa219e48fe34438e93fa411cd1c97e63.shtml",
    "https://sfj.suzhou.gov.cn/fyjds/202508/7df3add5eb0b415b993d60b09349aff7.shtml"
   ]
  },
@@ -264,7 +275,7 @@
   "area_desc": "禁止摩托车在外环线以内道路（不含外环线）通行。外环线由外环东路、外环南路、外环西路、外环北路组成。有效期5年，2021年原通告废止。",
   "exceptions": "军警消防等特种摩托车除外；备案的纯电正三轮载货摩托车（快递、环卫等民生行业）除外",
   "sources": [
-   "http://news.big5.enorth.com.cn/system/2026/11/10/059983034.shtml"
+   "https://gaj.tjbh.gov.cn/contents/9692/303045.html"
   ]
  }
 ]
