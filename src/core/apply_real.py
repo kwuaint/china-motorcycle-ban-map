@@ -507,6 +507,18 @@ PLAN['郑州'] = ('_zz_result.json',
      'disclaimer': '官方条文以「城市建成区」为范围、未提供固定界线；本图用主城区五区真实行政区界并集（OpenStreetMap relation，经 GCJ-02 转换）作近似，可能与执法认定的建成区范围不完全一致。不具法定效力，以现场标志和警方最新通告为准。'})
 STATUS_KEY['郑州'] = 'admin'
 
+
+# 佛山: 佛府2023-15号，四片区行政区并集
+PLAN['佛山'] = ('_fs_result.json',
+    '多片区全天禁摩（禅城/桂城/顺德/高明/三水部分） · 642 km²',
+    {'has_ban': True,
+     'badge_hot': '多片区禁摩',
+     'boundary_badge': '真实边界（多片区）',
+     'legend': '紫红线为佛山禁摩的四个分散片区：禅城区（除南庄）与南海桂城、顺德大良、高明荷城、三水西南的部分区域；各片区全天24小时禁止摩托车行驶。',
+     'legend_sub': '佛府〔2023〕15号自2024-01-01起施行、有效期5年；管制区域内停止摩托车登记，部分区域实行「一户一摩」；部分乡村地区仍允许摩托车通行。',
+     'disclaimer': '佛山禁摩范围为多个不相连片区，本图按片区分别成面（OpenStreetMap 街道行政区界，经 GCJ-02 转换），未按官方逐条四至精确裁切到具体道路，片区之间的非禁摩区域不在范围内。不具法定效力，以现场标志和警方最新通告为准。'})
+STATUS_KEY['佛山'] = 'admin'
+
 # 无闭合禁摩面、但有明确禁摩路段的城市：保留说明页，不画面，但把路段画成线。
 # 几何由 src/city/draw_lines.py 按官方通告道路名从 OSM 抓取。
 LINE_NOTICE = {
@@ -550,6 +562,8 @@ def main():
             raw = json.load(open(os.path.join(BASE, path), encoding='utf-8'))
             ring_data = {'ring': raw['ring'], 'segments': raw.get('segments') or [],
                          'meta': raw['meta']}
+            if raw.get('rings'):
+                ring_data['rings'] = raw['rings']
         else:
             ring_data = {'ring': [], 'segments': [], 'meta': {'mode': 'none'}}
         out = os.path.join(B.OUT_DIR, B.slug(city) + '.html')
