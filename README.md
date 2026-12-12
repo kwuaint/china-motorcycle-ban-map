@@ -14,8 +14,8 @@ provincial-level administrative region (31 regions covered). Each city is a stan
 | Item | Status |
 | --- | --- |
 | Notices, regulations, road lists, official source links | Verified city by city |
-| Real, geometry-derived boundary polygons | **37 cities** (see table below) |
-| Schematic boundary polygons | **4 cities** — a city-sized ring, clearly labelled, not the real boundary |
+| Real, geometry-derived boundary polygons | **38 cities** (see table below) |
+| Schematic boundary polygons | **3 cities** — a city-sized ring, clearly labelled, not the real boundary |
 | 11 cities with linear restrictions only | Notice pages with **drawn ban road segments**, no polygon and no point-in-area test |
 | 3 cities with no drawable restriction | Notice-only pages, **no polygon and no point-in-area test** |
 
@@ -57,6 +57,7 @@ Cities whose boundary is now traced on the real OpenStreetMap road network:
 | Huizhou | `cities/huizhou.html` | 78 km² | 3rd Ring / Huixin Ave enclosure traced from OSM, including the跨东江 river crossing |
 | Dongguan | `cities/dongguan.html` | 223 km² | Union of the four urban subdistricts (莞城/东城/南城/万江), approximating the ring-road city area ban |
 | Quanzhou | `cities/quanzhou.html` | 16 km² | Central-city enclosure (Pingshan/ Jiangbinbei / Chengxi roads), boundary roads excluded |
+| Guiyang | `cities/guiyang.html` | 8.6 km² | 1st Ring Road enclosure (Beijing/Baoshan/Jiefang/Huaxi roads), non-local plate ban |
 
 Several cities need a note on representation:
 
