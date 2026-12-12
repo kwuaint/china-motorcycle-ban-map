@@ -14,8 +14,8 @@ provincial-level administrative region (31 regions covered). Each city is a stan
 | Item | Status |
 | --- | --- |
 | Notices, regulations, road lists, official source links | Verified city by city |
-| Real, geometry-derived boundary polygons | **25 cities** (see table below) |
-| Schematic boundary polygons | **23 cities** — a city-sized ring, clearly labelled, not the real boundary |
+| Real, geometry-derived boundary polygons | **26 cities** (see table below) |
+| Schematic boundary polygons | **22 cities** — a city-sized ring, clearly labelled, not the real boundary |
 | 7 cities with no enclosing zone | Notice-only pages, **no polygon and no point-in-area test** |
 
 Cities whose boundary is now traced on the real OpenStreetMap road network:
@@ -47,6 +47,7 @@ Cities whose boundary is now traced on the real OpenStreetMap road network:
 | Ningbo | `cities/ningbo.html` | 211 km² | Eight-road central-city enclosure traced road by road; interchange gaps bridged along the real network, northern edge follows the continuous elevated ring |
 | Wenzhou | `cities/wenzhou.html` | 70 km² | Ten notice roads plus the Oujiang river centreline; junctions from pairwise intersection, gaps filled along the real road network |
 | Jiaxing | `cities/jiaxing.html` | 101 km² | 3rd Ring Road enclosure; south/east/north-west sides from OSM roads, the two gaps closed along the real road network |
+| Shaoxing | `cities/shaoxing.html` | 7.4 km² | Old town inside the ring road / moat (环城河); four named ring roads stitched, north-east gap filled along the real network |
 
 Several cities need a note on representation:
 
@@ -108,6 +109,11 @@ Several cities need a note on representation:
   and north-east gaps were closed along the real road network (lon 120.70 and lat 30.805 respectively),
   not by straight shape-fitting. The all-day ban on the urban expressways (内环 / 机场 / 湘家荡 / 嘉平)
   is a line-based rule and is not drawn on this area map.
+- **Shaoxing**'s ban covers the old town inside the 环城河 moat (including the 环城路), about 8.3 km² in
+  the 2001 scheme; locally-plated (越城 / 柯桥) motorcycles may enter at night (19:00–07:00 in summer,
+  18:00–07:00 otherwise; 解放路 and 胜利路 from 21:00), while non-local and high-emission bikes are
+  barred around the clock. The polygon follows the four named OSM ring roads; 解放路 / 胜利路 are
+  internal roads with special night hours and are not used as the boundary.
 
 **Why the rest are still schematic**: a real boundary needs the listed roads to form a *closed* loop in
 OpenStreetMap. Many notices only name the roads where riding is banned (not a closed perimeter), several
