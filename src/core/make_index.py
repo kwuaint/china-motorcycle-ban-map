@@ -67,10 +67,18 @@ def card_html(city, f, c, r):
     has_ban = bool(c.get('has_ban'))
     detail = r.get('detail') or {}
     mode = detail.get('mode', '') if isinstance(detail, dict) else ''
-    real = mode in ('road', 'admin')
-    noarea = (not has_ban) or mode in ('none', 'line')
-    ver = '说明页' if noarea else ('真实边界' if real else '示意版')
-    vcls = 'free' if noarea else ('real' if real else 'schem')
+    # 卡片标签按数据来源细分：路段闭环 / 行政区 / 线状路段 / 说明页
+    if mode == 'road':
+        ver, vcls = '路段闭环区禁摩', 'real'
+    elif mode == 'admin':
+        ver, vcls = '行政区禁摩', 'real'
+    elif mode == 'line':
+        ver, vcls = '线状路段禁摩', 'line'
+    elif mode == 'none':
+        ver, vcls = '说明页', 'free'
+    else:
+        ver = ('示意版' if has_ban else '说明页')
+        vcls = ('schem' if has_ban else 'free')
     status = '禁摩 / 限行' if has_ban else '已解禁 / 无'
     return (
         '<a class="card" href="cities/%s">'
@@ -139,6 +147,7 @@ a.card:hover{border-color:#d6006e;box-shadow:0 6px 18px rgba(214,0,110,.1);trans
 .city{font-size:15px;font-weight:700;display:flex;align-items:center;gap:6px}
 .ver{font-style:normal;font-size:9px;font-weight:400;padding:1px 5px;border-radius:4px}
 .ver.real{background:#e6f5f2;color:#0f766e;border:1px solid #b8e6dc}
+.ver.line{background:#fff4e5;color:#b45309;border:1px solid #fcd9a8}
 .ver.schem{background:#f3f4f6;color:#9ca3af;border:1px solid #e5e7eb}
 .ver.free{background:#f0fdf4;color:#0f766e;border:1px solid #bbf7d0}
 .meta{font-size:11px;color:#6b7280}.meta b.ok{color:#0f766e}.meta b.free{color:#b45309}
@@ -157,7 +166,7 @@ a.card:hover{border-color:#d6006e;box-shadow:0 6px 18px rgba(214,0,110,.1);trans
 <div class="stat"><b>__REAL__</b>已用真实路网边界</div>
 </div>
 __SECTIONS__
-<div class="note"><b>关于当前版本（务必先读）：</b>每城的禁摩通告、道路清单、来源链接均已按官方文件核实。地图范围分三类：<b>真实边界</b>按 OpenStreetMap 真实路网或行政区界绘制（含长沙的人工逐路核对版）；<b>示意版</b>为城市大小的示意圈，页面已明确标注“示意范围 · 非真实边界”，形状不代表真实禁摩范围；无统一禁摩面的城市为政策说明页，不绘制任何范围。<br><br>所有内容不具法定效力，通行请以现场标志和当地警方最新通告为准。底图：腾讯地图（GCJ-02）。</div>
+<div class="note"><b>关于当前版本（务必先读）：</b>每城的禁摩通告、道路清单、来源链接均已按官方文件核实。卡片标签分四类：<b>路段闭环区禁摩</b>按通告列明的边界道路在真实路网上逐段围合成闭合面（29 城）；<b>行政区禁摩</b>按全市/行政区的真实行政区界绘制（12 城）；<b>线状路段禁摩</b>只画出官方列明的禁行/限行路段，不强行闭合（11 城）；<b>说明页</b>为无统一禁摩面的城市，不绘制任何范围（3 城）。所有边界均取自 OpenStreetMap 真实路网或行政区界（长沙为人工逐路核对版），未做形状拟合。<br><br>所有内容不具法定效力，通行请以现场标志和当地警方最新通告为准。底图：腾讯地图（GCJ-02）。</div>
 </div></body></html>'''
     doc = (doc.replace('__NPROV__', str(nprov))
               .replace('__N__', str(len(cities)))
