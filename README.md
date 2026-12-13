@@ -1,6 +1,6 @@
 # China Motorcycle Ban Map
 
-Interactive maps of motorcycle restriction zones in **55 major Chinese cities**, grouped by
+Interactive maps of motorcycle restriction zones in **307 Chinese cities**, grouped by
 provincial-level administrative region (31 regions covered). Each city is a standalone HTML page
 (English file name, Chinese interface), openable directly or via GitHub Pages.
 
@@ -15,7 +15,8 @@ provincial-level administrative region (31 regions covered). Each city is a stan
 | --- | --- |
 | Notices, regulations, road lists, official source links | Verified city by city |
 | Real, geometry-derived boundary polygons | **41 cities** (see table below) |
-| Schematic boundary polygons | **0 cities** — a city-sized ring, clearly labelled, not the real boundary |
+| Schematic polygons (real-boundary cities) | **0 cities** — no remaining schematic among verified cities |
+|示意·待核实（第三方汇总，未逐城核实）| **252 cities** — city-location circles only, NOT real boundaries; see 示意版·待核实 label |
 | 11 cities with linear restrictions only | Notice pages with **drawn ban road segments**, no polygon and no point-in-area test |
 | 3 cities with no drawable restriction | Notice-only pages, **no polygon and no point-in-area test** |
 
@@ -187,6 +188,21 @@ bridges under their own names. Schematic pages are labelled
 - Fit view, clear markers, copy boundary coordinates
 - Panel shows the full notice title, boundary road list, exceptions and source links
 
+## 示意版·待核实城市（252 cities）
+
+In addition to the 41 real-boundary cities and the 11 line-restriction cities, this release adds
+**252 further cities** with motorcycle restrictions, grouped by province. These are sourced from a
+third-party nationwide policy handbook (data as of 2026-02) and have **not** been verified against
+each city's official notice one by one. Their pages show a city-location circle labelled
+"示意图·待核实" — it marks only the city's approximate position and is **not** a real ban boundary.
+Whether and how a city restricts motorcycles, the restricted area, hours, vehicle classes and
+exceptions must all be confirmed against the latest notice and on-site signs from the local traffic
+police. The level badge follows the handbook: A = whole built-up area, B = core district,
+C = specific roads/time windows. Coverage spans 26 provincial-level regions.
+
+These pages are intentionally schematic; do not interpret the circle as a legal boundary.
+Official verification and real boundaries can be added city by city later.
+
 ## Disclaimer
 
 This is a technical reconstruction, not an official publication. Automated matching has not been
@@ -200,7 +216,7 @@ Basemap: Tencent Maps (GCJ-02). Real boundary geometry: OpenStreetMap contributo
 
 ```
 index.html          Index grouped by provincial-level region
-cities/             55 city pages, pinyin file names
+cities/             307 city pages, pinyin file names
   beijing.html
   changsha.html
   …
