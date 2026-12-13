@@ -6,6 +6,30 @@ if _SRC not in sys.path:
 import boot
 """生成汇总索引页：按省级行政区分组，列出类型/禁摩状态/数据版本。"""
 import json, glob, os, html
+try:
+    from pypinyin import lazy_pinyin
+except Exception:
+    lazy_pinyin = None
+
+# 城市名多音字修正（pypinyin 对地名易误读，如「长治」读成 zhangzhi）
+PY_FIX = {
+    '长治': ['chang', 'zhi'],
+}
+
+
+def city_pinyin(name):
+    """返回 (全拼, 首字母)，如 ('shijiazhuang', 'sjz')。"""
+    py = PY_FIX.get(name)
+    if not py and lazy_pinyin:
+        try:
+            py = lazy_pinyin(name)
+        except Exception:
+            py = None
+    if not py:
+        py = [name]
+    py = [p for p in py if p]
+    return ''.join(py), ''.join(p[0] for p in py)
+
 
 HERE = boot.ROOT
 OUT = os.path.join(HERE, 'out')
@@ -64,7 +88,7 @@ def load_data():
     return seen
 
 
-def card_html(city, f, c, r):
+def card_html(city, f, c, r, prov=''):
     btype = c.get('boundary_type', '')
     has_ban = bool(c.get('has_ban'))
     detail = r.get('detail') or {}
@@ -84,12 +108,18 @@ def card_html(city, f, c, r):
         ver = ('示意图' if has_ban else '说明页')
         vcls = ('schem' if has_ban else 'free')
     status = '禁摩 / 限行' if has_ban else '已解禁 / 无'
+    full, abbr = city_pinyin(city)
+    # 搜索用属性写在卡片上，前端读取即可，无需额外数据文件
     return (
-        '<a class="card" href="cities/%s">'
+        '<a class="card" href="cities/%s" data-name="%s" data-full="%s" '
+        'data-abbr="%s" data-prov="%s" data-file="%s">'
         '<span class="city">%s<i class="ver %s">%s</i></span>'
         '<span class="meta">%s · <b class="%s">%s</b></span>'
         '</a>' % (
-            html.escape(f, quote=True), html.escape(city), vcls, ver,
+            html.escape(f, quote=True), html.escape(city, quote=True),
+            html.escape(full, quote=True), html.escape(abbr, quote=True),
+            html.escape(prov, quote=True), html.escape(f, quote=True),
+            html.escape(city), vcls, ver,
             html.escape(TYPE_LABEL.get(btype, btype)),
             'ok' if has_ban else 'free', html.escape(status))
     )
@@ -112,7 +142,7 @@ def main():
             f = r.get('file') or ''
             if not c or not f.endswith('.html'):
                 continue
-            cards.append(card_html(city, f, c, r))
+            cards.append(card_html(city, f, c, r, prov))
             used.add(city)
         if cards:
             sections.append('<h2>%s <span class="cnt">%d 城</span></h2><div class="grid">%s</div>'
@@ -120,7 +150,8 @@ def main():
 
     rest = [k for k in cities if k not in used]
     if rest:
-        cards = [card_html(k, (report.get(k) or {}).get('file', ''), cities[k], report.get(k) or {})
+        cards = [card_html(k, (report.get(k) or {}).get('file', ''), cities[k],
+                           report.get(k) or {}, cities[k].get('_province', ''))
                  for k in sorted(rest)]
         sections.append('<h2>其他 <span class="cnt">%d 城</span></h2><div class="grid">%s</div>'
                         % (len(cards), '\n'.join(cards)))
@@ -165,10 +196,31 @@ a.card:hover{border-color:#d6006e;box-shadow:0 6px 18px rgba(214,0,110,.1);trans
 .meta{font-size:11px;color:#6b7280}.meta b.ok{color:#0f766e}.meta b.free{color:#b45309}
 .note{margin-top:28px;background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:14px 16px;font-size:12px;line-height:1.9;color:#78350f}
 .note b{color:#92400e}
-@media (max-width:560px){.grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}header{padding:20px 16px}.wrap{padding:16px}}
+.searchbar{position:relative;max-width:640px;margin:18px auto 0}
+.searchbar input{width:100%;font-size:15px;padding:12px 40px 12px 16px;border:1px solid #d1d5db;border-radius:10px;outline:none;background:#fff;transition:.15s}
+.searchbar input:focus{border-color:#d6006e;box-shadow:0 0 0 3px rgba(214,0,110,.08)}
+.searchbar .sicon{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:#9ca3af;font-size:16px;pointer-events:none}
+.searchbar .sclear{position:absolute;right:10px;top:50%;transform:translateY(-50%);border:0;background:none;color:#9ca3af;font-size:18px;line-height:1;cursor:pointer;display:none;padding:4px 8px}
+.searchbar .sclear:hover{color:#d6006e}
+.suggest{position:absolute;left:0;right:0;top:calc(100% + 4px);background:#fff;border:1px solid #e5e7eb;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.12);max-height:360px;overflow:auto;z-index:50;display:none}
+.suggest .sg{display:flex;align-items:center;gap:8px;padding:9px 14px;cursor:pointer;border-bottom:1px solid #f3f4f6;text-decoration:none;color:inherit}
+.suggest .sg:last-child{border-bottom:0}
+.suggest .sg:hover,.suggest .sg.on{background:#fff1f7}
+.suggest .sg .nm{font-weight:700;font-size:14px}
+.suggest .sg .pv{font-size:11px;color:#9ca3af}
+.suggest .sg em{font-style:normal;color:#d6006e}
+.suggest .empty{padding:14px;text-align:center;color:#9ca3af;font-size:13px}
+.card.hit{outline:2px solid #d6006e;outline-offset:-2px}
+.card.dim{opacity:.28}
+@media (max-width:560px){.grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}header{padding:20px 16px}.wrap{padding:16px}.searchbar{max-width:100%}}
 </style></head><body>
 <header><h1>全国主要城市禁摩区域地图</h1>
-<p>按省级行政区分组，覆盖 __NPROV__ 个省级行政区、__N__ 个城市。每城为独立页面（英文文件名、中文界面），点击卡片查看。</p></header>
+<p>按省级行政区分组，覆盖 __NPROV__ 个省级行政区、__N__ 个城市。每城为独立页面（英文文件名、中文界面），点击卡片查看。</p>
+<div class="searchbar"><span class="sicon">&#128269;</span>
+<input id="citySearch" type="text" placeholder="搜索城市：输入中文 / 全拼 / 拼音首字母，如 石家庄、sjz、shijiazhuang" autocomplete="off" spellcheck="false">
+<button class="sclear" id="searchClear" type="button" title="清除">&#215;</button>
+<div class="suggest" id="suggest"></div>
+</div></header>
 <div class="wrap">
 <div class="stats">
 <div class="stat"><b>__NPROV__</b>省级行政区</div>
@@ -180,7 +232,132 @@ a.card:hover{border-color:#d6006e;box-shadow:0 6px 18px rgba(214,0,110,.1);trans
 </div>
 __SECTIONS__
 <div class="note"><b>关于当前版本（务必先读）：</b>卡片标签分五类：<b>路段闭环区禁摩</b>按通告列明的边界道路在真实路网上逐段围合成闭合面（__NROAD__ 城）；<b>行政区禁摩</b>按全市/行政区的真实行政区界绘制（__NADMIN__ 城）；<b>线状路段禁摩</b>只画出官方列明的禁行/限行路段，不强行闭合（__NLINE__ 城）；<b>说明页</b>为无统一禁摩面的城市，不绘制任何范围（__NNONE__ 城）。以上四类的通告、道路清单、来源链接均已按官方文件核实，边界取自 OpenStreetMap 真实路网或行政区界（长沙为人工逐路核对版），未做形状拟合。<br><br><b>示意图·待核实（__SCHEM__ 城）：</b>这批城市来自第三方限摩政策汇总手册（截至 2026 年 2 月），尚未逐城核对官方通告；卡片圆圈仅标示城市大致位置，不代表真实禁摩范围或边界，按省补充以扩大覆盖。是否禁摩、禁行区域、时段与例外情形，请以当地公安机关交通管理部门最新通告和现场标志为准。<br><br>所有内容不具法定效力，通行请以现场标志和当地警方最新通告为准。底图：腾讯地图（GCJ-02）。</div>
-</div></body></html>'''
+</div>
+<script>
+(function () {
+  var input = document.getElementById('citySearch');
+  var clearBtn = document.getElementById('searchClear');
+  var box = document.getElementById('suggest');
+  var cards = Array.prototype.slice.call(document.querySelectorAll('a.card'));
+  var data = cards.map(function (el) {
+    return {
+      el: el,
+      name: el.getAttribute('data-name') || '',
+      full: el.getAttribute('data-full') || '',
+      abbr: el.getAttribute('data-abbr') || '',
+      prov: el.getAttribute('data-prov') || '',
+      file: el.getAttribute('data-file') || '',
+      href: el.getAttribute('href') || ''   // 用卡片真实链接：GitHub 版为相对路径，资料库版已被替换为绝对链接
+    };
+  });
+  var sel = -1, list = [];
+
+  var _nav = document.createElement('a');
+  function esc(s) {
+    _nav.textContent = s;
+    return _nav.innerHTML;
+  }
+  // 归一化：全角转半角、去空格、小写
+  function norm(s) {
+    s = (s || '').replace(/[\\uFF01-\\uFF5E]/g, function (c) {
+      return String.fromCharCode(c.charCodeAt(0) - 0xFEE0);
+    }).replace(/\\s+/g, '').toLowerCase();
+    return s;
+  }
+  function mark(text, q) {
+    if (!q) return esc(text);
+    var i = text.toLowerCase().indexOf(q);
+    if (i < 0) return esc(text);
+    return esc(text.slice(0, i)) + '<em>' + esc(text.slice(i, i + q.length)) + '</em>' + esc(text.slice(i + q.length));
+  }
+  // 匹配优先级：中文精确 > 中文包含 > 首字母精确/开头 > 全拼开头 > 全拼包含
+  function search(q) {
+    q = norm(q);
+    if (!q) return [];
+    var scored = [];
+    for (var i = 0; i < data.length; i++) {
+      var d = data[i], s = -1;
+      var nm = norm(d.name);
+      if (nm === q) s = 100;
+      else if (nm.indexOf(q) === 0) s = 90;
+      else if (nm.indexOf(q) > 0) s = 80;
+      else if (d.abbr === q) s = 70;
+      else if (d.abbr.indexOf(q) === 0) s = 60;
+      else if (d.full === q) s = 50;
+      else if (d.full.indexOf(q) === 0) s = 40;
+      else if (d.full.indexOf(q) > 0) s = 30;
+      else if (d.prov && norm(d.prov).indexOf(q) >= 0) s = 20;
+      if (s >= 0) scored.push({ d: d, s: s });
+    }
+    scored.sort(function (a, b) { return b.s - a.s || a.d.name.localeCompare(b.d.name, 'zh'); });
+    return scored.slice(0, 12).map(function (x) { return x.d; });
+  }
+  function render() {
+    var q = input.value.trim();
+    clearBtn.style.display = q ? 'block' : 'none';
+    if (!q) { close(); return; }
+    list = search(q);
+    sel = -1;
+    if (!list.length) {
+      box.innerHTML = '<div class="empty">未找到匹配城市</div>';
+      box.style.display = 'block';
+    } else {
+      var html = list.map(function (d, i) {
+        return '<a class="sg" data-i="' + i + '" href="' + esc(d.href) + '">' +
+          '<span class="nm">' + mark(d.name, norm(q)) + '</span>' +
+          '<i class="ver">搜索</i>' +
+          '<span class="pv">' + esc(d.prov) + ' · ' + esc(d.full) + '(' + esc(d.abbr) + ')</span></a>';
+      }).join('');
+      box.innerHTML = html;
+      box.style.display = 'block';
+    }
+    // 页面卡片联动：命中高亮，其余淡化
+    var hitSet = {};
+    list.forEach(function (d) { hitSet[d.el] = 1; });
+    cards.forEach(function (c) {
+      c.classList.toggle('hit', !!hitSet[c]);
+      c.classList.toggle('dim', !hitSet[c]);
+    });
+  }
+  function close() {
+    box.style.display = 'none';
+    sel = -1;
+    list = [];
+    cards.forEach(function (c) { c.classList.remove('hit', 'dim'); });
+  }
+  function activate(i) {
+    var items = box.querySelectorAll('.sg');
+    if (!items.length) return;
+    sel = (i + items.length) % items.length;
+    for (var k = 0; k < items.length; k++) items[k].classList.toggle('on', k === sel);
+    items[sel].scrollIntoView({ block: 'nearest' });
+  }
+  input.addEventListener('input', render);
+  input.addEventListener('focus', function () { if (input.value.trim()) render(); });
+  input.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowDown') { e.preventDefault(); if (!list.length) return; activate(sel + 1); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); if (!list.length) return; activate(sel - 1); }
+    else if (e.key === 'Enter') {
+      if (list.length) {
+        e.preventDefault();
+        var d = list[sel >= 0 ? sel : 0];
+        window.location.href = d.href;
+      }
+    } else if (e.key === 'Escape') { close(); input.blur(); }
+  });
+  box.addEventListener('mousedown', function (e) {
+    var a = e.target.closest('.sg');
+    if (a) window.location.href = a.getAttribute('href');
+  });
+  clearBtn.addEventListener('click', function () {
+    input.value = ''; close(); input.focus();
+  });
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest('.searchbar')) close();
+  });
+})();
+</script>
+</body></html>'''
     doc = (doc.replace('__NPROV__', str(nprov))
               .replace('__N__', str(len(cities)))
               .replace('__BAN__', str(nban))
