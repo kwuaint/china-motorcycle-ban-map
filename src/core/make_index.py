@@ -189,12 +189,12 @@ a.card{display:flex;flex-direction:column;gap:6px;background:#fff;border:1px sol
 a.card:hover{border-color:#d6006e;box-shadow:0 6px 18px rgba(214,0,110,.1);transform:translateY(-2px)}
 .city{font-size:15px;font-weight:700;display:flex;align-items:center;gap:6px}
 .ver{font-style:normal;font-size:9px;font-weight:400;padding:1px 5px;border-radius:4px}
-.ver.real{background:#e6f5f2;color:#0f766e;border:1px solid #b8e6dc}
+.ver.real{background:#fff4e5;color:#b45309;border:1px solid #fcd9a8}
 .ver.line{background:#fff4e5;color:#b45309;border:1px solid #fcd9a8}
 .ver.todo{background:#eef2ff;color:#4f46e5;border:1px solid #c7d2fe}
 .ver.schem{background:#f3f4f6;color:#9ca3af;border:1px solid #e5e7eb}
 .ver.free{background:#f0fdf4;color:#0f766e;border:1px solid #bbf7d0}
-.meta{font-size:11px;color:#6b7280}.meta b.ok{color:#0f766e}.meta b.free{color:#b45309}
+.meta{font-size:11px;color:#6b7280}.meta b.ok{color:#b45309}.meta b.free{color:#0f766e}
 .note{margin-top:28px;background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:14px 16px;font-size:12px;line-height:1.9;color:#78350f}
 .note b{color:#92400e}
 .searchbar{position:relative;max-width:640px;margin:18px auto 0}
