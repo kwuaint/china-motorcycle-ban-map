@@ -28,7 +28,7 @@ Cities whose boundary is now traced on the real OpenStreetMap road network:
 | 天津市 | Tianjin | `cities/tianjin.html` | 430 km² | Outer Ring Road taken from its OSM route relation; interior enclosed |
 | 河北省 | Shijiazhuang | `cities/shijiazhuang.html` | 96 km² | Flood-fill enclosure, boundary snapped to the 3rd Ring Road |
 | 河北省 | Qinhuangdao | `cities/qinhuangdao.html` | 6.7 km² | Seasonal Beidaihe scenic-zone ban (area south of Lianfeng Rd — Dongpo Rd), enclosed by roads + coastline |
-| 河北省 | Handan | `cities/handan.html` | 95 km² | Two closed restriction zones: inner ring roads (East/South/West/North Ring) + eastern extension (East Ring — Renmin — Qinhuang — Qihan/Hanlin Rd) |
+| 河北省 | Handan | `cities/handan.html` | 101 km² | Two closed restriction zones: inner ring roads (East/South/West/North Ring) + eastern extension (East Ring — Renmin — Qinhuang — Qihan/Hanlin Rd) |
 | 河北省 | Baoding | `cities/baoding.html` | 123 km² | Inner area of the 2nd Ring Road traced from OSM, for the 21:00–06:00 ban on motorcycles ≥400 cc; two additional restricted road segments drawn |
 | 辽宁省 | Shenyang | `cities/shenyang.html` | 453 km² | G1501 outer ring taken from its OSM route relation, one carriageway traced |
 | 辽宁省 | Dalian | `cities/dalian.html` | 559 km² | Union of Zhongshan, Xigang, Shahekou and Ganjingzi districts, clipped to land by the coastline; applies to non-local plates |
