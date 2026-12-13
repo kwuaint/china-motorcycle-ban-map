@@ -127,9 +127,15 @@ def main():
 
     nban = sum(1 for c in cities.values() if c.get('has_ban'))
     nfree = len(cities) - nban
-    nreal = sum(1 for r in report.values()
-                if isinstance(r.get('detail'), dict)
-                and r['detail'].get('mode') in ('road', 'admin'))
+    def _mode_count(mode):
+        return sum(1 for r in report.values()
+                   if isinstance(r.get('detail'), dict)
+                   and r['detail'].get('mode') == mode)
+    nroad = _mode_count('road')
+    nadmin = _mode_count('admin')
+    nline = _mode_count('line')
+    nnone = _mode_count('none')
+    nreal = nroad + nadmin
     nschem = sum(1 for city, c in cities.items() if c.get('_new'))
     nprov = sum(1 for _p, lst in PROVINCES if any(k in cities for k in lst))
 
@@ -173,13 +179,17 @@ a.card:hover{border-color:#d6006e;box-shadow:0 6px 18px rgba(214,0,110,.1);trans
 <div class="stat"><b>__SCHEM__</b>示意图·待核实</div>
 </div>
 __SECTIONS__
-<div class="note"><b>关于当前版本（务必先读）：</b>卡片标签分五类：<b>路段闭环区禁摩</b>按通告列明的边界道路在真实路网上逐段围合成闭合面（29 城）；<b>行政区禁摩</b>按全市/行政区的真实行政区界绘制（12 城）；<b>线状路段禁摩</b>只画出官方列明的禁行/限行路段，不强行闭合（11 城）；<b>说明页</b>为无统一禁摩面的城市，不绘制任何范围（3 城）。以上四类的通告、道路清单、来源链接均已按官方文件核实，边界取自 OpenStreetMap 真实路网或行政区界（长沙为人工逐路核对版），未做形状拟合。<br><br><b>示意图·待核实（__SCHEM__ 城）：</b>这批城市来自第三方限摩政策汇总手册（截至 2026 年 2 月），尚未逐城核对官方通告；卡片圆圈仅标示城市大致位置，不代表真实禁摩范围或边界，按省补充以扩大覆盖。是否禁摩、禁行区域、时段与例外情形，请以当地公安机关交通管理部门最新通告和现场标志为准。<br><br>所有内容不具法定效力，通行请以现场标志和当地警方最新通告为准。底图：腾讯地图（GCJ-02）。</div>
+<div class="note"><b>关于当前版本（务必先读）：</b>卡片标签分五类：<b>路段闭环区禁摩</b>按通告列明的边界道路在真实路网上逐段围合成闭合面（__NROAD__ 城）；<b>行政区禁摩</b>按全市/行政区的真实行政区界绘制（__NADMIN__ 城）；<b>线状路段禁摩</b>只画出官方列明的禁行/限行路段，不强行闭合（__NLINE__ 城）；<b>说明页</b>为无统一禁摩面的城市，不绘制任何范围（__NNONE__ 城）。以上四类的通告、道路清单、来源链接均已按官方文件核实，边界取自 OpenStreetMap 真实路网或行政区界（长沙为人工逐路核对版），未做形状拟合。<br><br><b>示意图·待核实（__SCHEM__ 城）：</b>这批城市来自第三方限摩政策汇总手册（截至 2026 年 2 月），尚未逐城核对官方通告；卡片圆圈仅标示城市大致位置，不代表真实禁摩范围或边界，按省补充以扩大覆盖。是否禁摩、禁行区域、时段与例外情形，请以当地公安机关交通管理部门最新通告和现场标志为准。<br><br>所有内容不具法定效力，通行请以现场标志和当地警方最新通告为准。底图：腾讯地图（GCJ-02）。</div>
 </div></body></html>'''
     doc = (doc.replace('__NPROV__', str(nprov))
               .replace('__N__', str(len(cities)))
               .replace('__BAN__', str(nban))
               .replace('__FREE__', str(nfree))
               .replace('__REAL__', str(nreal))
+              .replace('__NROAD__', str(nroad))
+              .replace('__NADMIN__', str(nadmin))
+              .replace('__NLINE__', str(nline))
+              .replace('__NNONE__', str(nnone))
               .replace('__SCHEM__', str(nschem))
               .replace('__SECTIONS__', '\n'.join(sections)))
     p = os.path.join(OUT, 'index.html')

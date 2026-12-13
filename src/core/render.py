@@ -191,6 +191,7 @@ OFFICIAL_SOURCE_TITLES = {
     'https://cdgaj.chengdu.gov.cn/cdsgaj/tzgg/2022-08/17/content_8b27d6b2cfde4e3d8e3b161cef73fd62.shtml': '成都市公安局交通管理局关于摩托车交通秩序管理的通告',
     'https://www.dg.gov.cn/liaobu/ywdt/tzgg/content/post_4378994.html': '关于寮步镇部分道路实施临时交通管制的公告',
     'https://www.harbin.gov.cn/haerbin/c106945/202609/c01_1145040.shtml': '哈尔滨市公安交通管理局关于在市区内部分区域加强摩托车通行管理的通告',
+    'https://www.hd.gov.cn/hdzfxxgk/zfgb/gb2025/gb202510/202603/t20260309_2192559.html': '邯郸市人民政府关于规范城区道路通行管理的通告',
     'https://www.huizhou.gov.cn/zmhd/jgfk/content/mpost_5476988.html': '关于《惠州市公安局关于在惠城中心区实施摩托车限制通行措施的通告（修订征求意见稿）》公开征求意见结果反馈情况的公告',
     'https://gaj.huizhou.gov.cn/gkmlpt/content/3/3840/post_3840229.html': '惠州市公安局关于惠城中心区道路交通限行通告',
     'https://ncjj.nc.gov.cn/ncjtglj/jtgg/201609/4cbbf3909ace4965b47d70e6a703f9a1.shtml': '南昌市公安局交通管理局关于摩托车禁止通行范围的通告',
