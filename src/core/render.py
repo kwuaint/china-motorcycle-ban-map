@@ -183,6 +183,21 @@ if(document.readyState==='complete')init();else window.addEventListener('load',i
 '''
 
 
+def _sources_html(sources):
+    """渲染资料来源；重复的“补充来源”依次标为 补充来源 / 补充来源2 / 补充来源3 …。"""
+    n = 0
+    parts = []
+    for t, u in sources:
+        label = t
+        if t == '补充来源':
+            n += 1
+            if n > 1:
+                label = '补充来源%d' % n
+        parts.append('<a href="%s" rel="noopener" target="_blank">%s</a>'
+                     % (html.escape(u, quote=True), html.escape(label)))
+    return '\n    '.join(parts)
+
+
 def render(data, out_path):
     d = data
     subs = {
@@ -196,10 +211,7 @@ def render(data, out_path):
         '__LEGEND_SUB__': html.escape(d.get('legend_sub', '警用摩托车等例外情形以官方通告为准。')),
         '__ROADS__': d.get('roads_text', '、'.join(s.get('name', '') for s in d['ring_data'].get('segments', []))),
         '__DISCLAIMER__': d.get('disclaimer', '本图为技术性重建，不具法定效力；具体以现场标志与警方最新通告为准。'),
-        '__SOURCES__': '\n    '.join(
-            '<a href="%s" rel="noopener" target="_blank">%s</a>' % (html.escape(u, quote=True), html.escape(t))
-            for t, u in d.get('sources', [])
-        ),
+        '__SOURCES__': _sources_html(d.get('sources', [])),
         '__CREDIT__': html.escape(d.get('credit', '底图：腾讯地图 · GCJ-02 · 边界按通告/官方资料绘制')),
         '__RING_DATA__': json.dumps(d['ring_data'], ensure_ascii=False, separators=(',', ':')),
         '__LANDMARKS__': json.dumps(d.get('landmarks', []), ensure_ascii=False, separators=(',', ':')),
