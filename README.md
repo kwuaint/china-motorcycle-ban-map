@@ -16,9 +16,9 @@ provincial-level administrative region (31 regions covered). Each city is a stan
 | Notices, regulations, road lists, official source links | Verified city by city |
 | Real, geometry-derived boundary polygons | **44 cities** (see table below) |
 | Schematic polygons (real-boundary cities) | **0 cities** — no remaining schematic among verified cities |
-|示意·待核实（第三方汇总，未逐城核实）| **240 cities** — city-location circles only, NOT real boundaries; see 示意版·待核实 label |
-| 16 cities with linear restrictions only | Notice pages with **drawn ban road segments**, no polygon and no point-in-area test |
-| 7 cities with no drawable restriction | Notice-only pages, **no polygon and no point-in-area test** |
+|示意·待核实（第三方汇总，未逐城核实）| **230 cities** — city-location circles only, NOT real boundaries; see 示意版·待核实 label |
+| 20 cities with linear restrictions only | Notice pages with **drawn ban road segments**, no polygon and no point-in-area test |
+| 13 cities with no drawable restriction | Notice-only pages, **no polygon and no point-in-area test** |
 
 Cities whose boundary is now traced on the real OpenStreetMap road network:
 
@@ -80,6 +80,17 @@ Several cities need a note on representation:
   from the real OpenStreetMap network. No closed area is drawn and no point-in-area test is offered.
   Seven remaining cities (Taiyuan, Hohhot, Lanzhou, Xingtai, Cangzhou, Hengshui and Xinji) have no
   currently effective, publicly specified city ban roads, so their pages stay text-only.
+- **Shanxi province (10 cities verified from official sources)**: **Xinzhou, Yangquan, Yuncheng and
+  Datong** have drawable restrictions from real OSM roads, shown as non-closed magenta line segments:
+  Xinzhou (24h fuel-motorcycle ban inside the four-boundary city zone — Xulai St, Nanhuan St, G108/G208
+  outer rings), Yangquan (three-wheel motorcycles banned on four "civilized demonstration streets"),
+  Yuncheng (three-wheelers restricted in the central-city enclosure 07:00–20/22:00) and Datong
+  (three-wheelers banned inside the old city; fuel two-/three-wheelers on the Tongmei elevated expressway).
+  Where a named road has no OSM match (e.g. G108/G208 outer rings, the Tongmei expressway, S339), only
+  the verifiable segments are drawn and the rest are described in text. **Changzhi, Jincheng, Shuozhou,
+  Jinzhong, Linfen and Lvliang** have no permanent city-wide motorcycle ban (Changzhi's 2022 Binhu Ave
+  ban was a temporary measure that has expired; Jincheng exempts two-/three-wheelers from plate-based
+  limits; the others rely on temporary controls or violation enforcement only), so they stay notice-only.
 - **Tangshan** (`cities/tangshan.html`, 说明页) restricts motorcycles only on three trunk roads at set
   times: 建设路 (大庆道—南湖大道) and 北新道 (站前路—龙泽路) 07:00–19:00, and 新华道 (站前路—龙泽路)
   07:00–21:00; all other roads allow legal motorcycles. Source: Tangshan municipal government notice
