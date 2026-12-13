@@ -14,9 +14,9 @@ provincial-level administrative region (31 regions covered). Each city is a stan
 | Item | Status |
 | --- | --- |
 | Notices, regulations, road lists, official source links | Verified city by city |
-| Real, geometry-derived boundary polygons | **41 cities** (see table below) |
+| Real, geometry-derived boundary polygons | **42 cities** (see table below) |
 | Schematic polygons (real-boundary cities) | **0 cities** — no remaining schematic among verified cities |
-|示意·待核实（第三方汇总，未逐城核实）| **251 cities** — city-location circles only, NOT real boundaries; see 示意版·待核实 label |
+|示意·待核实（第三方汇总，未逐城核实）| **250 cities** — city-location circles only, NOT real boundaries; see 示意版·待核实 label |
 | 12 cities with linear restrictions only | Notice pages with **drawn ban road segments**, no polygon and no point-in-area test |
 | 3 cities with no drawable restriction | Notice-only pages, **no polygon and no point-in-area test** |
 
@@ -62,6 +62,7 @@ Cities whose boundary is now traced on the real OpenStreetMap road network:
 | Qingdao | `cities/qingdao.html` | 1.2 km² | Southern coastal enclosure (Huiquan/Nanhai/Wengdeng/Hong Kong W. roads + coastline), 24h ban |
 | Zhengzhou | `cities/zhengzhou.html` | 1037 km² | Five central districts union, approximating the statutory "built-up area" ban |
 | Foshan | `cities/foshan.html` | 642 km² | Four disjoint ban zones (Chancheng+Guicheng, Daliang, Hecheng, Xinan) drawn as separate polygons |
+| Qinhuangdao | `cities/qinhuangdao.html` | 6.7 km² | Seasonal Beidaihe scenic-zone ban (area south of Lianfeng Rd — Dongpo Rd), enclosed by roads + coastline |
 
 Several cities need a note on representation:
 
@@ -94,6 +95,14 @@ Several cities need a note on representation:
   at set times on a handful of roads in Jiaojiang (白云山中路, 市府大道, 枫南路), Huangyan (县前街) and
   Luqiao (文化路, 南官大道, 双水路), and motorcycles are barred from the 内环快速路主线 and
   一江山大道主线. These are separate road segments, not a closed zone, so no polygon is drawn.
+- **Qinhuangdao** (`cities/qinhuangdao.html`) has layered controls, not one citywide ban. The drawn
+  polygon is the Beidaihe tourism-season ban zone (2026-07-01～08-31): motorcycles and e-trikes are
+  barred all day from the area south of 联峰路 — 东坡路 (exclusive), traced from the real Lianfeng Rd,
+  Dongpo Rd and the coastline. Additional rules are text-only: a 22:00–06:00 ban on ≥250 CC bikes in
+  the noise-control zone (the Binhai Ave section is drawn as a reference line), a ban on out-of-district
+  plates in the Haigang/Shanhaiguan/Beidaihe urban roads, and weekday plate-number restrictions that
+  include non-electric motorcycles. Source: Qinhuangdao public-security notice 2026-06-18 and the
+  Hebei provincial police 2026 proposal reply. The polygon applies only in the tourism season.
 - **Guangzhou**'s notice also names two detached zones, the Guangzhou Higher Education Mega Center
   (大学城) and the Guangzhou South Railway Station area (广州南站). Neither is drawn on the page; the
   polygon covers the central-urban area only. On the northern boundary, two short links (about 1.4 km
@@ -193,10 +202,10 @@ bridges under their own names. Schematic pages are labelled
 - Fit view, clear markers, copy boundary coordinates
 - Panel shows the full notice title, boundary road list, exceptions and source links
 
-## 示意版·待核实城市（251 cities）
+## 示意版·待核实城市（250 cities）
 
-In addition to the 41 real-boundary cities and the 12 line-restriction cities, this release adds
-**251 further cities** with motorcycle restrictions, grouped by province. These are sourced from a
+In addition to the 42 real-boundary cities and the 12 line-restriction cities, this release adds
+**250 further cities** with motorcycle restrictions, grouped by province. These are sourced from a
 third-party nationwide policy handbook (data as of 2026-02) and have **not** been verified against
 each city's official notice one by one. Their pages show a city-location circle labelled
 "示意图·待核实" — it marks only the city's approximate position and is **not** a real ban boundary.

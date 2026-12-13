@@ -21,19 +21,22 @@
  {
   "city": "秦皇岛",
   "has_ban": true,
-  "notice_title": "【待核实】秦皇岛摩托车禁限行政策（第三方汇总）",
-  "notice_url": "",
-  "boundary_type": "admin_area",
-  "roads": [],
-  "area_desc": "核心区禁行：中心城区或核心区全天禁行（部分城市按号牌/通行证管理）。来源为第三方汇总手册（截至2026年2月），非官方逐城核实，具体禁行范围、时段、车型与例外情形以当地公安机关交通管理部门最新通告和现场标志为准。",
-  "exceptions": "以当地通告为准（军警、特种车辆等通常豁免）",
-  "sources": [],
-  "_new": true,
-  "_level": "B",
-  "_province": "河北省",
-  "_slug": "qinhuangdao",
-  "_lat": 39.942531,
-  "_lng": 119.586579
+  "notice_title": "秦皇岛市公安局2026年旅游旺季道路交通管理通告（2026-06-18）",
+  "notice_url": "https://qhd.gov.cn/index/zwgk/article_detail?id=143924",
+  "boundary_type": "scenic_area",
+  "roads": [
+   "联峰路",
+   "东坡路",
+   "滨海大道（北戴河段）"
+  ],
+  "area_desc": "秦皇岛无全城统一禁摩面，为多重管控：①北戴河旅游旺季(约7/1-8/31)「联峰路—东坡路(不含)以南区域」全天禁摩托车、电动三轮车；②噪声控制区22:00-次日6:00禁≥250CC二轮/三轮摩托；③抚宁等县区牌照禁入海港/山海关/北戴河城市道路，本地四区牌照允许；④城市区尾号限行含非电力驱动摩托车(工作日7:00-19:00)。本图画①的禁摩面(约6.7km²)及②的参考线。",
+  "exceptions": "残疾人轮椅车、正规涂装快递外卖车不受电动三轮车限制；本地四区牌照摩托车可在禁行区道路行驶；电动摩托车尾号限行豁免",
+  "sources": [
+   "https://qhd.gov.cn/index/zwgk/article_detail?id=143924",
+   "https://qhd.gov.cn/index/news/details.html?id=526539",
+   "https://qhd.gov.cn/index/zwgk/article_detail?id=112526",
+   "http://gat.hebei.gov.cn/default.php?do=detail&mod=article&tid=41900"
+  ]
  },
  {
   "city": "邯郸",

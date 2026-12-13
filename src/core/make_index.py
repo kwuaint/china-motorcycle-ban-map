@@ -16,6 +16,7 @@ TYPE_LABEL = {
     'ring_road': '环路 / 快速路',
     'admin_area': '行政区全域',
     'time_segment': '路段 / 分时段',
+    'scenic_area': '景区禁摩区',
     'none': '无禁摩 / 已解禁',
 }
 
