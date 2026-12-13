@@ -22,49 +22,49 @@ provincial-level administrative region (31 regions covered). Each city is a stan
 
 Cities whose boundary is now traced on the real OpenStreetMap road network:
 
-| City | Page | Area | Method |
-| --- | --- | --- | --- |
-| Chengdu | `cities/chengdu.html` | 191 km² | Flood-fill enclosure, boundary snapped to the 3rd Ring Road |
-| Nanning | `cities/nanning.html` | 314 km² | Flood-fill enclosure, boundary snapped to the ring expressway |
-| Shijiazhuang | `cities/shijiazhuang.html` | 96 km² | Flood-fill enclosure, boundary snapped to the 3rd Ring Road |
-| Changzhou | `cities/changzhou.html` | 85 km² | Flood-fill enclosure, boundary snapped to the ring roads |
-| Yangzhou | `cities/yangzhou.html` | 26 km² | 14 notice roads traced and checked one by one (万福西路 = former 五台山路) |
-| Changsha | `cities/changsha.html` | 241 km² | Early flood-fill enclosure from notice boundary roads (rolled back at user request) |
-| Tianjin | `cities/tianjin.html` | 430 km² | Outer Ring Road taken from its OSM route relation; interior enclosed |
-| Shenzhen | `cities/shenzhen.html` | 1935 km² | Union of 9 districts + Dapeng New Area, clipped to land by the coastline |
-| Shanghai | `cities/shanghai.html` | 288 km² | Central 7 districts (the 沪C restriction area), district borders |
-| Guangzhou | `cities/guangzhou.html` | 519 km² | 18 northern boundary roads checked segment by segment; east/south/west sides are district borders (Huangpu–Zengcheng, Haizhu/Huangpu–Panyu, Liwan/Baiyun–Foshan) |
-| Wuhan | `cities/wuhan.html` | 522 km² | 3rd Ring Road taken from its OSM route relation, one carriageway traced; river-crossing bridges included |
-| Shenyang | `cities/shenyang.html` | 453 km² | G1501 outer ring taken from its OSM route relation, one carriageway traced |
-| Dalian | `cities/dalian.html` | 559 km² | Union of Zhongshan, Xigang, Shahekou and Ganjingzi districts, clipped to land by the coastline; applies to non-local plates |
-| Changchun | `cities/changchun.html` | 18 km² | Six-road enclosure (Anda–Liaoning–Changbai–Yatai–Ziyou–Gongnong) traced road by road; the city is not banned city-wide |
-| Harbin | `cities/haerbin.html` | 240 km² | 3rd Ring Road enclosure incl. Yangmingtan Bridge and Binbei Bridge crossing the Songhua River; applies to local (黑A) plates |
-| Nanjing | `cities/nanjing.html` | 627 km² | South side of the G2503 ring expressway traced from OSM, closed by the Yangtze main channel; applies to non-local plates (incl. Jiangning/Pukou/Luhe/Lishui/Gaochun plates) |
-| Suzhou | `cities/suzhou.html` | 339 km² | 18-road central-city enclosure (苏府通〔2007〕40号) rebuilt from present-day OSM arterials; flood-fill enclosure with internal through-roads removed |
-| Wuxi | `cities/wuxi.html` | 81 km² | Seven-road central-city enclosure traced road by road; interchange gaps bridged along the real network |
-| Nantong | `cities/nantong.html` | 160 km² | Main-city enclosure from notice roads plus the Yangtze shoreline (relation 27303398) and Kuzi Port river; applies all day to all two-/three-wheelers |
-| Xuzhou | `cities/xuzhou.html` | 108 km² | 3rd Ring Road enclosure (four elevated expressways), stitched by opposite-carriageway chain slicing at interchanges; applies to non-local plates |
-| Hangzhou | `cities/hangzhou.html` | 597 km² | Union of Shangcheng, Gongshu, Xihu and Binjiang districts (the post-2021 four districts corresponding to the notice's original six), administrative borders |
-| Ningbo | `cities/ningbo.html` | 211 km² | Eight-road central-city enclosure traced road by road; interchange gaps bridged along the real network, northern edge follows the continuous elevated ring |
-| Wenzhou | `cities/wenzhou.html` | 70 km² | Ten notice roads plus the Oujiang river centreline; junctions from pairwise intersection, gaps filled along the real road network |
-| Jiaxing | `cities/jiaxing.html` | 101 km² | 3rd Ring Road enclosure; south/east/north-west sides from OSM roads, the two gaps closed along the real road network |
-| Shaoxing | `cities/shaoxing.html` | 7.4 km² | Old town inside the ring road / moat (环城河); four named ring roads stitched, north-east gap filled along the real network |
-| Hefei | `cities/hefei.html` | 19.4 km² | 1st Ring Road enclosure (2014 notice, 24h ban); south/west sides from named OSM roads, north/east sides filled along the ring's real-network alignment |
-| Fuzhou | `cities/fuzhou.html` | 46 km² | 2nd Ring Road enclosure (2013 notice, incl. main and service roads); four named sides (南二环/北二环/西二环/连江路 east side), corner gaps filled along the real network |
-| Xiamen | `cities/xiamen.html` | 255 km² | Siming + Huli districts (Xiamen Island), administrative borders union; island-wide ban under the special-zone traffic regulation |
-| Zhuhai | `cities/zhuhai.html` | 535 km² | Xiangzhou district administrative border (islands clipped); no motorcycle registration and non-local entry ban |
-| Kunming | `cities/kunming.html` | 3198 km² | Union of Wuhua/Panlong/Guandu/Xishan/Chenggong districts; ban on newly registered and out-of-area motorcycles |
-| Zhongshan | `cities/zhongshan.html` | 1893 km² | Whole-city administrative border; non-local motorcycles banned except national/provincial through-routes |
-| Huizhou | `cities/huizhou.html` | 78 km² | 3rd Ring / Huixin Ave enclosure traced from OSM, including the跨东江 river crossing |
-| Dongguan | `cities/dongguan.html` | 223 km² | Union of the four urban subdistricts (莞城/东城/南城/万江), approximating the ring-road city area ban |
-| Quanzhou | `cities/quanzhou.html` | 16 km² | Central-city enclosure (Pingshan/ Jiangbinbei / Chengxi roads), boundary roads excluded |
-| Guiyang | `cities/guiyang.html` | 8.6 km² | 1st Ring Road enclosure (Beijing/Baoshan/Jiefang/Huaxi roads), non-local plate ban |
-| Qingdao | `cities/qingdao.html` | 1.2 km² | Southern coastal enclosure (Huiquan/Nanhai/Wengdeng/Hong Kong W. roads + coastline), 24h ban |
-| Zhengzhou | `cities/zhengzhou.html` | 1037 km² | Five central districts union, approximating the statutory "built-up area" ban |
-| Foshan | `cities/foshan.html` | 642 km² | Four disjoint ban zones (Chancheng+Guicheng, Daliang, Hecheng, Xinan) drawn as separate polygons |
-| Qinhuangdao | `cities/qinhuangdao.html` | 6.7 km² | Seasonal Beidaihe scenic-zone ban (area south of Lianfeng Rd — Dongpo Rd), enclosed by roads + coastline |
-| Handan | `cities/handan.html` | 95 km² | Two closed restriction zones: inner ring roads (East/South/West/North Ring) + eastern extension (East Ring — Renmin — Qinhuang — Qihan/Hanlin Rd) |
-| Baoding | `cities/baoding.html` | 123 km² | Inner area of the 2nd Ring Road traced from OSM, for the 21:00–06:00 ban on motorcycles ≥400 cc; two additional restricted road segments drawn |
+| Province / 省级行政区 | City | Page | Area | Method |
+| --- | --- | --- | --- | --- |
+| 上海市 | Shanghai | `cities/shanghai.html` | 288 km² | Central 7 districts (the 沪C restriction area), district borders |
+| 天津市 | Tianjin | `cities/tianjin.html` | 430 km² | Outer Ring Road taken from its OSM route relation; interior enclosed |
+| 河北省 | Shijiazhuang | `cities/shijiazhuang.html` | 96 km² | Flood-fill enclosure, boundary snapped to the 3rd Ring Road |
+| 河北省 | Qinhuangdao | `cities/qinhuangdao.html` | 6.7 km² | Seasonal Beidaihe scenic-zone ban (area south of Lianfeng Rd — Dongpo Rd), enclosed by roads + coastline |
+| 河北省 | Handan | `cities/handan.html` | 95 km² | Two closed restriction zones: inner ring roads (East/South/West/North Ring) + eastern extension (East Ring — Renmin — Qinhuang — Qihan/Hanlin Rd) |
+| 河北省 | Baoding | `cities/baoding.html` | 123 km² | Inner area of the 2nd Ring Road traced from OSM, for the 21:00–06:00 ban on motorcycles ≥400 cc; two additional restricted road segments drawn |
+| 辽宁省 | Shenyang | `cities/shenyang.html` | 453 km² | G1501 outer ring taken from its OSM route relation, one carriageway traced |
+| 辽宁省 | Dalian | `cities/dalian.html` | 559 km² | Union of Zhongshan, Xigang, Shahekou and Ganjingzi districts, clipped to land by the coastline; applies to non-local plates |
+| 吉林省 | Changchun | `cities/changchun.html` | 18 km² | Six-road enclosure (Anda–Liaoning–Changbai–Yatai–Ziyou–Gongnong) traced road by road; the city is not banned city-wide |
+| 黑龙江省 | Harbin | `cities/haerbin.html` | 240 km² | 3rd Ring Road enclosure incl. Yangmingtan Bridge and Binbei Bridge crossing the Songhua River; applies to local (黑A) plates |
+| 江苏省 | Changzhou | `cities/changzhou.html` | 85 km² | Flood-fill enclosure, boundary snapped to the ring roads |
+| 江苏省 | Yangzhou | `cities/yangzhou.html` | 26 km² | 14 notice roads traced and checked one by one (万福西路 = former 五台山路) |
+| 江苏省 | Nanjing | `cities/nanjing.html` | 627 km² | South side of the G2503 ring expressway traced from OSM, closed by the Yangtze main channel; applies to non-local plates (incl. Jiangning/Pukou/Luhe/Lishui/Gaochun plates) |
+| 江苏省 | Suzhou | `cities/suzhou.html` | 339 km² | 18-road central-city enclosure (苏府通〔2007〕40号) rebuilt from present-day OSM arterials; flood-fill enclosure with internal through-roads removed |
+| 江苏省 | Wuxi | `cities/wuxi.html` | 81 km² | Seven-road central-city enclosure traced road by road; interchange gaps bridged along the real network |
+| 江苏省 | Nantong | `cities/nantong.html` | 160 km² | Main-city enclosure from notice roads plus the Yangtze shoreline (relation 27303398) and Kuzi Port river; applies all day to all two-/three-wheelers |
+| 江苏省 | Xuzhou | `cities/xuzhou.html` | 108 km² | 3rd Ring Road enclosure (four elevated expressways), stitched by opposite-carriageway chain slicing at interchanges; applies to non-local plates |
+| 浙江省 | Hangzhou | `cities/hangzhou.html` | 597 km² | Union of Shangcheng, Gongshu, Xihu and Binjiang districts (the post-2021 four districts corresponding to the notice's original six), administrative borders |
+| 浙江省 | Ningbo | `cities/ningbo.html` | 211 km² | Eight-road central-city enclosure traced road by road; interchange gaps bridged along the real network, northern edge follows the continuous elevated ring |
+| 浙江省 | Wenzhou | `cities/wenzhou.html` | 70 km² | Ten notice roads plus the Oujiang river centreline; junctions from pairwise intersection, gaps filled along the real road network |
+| 浙江省 | Jiaxing | `cities/jiaxing.html` | 101 km² | 3rd Ring Road enclosure; south/east/north-west sides from OSM roads, the two gaps closed along the real road network |
+| 浙江省 | Shaoxing | `cities/shaoxing.html` | 7.4 km² | Old town inside the ring road / moat (环城河); four named ring roads stitched, north-east gap filled along the real network |
+| 安徽省 | Hefei | `cities/hefei.html` | 19.4 km² | 1st Ring Road enclosure (2014 notice, 24h ban); south/west sides from named OSM roads, north/east sides filled along the ring's real-network alignment |
+| 福建省 | Fuzhou | `cities/fuzhou.html` | 46 km² | 2nd Ring Road enclosure (2013 notice, incl. main and service roads); four named sides (南二环/北二环/西二环/连江路 east side), corner gaps filled along the real network |
+| 福建省 | Xiamen | `cities/xiamen.html` | 255 km² | Siming + Huli districts (Xiamen Island), administrative borders union; island-wide ban under the special-zone traffic regulation |
+| 福建省 | Quanzhou | `cities/quanzhou.html` | 16 km² | Central-city enclosure (Pingshan/ Jiangbinbei / Chengxi roads), boundary roads excluded |
+| 山东省 | Qingdao | `cities/qingdao.html` | 1.2 km² | Southern coastal enclosure (Huiquan/Nanhai/Wengdeng/Hong Kong W. roads + coastline), 24h ban |
+| 河南省 | Zhengzhou | `cities/zhengzhou.html` | 1037 km² | Five central districts union, approximating the statutory "built-up area" ban |
+| 湖北省 | Wuhan | `cities/wuhan.html` | 522 km² | 3rd Ring Road taken from its OSM route relation, one carriageway traced; river-crossing bridges included |
+| 湖南省 | Changsha | `cities/changsha.html` | 241 km² | Early flood-fill enclosure from notice boundary roads (rolled back at user request) |
+| 广东省 | Shenzhen | `cities/shenzhen.html` | 1935 km² | Union of 9 districts + Dapeng New Area, clipped to land by the coastline |
+| 广东省 | Guangzhou | `cities/guangzhou.html` | 519 km² | 18 northern boundary roads checked segment by segment; east/south/west sides are district borders (Huangpu–Zengcheng, Haizhu/Huangpu–Panyu, Liwan/Baiyun–Foshan) |
+| 广东省 | Zhuhai | `cities/zhuhai.html` | 535 km² | Xiangzhou district administrative border (islands clipped); no motorcycle registration and non-local entry ban |
+| 广东省 | Zhongshan | `cities/zhongshan.html` | 1893 km² | Whole-city administrative border; non-local motorcycles banned except national/provincial through-routes |
+| 广东省 | Huizhou | `cities/huizhou.html` | 78 km² | 3rd Ring / Huixin Ave enclosure traced from OSM, including the跨东江 river crossing |
+| 广东省 | Dongguan | `cities/dongguan.html` | 223 km² | Union of the four urban subdistricts (莞城/东城/南城/万江), approximating the ring-road city area ban |
+| 广东省 | Foshan | `cities/foshan.html` | 642 km² | Four disjoint ban zones (Chancheng+Guicheng, Daliang, Hecheng, Xinan) drawn as separate polygons |
+| 广西壮族自治区 | Nanning | `cities/nanning.html` | 314 km² | Flood-fill enclosure, boundary snapped to the ring expressway |
+| 四川省 | Chengdu | `cities/chengdu.html` | 191 km² | Flood-fill enclosure, boundary snapped to the 3rd Ring Road |
+| 贵州省 | Guiyang | `cities/guiyang.html` | 8.6 km² | 1st Ring Road enclosure (Beijing/Baoshan/Jiefang/Huaxi roads), non-local plate ban |
+| 云南省 | Kunming | `cities/kunming.html` | 3198 km² | Union of Wuhua/Panlong/Guandu/Xishan/Chenggong districts; ban on newly registered and out-of-area motorcycles |
 
 Several cities need a note on representation:
 
