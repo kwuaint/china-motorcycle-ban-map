@@ -683,7 +683,7 @@ def main():
         path, status, ov = PLAN[city]
         c = cities[city]
         if path:
-            raw = json.load(open(os.path.join(BASE, path), encoding='utf-8'))
+            raw = json.load(open(os.path.join(boot.DATA_DIR, path), encoding='utf-8'))
             ring_data = {'ring': raw['ring'], 'segments': raw.get('segments') or [],
                          'meta': raw['meta']}
             if raw.get('rings'):
