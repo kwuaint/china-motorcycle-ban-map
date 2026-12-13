@@ -112,13 +112,14 @@ def card_html(city, f, c, r, prov=''):
     # 搜索用属性写在卡片上，前端读取即可，无需额外数据文件
     return (
         '<a class="card" href="cities/%s" data-name="%s" data-full="%s" '
-        'data-abbr="%s" data-prov="%s" data-file="%s">'
+        'data-abbr="%s" data-prov="%s" data-file="%s" data-ban="%d">'
         '<span class="city">%s<i class="ver %s">%s</i></span>'
         '<span class="meta">%s · <b class="%s">%s</b></span>'
         '</a>' % (
             html.escape(f, quote=True), html.escape(city, quote=True),
             html.escape(full, quote=True), html.escape(abbr, quote=True),
             html.escape(prov, quote=True), html.escape(f, quote=True),
+            1 if has_ban else 0,
             html.escape(city), vcls, ver,
             html.escape(TYPE_LABEL.get(btype, btype)),
             'ok' if has_ban else 'free', html.escape(status))
@@ -211,6 +212,12 @@ a.card:hover{border-color:#d6006e;box-shadow:0 6px 18px rgba(214,0,110,.1);trans
 .suggest .empty{padding:14px;text-align:center;color:#9ca3af;font-size:13px}
 .card.hit{outline:2px solid #d6006e;outline-offset:-2px}
 .card.dim{opacity:.28}
+.toolbar{max-width:640px;margin:14px auto 0;display:flex;align-items:center;gap:9px;font-size:12px;color:#6b7280;cursor:pointer;user-select:none}
+.toolbar .sw{position:relative;width:34px;height:18px;background:#d1d5db;border-radius:999px;flex:0 0 auto;transition:.2s}
+.toolbar .sw::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;background:#fff;border-radius:50%;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.toolbar.on .sw{background:#d6006e}
+.toolbar.on .sw::after{transform:translateX(16px)}
+.toolbar .freehint b{color:#d6006e}
 @media (max-width:560px){.grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}header{padding:20px 16px}.wrap{padding:16px}.searchbar{max-width:100%}}
 </style></head><body>
 <header><h1>全国主要城市禁摩区域地图</h1>
@@ -219,6 +226,9 @@ a.card:hover{border-color:#d6006e;box-shadow:0 6px 18px rgba(214,0,110,.1);trans
 <input id="citySearch" type="text" placeholder="搜索城市：输入中文 / 全拼 / 拼音首字母，如 石家庄、sjz、shijiazhuang" autocomplete="off" spellcheck="false">
 <button class="sclear" id="searchClear" type="button" title="清除">&#215;</button>
 <div class="suggest" id="suggest"></div>
+</div>
+<div class="toolbar on" id="freeToggle" role="switch" aria-checked="true" tabindex="0">
+<span class="sw"></span><span class="freehint">显示已解禁 / 无禁摩区城市（<b>__FREE__</b> 城）</span>
 </div></header>
 <div class="wrap">
 <div class="stats">
@@ -246,9 +256,47 @@ __SECTIONS__
       abbr: el.getAttribute('data-abbr') || '',
       prov: el.getAttribute('data-prov') || '',
       file: el.getAttribute('data-file') || '',
+      ban: el.getAttribute('data-ban') === '1',
       href: el.getAttribute('href') || ''   // 用卡片真实链接：GitHub 版为相对路径，资料库版已被替换为绝对链接
     };
   });
+
+  // 「显示已解禁城市」开关：默认显示。关闭时隐藏 has_ban=0 的卡片，
+  // 并把因此变空的省份分组（h2 + 紧随的 .grid）一并隐藏。
+  var toggle = document.getElementById('freeToggle');
+  var showFree = true;
+  function groupOf(el) {
+    var g = el.closest('.grid');
+    return g ? { grid: g, h2: g.previousElementSibling } : null;
+  }
+  function applyFreeFilter() {
+    cards.forEach(function (el) {
+      var isFree = el.getAttribute('data-ban') !== '1';
+      el.style.display = (!showFree && isFree) ? 'none' : '';
+    });
+    // 逐组：若无任何可见卡片，隐藏标题与网格
+    var grids = document.querySelectorAll('div.grid');
+    for (var i = 0; i < grids.length; i++) {
+      var grid = grids[i];
+      var any = Array.prototype.some.call(grid.querySelectorAll('a.card'), function (c) {
+        return c.style.display !== 'none';
+      });
+      grid.style.display = any ? '' : 'none';
+      var h2 = grid.previousElementSibling;
+      if (h2 && h2.tagName === 'H2') h2.style.display = any ? '' : 'none';
+    }
+  }
+  function setFree(v) {
+    showFree = v;
+    toggle.classList.toggle('on', v);
+    toggle.setAttribute('aria-checked', v ? 'true' : 'false');
+    applyFreeFilter();
+  }
+  toggle.addEventListener('click', function () { setFree(!showFree); });
+  toggle.addEventListener('keydown', function (e) {
+    if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); setFree(!showFree); }
+  });
+
   var sel = -1, list = [];
 
   var _nav = document.createElement('a');
