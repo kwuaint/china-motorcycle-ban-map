@@ -183,16 +183,46 @@ if(document.readyState==='complete')init();else window.addEventListener('load',i
 '''
 
 
+# 政府官方公告/通知/公告的 URL -> 正式标题。
+# 补充来源链接命中这些 URL 时，用官方标题替换“补充来源/补充来源2/…”；
+# 政策解读、问答、提案答复、行政复议、12345 工单、媒体报道等一律保持“补充来源”。
+OFFICIAL_SOURCE_TITLES = {
+    'https://epaper.cz001.com.cn/czrbpaper/pad/con/202610/29/content_190318.html': '常州市公安局交通管理局关于新开通高架道路限制车辆通行的通告',
+    'https://cdgaj.chengdu.gov.cn/cdsgaj/tzgg/2022-08/17/content_8b27d6b2cfde4e3d8e3b161cef73fd62.shtml': '成都市公安局交通管理局关于摩托车交通秩序管理的通告',
+    'https://www.dg.gov.cn/liaobu/ywdt/tzgg/content/post_4378994.html': '关于寮步镇部分道路实施临时交通管制的公告',
+    'https://www.harbin.gov.cn/haerbin/c106945/202609/c01_1145040.shtml': '哈尔滨市公安交通管理局关于在市区内部分区域加强摩托车通行管理的通告',
+    'https://www.huizhou.gov.cn/zmhd/jgfk/content/mpost_5476988.html': '关于《惠州市公安局关于在惠城中心区实施摩托车限制通行措施的通告（修订征求意见稿）》公开征求意见结果反馈情况的公告',
+    'https://gaj.huizhou.gov.cn/gkmlpt/content/3/3840/post_3840229.html': '惠州市公安局关于惠城中心区道路交通限行通告',
+    'https://ncjj.nc.gov.cn/ncjtglj/jtgg/201609/4cbbf3909ace4965b47d70e6a703f9a1.shtml': '南昌市公安局交通管理局关于摩托车禁止通行范围的通告',
+    'https://qhd.gov.cn/index/news/details.html?id=526539': '秦皇岛市人民政府关于恢复实施城市区机动车尾号限行措施的通告',
+    'https://www.shanghai.gov.cn/nw12344/20200814/0001-12344_28765.html': '市公安局关于印发《本市道路禁止通行、限制通行规定》的通知',
+    'https://ga.sz.gov.cn/gkmlpt/content/12/12556/post_12556590.html': '深圳市公安局交通管理局关于禁止摩托车在部分道路行驶的通告',
+    'https://gaj.sjz.gov.cn/columns/8b1f0c74-b14b-4979-a0d1-77274c117892/202112/15/d8243766-0bcc-4c9d-b41b-9638ec66944a.html': '石家庄市人民政府关于市区道路通行管理的通告',
+    'https://www.zjtz.gov.cn/col/col1229198170/art/2026/art_ce8ca9ada93248c8a021041920397960.html': '关于台州市区内环快速路主线、一江山大道主线实行客货分道行驶的通告',
+    'https://wzga.wenzhou.gov.cn/art/2020/12/23/art_1229430223_3759335.html': '温州市公安局交通管理局关于对龙湾行政区域内人力和机动客货运三轮车、摩托车实施限行的通告',
+    'https://wzjj.wenzhou.gov.cn/col/col1475918/art/2026/art_f5b63a52c566415f9a943c850de8b517.html': '关于瓯越大道高架路采取交通管理措施的通告',
+    'https://www.yantai.gov.cn/art/2020/12/7/art_41808_3979.html': '烟台市人民政府办公室转发市公安局关于加强和改进市区摩托车管理的意见的通知',
+}
+
+
 def _sources_html(sources):
-    """渲染资料来源；重复的“补充来源”依次标为 补充来源 / 补充来源2 / 补充来源3 …。"""
+    """渲染资料来源。
+
+    - 补充来源若指向政府官方公告/通知，用官方标题替换。
+    - 其余（非官方）补充来源依次标为 补充来源 / 补充来源2 / 补充来源3 …。
+    """
     n = 0
     parts = []
     for t, u in sources:
         label = t
         if t == '补充来源':
-            n += 1
-            if n > 1:
-                label = '补充来源%d' % n
+            official = OFFICIAL_SOURCE_TITLES.get(u)
+            if official:
+                label = official
+            else:
+                n += 1
+                if n > 1:
+                    label = '补充来源%d' % n
         parts.append('<a href="%s" rel="noopener" target="_blank">%s</a>'
                      % (html.escape(u, quote=True), html.escape(label)))
     return '\n    '.join(parts)
