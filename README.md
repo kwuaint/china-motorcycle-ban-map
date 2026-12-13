@@ -29,7 +29,7 @@ Cities whose boundary is now traced on the real OpenStreetMap road network:
 | Shijiazhuang | `cities/shijiazhuang.html` | 96 km² | Flood-fill enclosure, boundary snapped to the 3rd Ring Road |
 | Changzhou | `cities/changzhou.html` | 85 km² | Flood-fill enclosure, boundary snapped to the ring roads |
 | Yangzhou | `cities/yangzhou.html` | 26 km² | 14 notice roads traced and checked one by one (万福西路 = former 五台山路) |
-| Changsha | `cities/changsha.html` | 243 km² | 19 boundary roads traced and checked one by one |
+| Changsha | `cities/changsha.html` | 241 km² | Early flood-fill enclosure from notice boundary roads (rolled back at user request) |
 | Tianjin | `cities/tianjin.html` | 430 km² | Outer Ring Road taken from its OSM route relation; interior enclosed |
 | Shenzhen | `cities/shenzhen.html` | 1935 km² | Union of 9 districts + Dapeng New Area, clipped to land by the coastline |
 | Shanghai | `cities/shanghai.html` | 288 km² | Central 7 districts (the 沪C restriction area), district borders |

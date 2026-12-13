@@ -24,8 +24,6 @@ for c in B.load_cities():
     points = pts.group(1).count('[') if pts and pts.group(1).strip() else 0
     st = re.search(r'const STATUS_TEXT = "([^"]*)"', s)
     status = st.group(1).replace(' · 供参考，非权威边界', '') if st else ''
-    if city == '长沙':
-        mode, status = 'road', '人工逐路核对版'
     report.append({'city': city, 'result': 'ok', 'file': f,
                    'detail': {'bytes': len(s.encode('utf-8')), 'status': status,
                               'points': points, 'mode': mode, 'matched': 0, 'total': 0, 'missing': []}})
