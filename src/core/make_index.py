@@ -15,6 +15,7 @@ TYPE_LABEL = {
     'road_list': '通告道路合围',
     'ring_road': '环路 / 快速路',
     'admin_area': '行政区全域',
+    'time_segment': '路段 / 分时段',
     'none': '无禁摩 / 已解禁',
 }
 

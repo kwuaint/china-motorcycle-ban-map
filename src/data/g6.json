@@ -2,19 +2,21 @@
  {
   "city": "唐山",
   "has_ban": true,
-  "notice_title": "【待核实】唐山摩托车禁限行政策（第三方汇总）",
-  "notice_url": "",
-  "boundary_type": "admin_area",
-  "roads": [],
-  "area_desc": "核心区禁行：中心城区或核心区全天禁行（部分城市按号牌/通行证管理）。来源为第三方汇总手册（截至2026年2月），非官方逐城核实，具体禁行范围、时段、车型与例外情形以当地公安机关交通管理部门最新通告和现场标志为准。",
-  "exceptions": "以当地通告为准（军警、特种车辆等通常豁免）",
-  "sources": [],
-  "_new": true,
-  "_level": "B",
-  "_province": "河北省",
-  "_slug": "tangshan",
-  "_lat": 39.635113,
-  "_lng": 118.175393
+  "notice_title": "唐山市人民政府关于唐山市市区道路通行管理的通告（2026-04-30）",
+  "notice_url": "https://www.tangshan.gov.cn/zhuzhan/szfgfxwj/20260430/1648538.html",
+  "boundary_type": "time_segment",
+  "roads": [
+   "建设路（大庆道—南湖大道）",
+   "北新道（站前路—龙泽路）",
+   "新华道（站前路—龙泽路）"
+  ],
+  "area_desc": "唐山无全域禁摩。现行规定仅3条主干路分时段禁摩：建设路（大庆道—南湖大道）与北新道（站前路—龙泽路）7:00—19:00，新华道（站前路—龙泽路）7:00—21:00；其余道路允许合法合规摩托车通行，电动摩托车按摩托车管理。",
+  "exceptions": "允许摩托车横穿禁行路段；其余道路及电动摩托车以外的合法摩托车可通行",
+  "sources": [
+   "https://www.tangshan.gov.cn/zhuzhan/szfgfxwj/20260430/1648538.html",
+   "https://wenzheng.huanbohainews.com.cn/2026-11/18/content_50563523.html",
+   "https://epaper.huanbohainews.com.cn/tsldrb/pad/content/202607/17/content_126364.html"
+  ]
  },
  {
   "city": "秦皇岛",

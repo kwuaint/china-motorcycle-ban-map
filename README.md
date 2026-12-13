@@ -16,8 +16,8 @@ provincial-level administrative region (31 regions covered). Each city is a stan
 | Notices, regulations, road lists, official source links | Verified city by city |
 | Real, geometry-derived boundary polygons | **41 cities** (see table below) |
 | Schematic polygons (real-boundary cities) | **0 cities** — no remaining schematic among verified cities |
-|示意·待核实（第三方汇总，未逐城核实）| **252 cities** — city-location circles only, NOT real boundaries; see 示意版·待核实 label |
-| 11 cities with linear restrictions only | Notice pages with **drawn ban road segments**, no polygon and no point-in-area test |
+|示意·待核实（第三方汇总，未逐城核实）| **251 cities** — city-location circles only, NOT real boundaries; see 示意版·待核实 label |
+| 12 cities with linear restrictions only | Notice pages with **drawn ban road segments**, no polygon and no point-in-area test |
 | 3 cities with no drawable restriction | Notice-only pages, **no polygon and no point-in-area test** |
 
 Cities whose boundary is now traced on the real OpenStreetMap road network:
@@ -70,12 +70,17 @@ Several cities need a note on representation:
   bureaus, transport departments, 12345 answers and administrative-review decisions). A few cities still
   cite a police WeChat account or a local government media report when no web page from the issuing
   department is publicly available; those are marked as such on the page.
-- **Beijing, Xi'an, Jinan, Xining, Urumqi, Chongqing, Jinhua, Taizhou, Weifang, Lhasa and Yinchuan**
-  have no single closed ban polygon: their latest official rules are plate-, road-, time- or
+- **Beijing, Xi'an, Jinan, Xining, Urumqi, Chongqing, Jinhua, Taizhou, Weifang, Lhasa, Yinchuan and
+  Tangshan** have no single closed ban polygon: their latest official rules are plate-, road-, time- or
   displacement-based. Their pages remain notice pages, but the restricted roads / expressways / tunnels
   are now drawn as magenta line segments from the real OpenStreetMap network. No closed area is drawn and
   no point-in-area test is offered. Three remaining cities (Taiyuan, Hohhot, Lanzhou) have no currently
   effective, publicly specified city ban roads, so their pages stay text-only.
+- **Tangshan** (`cities/tangshan.html`, 说明页) restricts motorcycles only on three trunk roads at set
+  times: 建设路 (大庆道—南湖大道) and 北新道 (站前路—龙泽路) 07:00–19:00, and 新华道 (站前路—龙泽路)
+  07:00–21:00; all other roads allow legal motorcycles. Source: Tangshan municipal government notice
+  (2026-04-30) and the 2026-11-18 official reply on the 问政唐山 platform. The six all-day bans in the
+  2025-12-31 draft were not adopted. The three roads are drawn from the real OSM network; no closed area.
 - **Chongqing** (`cities/chongqing.html`, 说明页) has no city-wide enclosed ban zone: motorcycles are
   banned from expressways and the Inner Ring Expressway, plus a few road/time-specific restrictions.
   Drawing a closed polygon would be misleading, so the page lists the restricted roads instead.
@@ -188,10 +193,10 @@ bridges under their own names. Schematic pages are labelled
 - Fit view, clear markers, copy boundary coordinates
 - Panel shows the full notice title, boundary road list, exceptions and source links
 
-## 示意版·待核实城市（252 cities）
+## 示意版·待核实城市（251 cities）
 
-In addition to the 41 real-boundary cities and the 11 line-restriction cities, this release adds
-**252 further cities** with motorcycle restrictions, grouped by province. These are sourced from a
+In addition to the 41 real-boundary cities and the 12 line-restriction cities, this release adds
+**251 further cities** with motorcycle restrictions, grouped by province. These are sourced from a
 third-party nationwide policy handbook (data as of 2026-02) and have **not** been verified against
 each city's official notice one by one. Their pages show a city-location circle labelled
 "示意图·待核实" — it marks only the city's approximate position and is **not** a real ban boundary.
