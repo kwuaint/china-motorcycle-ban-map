@@ -56,21 +56,21 @@ body.lineonly .legend .swatch{background:transparent;border:0;border-top:3px sol
 </style>
 <script src="https://map.qq.com/api/gljs?v=1.exp&key=OB4BZ-D4W3U-B7VVO-4PJWW-6TKDJ-WPB77"></script>
 </head>
-<body class="schematic">
+<body class="">
 <div id="map"></div>
-<div class="wm">示意范围 · 非真实边界</div>
+
 <aside class="panel">
   <div class="eyebrow">腾讯地图 · 政策区域叠加</div>
   <h1>定州禁摩区域</h1>
   <div class="badges">
-    <span class="badge hot">中心城区禁摩</span>
-    <span class="badge">【待核实】定州摩托车禁限行政策（第三方汇总）</span>
+    <span class="badge hot">夜间大排量限行</span>
+    <span class="badge">定州市公安局 定州市生态环境局关于加强摩托车城市通行管理的通告</span>
     <span class="badge">GCJ-02</span>
-    <span class="badge">示意图 · 待核实</span>
+    <span class="badge">线状禁摩路段 · 不闭合</span>
   </div>
   <div class="legend">
     <div class="swatch"></div>
-    <p>紫红色圆圈为该城市的示意范围（非真实禁摩边界）。C等级：路段/时段限行：核心路段或特定时段限行，其余道路一般可通行。来源为第三方汇总手册（截至2026年2月），非官方逐城核实，<span class="sub">例外情形以官方通告为准。</span></p>
+    <p>紫红色线为定州主城区夜间限行区域的边界路段：每日21:00至次日6:00禁止排量400cc（含）以上摩托车通行；四至为107国道东环路以西、107国道南环路以北、107国道与清风北街交叉口以南（不含107国道）、胜利街以东（不含胜利街）、军工路胜利街以东。<span class="sub">依据《定州市公安局 定州市生态环境局关于加强摩托车城市通行管理的通告》（2026-10-16，2026-10-26施行）。</span></p>
   </div>
   <div class="controls">
     <h2>图层与操作</h2>
@@ -88,36 +88,37 @@ body.lineonly .legend .swatch{background:transparent;border:0;border-top:3px sol
   <div class="status" id="status">正在加载边界几何…</div>
   <div class="probe">
     <h2>点击地图测一测</h2>
-    <p>点击任意位置，判断该点是否落在合围范围内。</p>
+    <p>本页仅绘制禁摩路段，不做面状范围判定。</p>
     <div class="result" id="result">尚未选点 · 点击地图后显示结果</div>
   </div>
   <div class="roads">
     <h2>通告中的边界道路 / 区域</h2>
-    <p>路段/时段限行：核心路段或特定时段限行，其余道路一般可通行。来源为第三方汇总手册（截至2026年2月），非官方逐城核实，具体禁行范围、时段、车型与例外情形以当地公安机关交通管理部门最新通告和现场标志为准。</p>
+    <p>每日21:00至次日6:00，排量大于400cc（含）的摩托车在主城区限行：107国道东环路以西、107国道南环路以北、107国道与清风北街交叉口以南（不含107国道）、胜利街以东（不含胜利街）、军工路胜利街以东。</p>
   </div>
   <div class="warning">
     <h2>精度与免责</h2>
-    <p>【待核实】本城政策信息来源为第三方汇总手册（截至2026年2月），非官方逐城核实。图中圆圈仅为城市位置的示意，不代表真实禁摩范围、边界或方向。具体是否禁摩、禁行区域、时段、车型与例外情形，请以当地公安机关交通管理部门最新通告和现场禁令标志为准。本页不具法定效力，不构成通行建议。</p>
+    <p>107国道东环路、南环路及胜利街在 OSM 当前数据中未找到可靠对应路段，本页仅画出清风北街、军工路作边界参考线，不作闭合。路段取自 OpenStreetMap 同名道路真实走线并转换为 GCJ-02。不具法定效力，以现场标志和警方最新通告为准。</p>
   </div>
   <div class="sources">
     <h2>资料来源</h2>
-    
-    <span style="display:block;font-size:11px;color:#92400e;margin-top:5px">边界几何：暂缺（示意范围由城市中心点生成，非路网数据）</span>
+    <a href="https://mp.weixin.qq.com/s?__biz=MzU2NTM4Mjk3Nw==&amp;mid=2247565096&amp;idx=1&amp;sn=6dc9ffd9649b74d8c80ae2444a66c602&amp;chksm=fd8602c649417d044d31bd2fb5886fdf9eb62a93d69263c6a4e289ce51d36137d8fd177765fa#rd" rel="noopener" target="_blank">定州市公安局 定州市生态环境局关于加强摩托车城市通行管理的通告</a>
+    <a href="http://gat.hebei.gov.cn/default.php?do=detail&amp;mod=article&amp;tid=41900" rel="noopener" target="_blank">河北省公安厅对政协河北省第十三届委员会第四次会议第0635号提案的答复</a>
+    <a href="https://www.openstreetmap.org/copyright" rel="noopener" target="_blank">路段几何：OpenStreetMap 贡献者（ODbL，经 GCJ-02 转换）</a>
   </div>
 </aside>
-<div class="credit">底图：腾讯地图 · GCJ-02 · 示意版 · 路网数据源恢复后将替换为真实边界</div>
+<div class="credit">底图：腾讯地图 · GCJ-02 · 主城区夜间大排量限行边界路段 · 非闭合禁摩面</div>
 <div class="fatal" id="fatal"><div><strong>地图未能加载</strong><br>请检查网络后刷新。图层操作与坐标数据仍可正常使用。</div></div>
 <script>
-const RING_DATA = {"segments":[],"ring":[[38.51889,115.07006],[38.532261,115.06889],[38.545226,115.065416],[38.55739,115.059744],[38.568385,115.052045],[38.577875,115.042555],[38.585574,115.03156],[38.591246,115.019396],[38.59472,115.006431],[38.59589,114.99306],[38.59472,114.979689],[38.591246,114.966724],[38.585574,114.95456],[38.577875,114.943565],[38.568385,114.934075],[38.55739,114.926376],[38.545226,114.920704],[38.532261,114.91723],[38.51889,114.91606],[38.505519,114.91723],[38.492554,114.920704],[38.48039,114.926376],[38.469395,114.934075],[38.459905,114.943565],[38.452206,114.95456],[38.446534,114.966724],[38.44306,114.979689],[38.44189,114.99306],[38.44306,115.006431],[38.446534,115.019396],[38.452206,115.03156],[38.459905,115.042555],[38.469395,115.052045],[38.48039,115.059744],[38.492554,115.065416],[38.505519,115.06889]],"meta":{"points":36,"area_km2":0,"mode":"schematic","matched":0,"total":0}};
+const RING_DATA = {"ring":[],"segments":[{"name":"限行区西界 清风北街（21:00—6:00，≥400cc）","path":[[38.515396,114.992916],[38.521527,114.994588],[38.52676,114.99608],[38.531066,114.997476],[38.533462,114.998308],[38.541274,115.001172],[38.542009,115.001493],[38.542505,115.001785],[38.542648,115.001905]],"length_km":3.11},{"name":"限行区东界 军工路（21:00—6:00，≥400cc）","path":[[38.538243,114.955095],[38.534722,114.959335],[38.532547,114.96185],[38.531298,114.963368],[38.530976,114.963795],[38.530695,114.964183],[38.530488,114.964522],[38.530162,114.96513],[38.529905,114.965633],[38.528893,114.967802]],"length_km":1.52}],"meta":{"mode":"line","method":"官方通告四至/路段，OSM 真实路网，WGS-84 转 GCJ-02；路段不强行闭环","areas":[],"area_km2":0,"points":19,"segments":2,"length_km":4.6}};
 const BAN_PATH = RING_DATA.ring;
 const BAN_RINGS = (RING_DATA.rings && RING_DATA.rings.length) ? RING_DATA.rings : [BAN_PATH];
 const ROAD_SEGMENTS = RING_DATA.segments || [];
 const LANDMARKS = [];
 const CENTER = [38.51889, 114.99306];
-const ZOOM = 11;
-const SCHEMATIC = true;
+const ZOOM = 12;
+const SCHEMATIC = false;
 const HAS_BAN = true;
-const STATUS_TEXT = "示意版 · 路网数据源恢复后将替换为真实边界 · 供参考，非权威边界";
+const STATUS_TEXT = "主城区夜间大排量限行边界路段 · 非闭合禁摩面 · 供参考，非权威边界";
 let map, polygonLayer, roadLayer, roadLabelLayer, labelLayer, clickLayer, bounds, bound=false, activeRing=BAN_PATH.map(p=>[p[0],p[1]]);
 
 function setStatus(t,w){const e=document.getElementById('status');if(!e)return;e.textContent=t;e.className=w?'status warn':'status';}

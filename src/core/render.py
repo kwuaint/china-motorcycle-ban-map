@@ -203,6 +203,14 @@ OFFICIAL_SOURCE_TITLES = {
     'https://wzga.wenzhou.gov.cn/art/2020/12/23/art_1229430223_3759335.html': '温州市公安局交通管理局关于对龙湾行政区域内人力和机动客货运三轮车、摩托车实施限行的通告',
     'https://wzjj.wenzhou.gov.cn/col/col1475918/art/2026/art_f5b63a52c566415f9a943c850de8b517.html': '关于瓯越大道高架路采取交通管理措施的通告',
     'https://www.yantai.gov.cn/art/2020/12/7/art_41808_3979.html': '烟台市人民政府办公室转发市公安局关于加强和改进市区摩托车管理的意见的通知',
+    'http://gat.hebei.gov.cn/default.php?do=detail&mod=article&tid=41900': '河北省公安厅对政协河北省第十三届委员会第四次会议第0635号提案的答复',
+    'https://mp.weixin.qq.com/s?__biz=MzAwMjYzNjc1OQ==&mid=2650374363&idx=1&sn=edab002dd7f1b91866c50cefe04a1159&chksm=8396e9712ed525329f83ca6d02924bddfab721df8ac52da47d738d1e6f6abdf9942534519591#rd': '保定市公安局 保定市生态环境局关于加强摩托车城市通行管理的通告',
+    'https://baoding.gov.cn/content-173-160607.html': '6月17日起 这些机动车禁止驶入保定主城区',
+    'https://zjk.hebnews.cn/2014-07/10/content_4029164.htm': '张家口主城区道路禁行限行通告',
+    'https://ga.chengde.gov.cn/art/2018/8/31/art_3023_168125.html': '承德市公安局交通警察支队关于调整主城区摩托车、三轮车限行的通告',
+    'https://www.lfnews.cn/portal.php?mod=view&aid=4962': '7时至19时，市区四条道路部分路段摩托车禁行',
+    'https://mp.weixin.qq.com/s?__biz=MzU2NTM4Mjk3Nw==&mid=2247565096&idx=1&sn=6dc9ffd9649b74d8c80ae2444a66c602&chksm=fd8602c649417d044d31bd2fb5886fdf9eb62a93d69263c6a4e289ce51d36137d8fd177765fa#rd': '定州市公安局 定州市生态环境局关于加强摩托车城市通行管理的通告',
+    'https://xy.xinji.gov.cn/article-details/zxzl/bcc26ad5-6aa9-4fd5-a36c-ff30629a033f': '辛集市公安局治安大队开展整治“炸街摩托车”专项行动',
 }
 
 

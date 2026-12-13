@@ -14,11 +14,11 @@ provincial-level administrative region (31 regions covered). Each city is a stan
 | Item | Status |
 | --- | --- |
 | Notices, regulations, road lists, official source links | Verified city by city |
-| Real, geometry-derived boundary polygons | **43 cities** (see table below) |
+| Real, geometry-derived boundary polygons | **44 cities** (see table below) |
 | Schematic polygons (real-boundary cities) | **0 cities** — no remaining schematic among verified cities |
-|示意·待核实（第三方汇总，未逐城核实）| **249 cities** — city-location circles only, NOT real boundaries; see 示意版·待核实 label |
-| 12 cities with linear restrictions only | Notice pages with **drawn ban road segments**, no polygon and no point-in-area test |
-| 3 cities with no drawable restriction | Notice-only pages, **no polygon and no point-in-area test** |
+|示意·待核实（第三方汇总，未逐城核实）| **240 cities** — city-location circles only, NOT real boundaries; see 示意版·待核实 label |
+| 16 cities with linear restrictions only | Notice pages with **drawn ban road segments**, no polygon and no point-in-area test |
+| 7 cities with no drawable restriction | Notice-only pages, **no polygon and no point-in-area test** |
 
 Cities whose boundary is now traced on the real OpenStreetMap road network:
 
@@ -64,6 +64,7 @@ Cities whose boundary is now traced on the real OpenStreetMap road network:
 | Foshan | `cities/foshan.html` | 642 km² | Four disjoint ban zones (Chancheng+Guicheng, Daliang, Hecheng, Xinan) drawn as separate polygons |
 | Qinhuangdao | `cities/qinhuangdao.html` | 6.7 km² | Seasonal Beidaihe scenic-zone ban (area south of Lianfeng Rd — Dongpo Rd), enclosed by roads + coastline |
 | Handan | `cities/handan.html` | 95 km² | Two closed restriction zones: inner ring roads (East/South/West/North Ring) + eastern extension (East Ring — Renmin — Qinhuang — Qihan/Hanlin Rd) |
+| Baoding | `cities/baoding.html` | 123 km² | Inner area of the 2nd Ring Road traced from OSM, for the 21:00–06:00 ban on motorcycles ≥400 cc; two additional restricted road segments drawn |
 
 Several cities need a note on representation:
 
@@ -72,12 +73,13 @@ Several cities need a note on representation:
   bureaus, transport departments, 12345 answers and administrative-review decisions). A few cities still
   cite a police WeChat account or a local government media report when no web page from the issuing
   department is publicly available; those are marked as such on the page.
-- **Beijing, Xi'an, Jinan, Xining, Urumqi, Chongqing, Jinhua, Taizhou, Weifang, Lhasa, Yinchuan and
-  Tangshan** have no single closed ban polygon: their latest official rules are plate-, road-, time- or
-  displacement-based. Their pages remain notice pages, but the restricted roads / expressways / tunnels
-  are now drawn as magenta line segments from the real OpenStreetMap network. No closed area is drawn and
-  no point-in-area test is offered. Three remaining cities (Taiyuan, Hohhot, Lanzhou) have no currently
-  effective, publicly specified city ban roads, so their pages stay text-only.
+- **Beijing, Xi'an, Jinan, Xining, Urumqi, Chongqing, Jinhua, Taizhou, Weifang, Lhasa, Yinchuan,
+  Tangshan, Zhangjiakou, Chengde, Langfang and Dingzhou** have no single closed ban polygon: their
+  latest official rules are plate-, road-, time-, vehicle- or displacement-based. Their pages remain
+  notice pages, but the restricted roads / expressways / tunnels are now drawn as magenta line segments
+  from the real OpenStreetMap network. No closed area is drawn and no point-in-area test is offered.
+  Seven remaining cities (Taiyuan, Hohhot, Lanzhou, Xingtai, Cangzhou, Hengshui and Xinji) have no
+  currently effective, publicly specified city ban roads, so their pages stay text-only.
 - **Tangshan** (`cities/tangshan.html`, 说明页) restricts motorcycles only on three trunk roads at set
   times: 建设路 (大庆道—南湖大道) and 北新道 (站前路—龙泽路) 07:00–19:00, and 新华道 (站前路—龙泽路)
   07:00–21:00; all other roads allow legal motorcycles. Source: Tangshan municipal government notice
@@ -110,6 +112,14 @@ Several cities need a note on representation:
   齐邯线 (mapped to the current OSM name 邯临公路/邯临路). Both polygons are traced from the real
   road network. Riders needing access must carry a police-issued permit; electric tricycles follow a
   separate stock-reduction rule on named roads, which is described in text rather than drawn.
+- **Hebei province** was completed against the Hebei provincial public-security reply of 2026, which
+  confirms Shijiazhuang and Handan as all-day core-city bans, Chengde as a time-window area ban,
+  Tangshan/Langfang/Zhangjiakou as time-window road bans, Qinhuangdao as a seasonal scenic-zone ban,
+  Baoding and Dingzhou as night-time bans on motorcycles ≥400 cc, and no motorcycle restriction in
+  Cangzhou, Xingtai or Hengshui. Baoding's inner 2nd-Ring area is drawn as a polygon; Tangshan,
+  Zhangjiakou, Chengde, Langfang and Dingzhou are drawn as the official road segments only (with
+  Chengde/Dingzhou boundary roads that exist in OSM), without forced closure. Xingtai, Cangzhou,
+  Hengshui and Xinji are text-only notice pages.
 - **Guangzhou**'s notice also names two detached zones, the Guangzhou Higher Education Mega Center
   (大学城) and the Guangzhou South Railway Station area (广州南站). Neither is drawn on the page; the
   polygon covers the central-urban area only. On the northern boundary, two short links (about 1.4 km
@@ -209,7 +219,7 @@ bridges under their own names. Schematic pages are labelled
 - Fit view, clear markers, copy boundary coordinates
 - Panel shows the full notice title, boundary road list, exceptions and source links
 
-## 示意版·待核实城市（249 cities）
+## 示意版·待核实城市（240 cities）
 
 In addition to the 43 real-boundary cities and the 12 line-restriction cities, this release adds
 **249 further cities** with motorcycle restrictions, grouped by province. These are sourced from a

@@ -56,21 +56,21 @@ body.lineonly .legend .swatch{background:transparent;border:0;border-top:3px sol
 </style>
 <script src="https://map.qq.com/api/gljs?v=1.exp&key=OB4BZ-D4W3U-B7VVO-4PJWW-6TKDJ-WPB77"></script>
 </head>
-<body class="schematic">
+<body class="">
 <div id="map"></div>
-<div class="wm">示意范围 · 非真实边界</div>
+
 <aside class="panel">
   <div class="eyebrow">腾讯地图 · 政策区域叠加</div>
   <h1>廊坊禁摩区域</h1>
   <div class="badges">
-    <span class="badge hot">中心城区禁摩</span>
-    <span class="badge">【待核实】廊坊摩托车禁限行政策（第三方汇总）</span>
+    <span class="badge hot">按时段/路段限行</span>
+    <span class="badge">廊坊市公安局关于市区部分路段禁止摩托车、人力三轮车通行的公告</span>
     <span class="badge">GCJ-02</span>
-    <span class="badge">示意图 · 待核实</span>
+    <span class="badge">线状禁摩路段 · 不闭合</span>
   </div>
   <div class="legend">
     <div class="swatch"></div>
-    <p>紫红色圆圈为该城市的示意范围（非真实禁摩边界）。B等级：核心区禁行：中心城区或核心区全天禁行（部分城市按号牌/通行证管理）。来源为第三方汇总手册（截至2026年2月），非官方逐<span class="sub">例外情形以官方通告为准。</span></p>
+    <p>紫红色线为廊坊市区限时禁摩路段：每日7:00—19:00，新华路（解放道—广阳道）、金光道（新开路—银河北路）、爱民道（新开路—银河北路）、银河路（金光道—爱民道）禁止二、三轮摩托车及轻便摩托车通行，各路口允许穿行。<span class="sub">依据2000年4月20日《廊坊市政府通告精神》和2000年1月15日《廊坊市公安局关于市区部分路段禁止摩托车、人力三轮车通行的公告》；廊坊交警2020年答复确认现行规定未变。河北省公安厅2026年答复亦确认廊坊城区部分道路分时段禁摩。</span></p>
   </div>
   <div class="controls">
     <h2>图层与操作</h2>
@@ -88,36 +88,37 @@ body.lineonly .legend .swatch{background:transparent;border:0;border-top:3px sol
   <div class="status" id="status">正在加载边界几何…</div>
   <div class="probe">
     <h2>点击地图测一测</h2>
-    <p>点击任意位置，判断该点是否落在合围范围内。</p>
+    <p>本页仅绘制禁摩路段，不做面状范围判定。</p>
     <div class="result" id="result">尚未选点 · 点击地图后显示结果</div>
   </div>
   <div class="roads">
     <h2>通告中的边界道路 / 区域</h2>
-    <p>核心区禁行：中心城区或核心区全天禁行（部分城市按号牌/通行证管理）。来源为第三方汇总手册（截至2026年2月），非官方逐城核实，具体禁行范围、时段、车型与例外情形以当地公安机关交通管理部门最新通告和现场标志为准。</p>
+    <p>每日7:00—19:00，市区新华路（南起解放道、北至广阳道）、金光道（东起新开路、西至银河北路）、爱民道（东起新开路、西至银河北路）、银河路（南起金光道、北至爱民道）禁止二、三轮摩托车及轻便摩托车通行；各路口允许穿行。</p>
   </div>
   <div class="warning">
     <h2>精度与免责</h2>
-    <p>【待核实】本城政策信息来源为第三方汇总手册（截至2026年2月），非官方逐城核实。图中圆圈仅为城市位置的示意，不代表真实禁摩范围、边界或方向。具体是否禁摩、禁行区域、时段、车型与例外情形，请以当地公安机关交通管理部门最新通告和现场禁令标志为准。本页不具法定效力，不构成通行建议。</p>
+    <p>本城没有统一闭合禁摩面；爱民道在 OSM 当前 bbox 内未找到对应路段，故只画可核实的新华路、金光道、银河路。路段取自 OpenStreetMap 同名道路真实走线并转换为 GCJ-02，未逐路口裁切，不强行闭合。不具法定效力，以现场标志和警方最新通告为准。</p>
   </div>
   <div class="sources">
     <h2>资料来源</h2>
-    
-    <span style="display:block;font-size:11px;color:#92400e;margin-top:5px">边界几何：暂缺（示意范围由城市中心点生成，非路网数据）</span>
+    <a href="https://www.lfnews.cn/portal.php?mod=view&amp;aid=4962" rel="noopener" target="_blank">廊坊市公安局关于市区部分路段禁止摩托车、人力三轮车通行的公告</a>
+    <a href="http://gat.hebei.gov.cn/default.php?do=detail&amp;mod=article&amp;tid=41900" rel="noopener" target="_blank">河北省公安厅对政协河北省第十三届委员会第四次会议第0635号提案的答复</a>
+    <a href="https://www.openstreetmap.org/copyright" rel="noopener" target="_blank">路段几何：OpenStreetMap 贡献者（ODbL，经 GCJ-02 转换）</a>
   </div>
 </aside>
-<div class="credit">底图：腾讯地图 · GCJ-02 · 示意版 · 路网数据源恢复后将替换为真实边界</div>
+<div class="credit">底图：腾讯地图 · GCJ-02 · 市区四条主干道分时段禁摩路段 · 非闭合禁摩面</div>
 <div class="fatal" id="fatal"><div><strong>地图未能加载</strong><br>请检查网络后刷新。图层操作与坐标数据仍可正常使用。</div></div>
 <script>
-const RING_DATA = {"segments":[],"ring":[[39.523927,116.781441],[39.537298,116.780271],[39.550263,116.776797],[39.562427,116.771125],[39.573422,116.763426],[39.582912,116.753936],[39.590611,116.742941],[39.596283,116.730777],[39.599757,116.717812],[39.600927,116.704441],[39.599757,116.69107],[39.596283,116.678105],[39.590611,116.665941],[39.582912,116.654946],[39.573422,116.645456],[39.562427,116.637757],[39.550263,116.632085],[39.537298,116.628611],[39.523927,116.627441],[39.510556,116.628611],[39.497591,116.632085],[39.485427,116.637757],[39.474432,116.645456],[39.464942,116.654946],[39.457243,116.665941],[39.451571,116.678105],[39.448097,116.69107],[39.446927,116.704441],[39.448097,116.717812],[39.451571,116.730777],[39.457243,116.742941],[39.464942,116.753936],[39.474432,116.763426],[39.485427,116.771125],[39.497591,116.776797],[39.510556,116.780271]],"meta":{"points":36,"area_km2":0,"mode":"schematic","matched":0,"total":0}};
+const RING_DATA = {"ring":[],"segments":[{"name":"新华路 解放道—广阳道（7:00—19:00）","path":[[39.511999,116.709431],[39.515537,116.709018],[39.517859,116.708708],[39.520666,116.708378],[39.527358,116.707509],[39.531305,116.707077],[39.533417,116.706775],[39.550146,116.704716],[39.556537,116.703986],[39.557054,116.703909],[39.56558,116.702874],[39.579319,116.701488]],"length_km":7.47},{"name":"金光道 新开路—银河北路（7:00—19:00）","path":[[39.519669,116.697447],[39.519587,116.696089],[39.519525,116.694581],[39.519438,116.693432],[39.519336,116.692429],[39.518977,116.689807],[39.519669,116.697447],[39.519778,116.699336],[39.519948,116.701224],[39.520225,116.703807],[39.522591,116.727761],[39.524385,116.745278],[39.524504,116.745239],[39.523831,116.738632]],"length_km":6.03},{"name":"银河路 金光道—爱民道（7:00—19:00）","path":[[39.561818,116.694129],[39.55822,116.694663],[39.551917,116.695508],[39.549423,116.695924]],"length_km":1.38}],"meta":{"mode":"line","method":"官方通告四至/路段，OSM 真实路网，WGS-84 转 GCJ-02；路段不强行闭环","areas":[],"area_km2":0,"points":30,"segments":3,"length_km":14.9}};
 const BAN_PATH = RING_DATA.ring;
 const BAN_RINGS = (RING_DATA.rings && RING_DATA.rings.length) ? RING_DATA.rings : [BAN_PATH];
 const ROAD_SEGMENTS = RING_DATA.segments || [];
 const LANDMARKS = [];
 const CENTER = [39.52393, 116.70444];
-const ZOOM = 11;
-const SCHEMATIC = true;
+const ZOOM = 12;
+const SCHEMATIC = false;
 const HAS_BAN = true;
-const STATUS_TEXT = "示意版 · 路网数据源恢复后将替换为真实边界 · 供参考，非权威边界";
+const STATUS_TEXT = "市区四条主干道分时段禁摩路段 · 非闭合禁摩面 · 供参考，非权威边界";
 let map, polygonLayer, roadLayer, roadLabelLayer, labelLayer, clickLayer, bounds, bound=false, activeRing=BAN_PATH.map(p=>[p[0],p[1]]);
 
 function setStatus(t,w){const e=document.getElementById('status');if(!e)return;e.textContent=t;e.className=w?'status warn':'status';}
