@@ -16,9 +16,9 @@ provincial-level administrative region (31 regions covered). Each city is a stan
 | Notices, regulations, road lists, official source links | Verified city by city |
 | Real, geometry-derived boundary polygons | **46 cities** (see table below) |
 | Schematic polygons (real-boundary cities) | **0 cities** — no remaining schematic among verified cities |
-|示意·待核实（第三方汇总，未逐城核实）| **210 cities** — city-location circles only, NOT real boundaries; see 示意版·待核实 label |
-| 22 cities with linear restrictions only | Notice pages with **drawn ban road segments**, no polygon and no point-in-area test |
-| 29 cities with no drawable restriction | Notice-only pages, **no polygon and no point-in-area test** |
+|示意·待核实（第三方汇总，未逐城核实）| **202 cities** — city-location circles only, NOT real boundaries; see 示意版·待核实 label |
+| 24 cities with linear restrictions only | Notice pages with **drawn ban road segments**, no polygon and no point-in-area test |
+| 35 cities with no drawable restriction | Notice-only pages, **no polygon and no point-in-area test** |
 
 Cities whose boundary is now traced on the real OpenStreetMap road network:
 
@@ -116,6 +116,19 @@ Several cities need a note on representation:
   unlicensed vehicles; **Liaoyang** limits by emission standard (not motorcycles); **Tieling,
   Chaoyang and Huludao** only run helmet/street-racing enforcement, festival-time controls or
   pedestrian-street bans. All stay notice-only.
+- **Jilin province (8 cities verified from official sources; Changchun was already done)**:
+  **Liaoyuan** bans motorcycles (except two-wheel e-motorcycles) 24h on two central roads around the
+  大什街 business district — 人民大街 (辽河大路—泰安大路段) and 西宁大路 (康宁大街—长寿街段) — with
+  camera enforcement, drawn as non-closed OSM line segments. **Yanbian (Yanji)** bans motorcycles on
+  the whole length of 光明街 (友谊路—爱丹路): time-limited 08:00–16:00 from 2018, tightened to a
+  full-day ban in Jul 2019 (200 yuan fine + 3 points), drawn as an OSM line. The other 6 have no
+  standing two-wheel motorcycle ban: **Jilin City** police confirmed in Dec 2024 that all past ban
+  notices had lapsed under the 5-year validity rule and compliant motorcycles can be registered;
+  **Siping** bans only three-wheel motorcycles on listed roads plus the 南湖立交桥 flyover; **Tonghua**
+  and **Baicheng** only run helmet/plate/street-racing enforcement (no official ban notice found);
+  **Baishan** bans fuel/electric three- and four-wheelers (not two-wheelers) in a 浑江区 enclosure
+  24h; **Songyuan** bans three-wheel motorcycles and non-standard vehicles city-wide, not compliant
+  two-wheel motorcycles. All stay notice-only.
 - **Tangshan** (`cities/tangshan.html`, 说明页) restricts motorcycles only on three trunk roads at set
   times: 建设路 (大庆道—南湖大道) and 北新道 (站前路—龙泽路) 07:00–19:00, and 新华道 (站前路—龙泽路)
   07:00–21:00; all other roads allow legal motorcycles. Source: Tangshan municipal government notice

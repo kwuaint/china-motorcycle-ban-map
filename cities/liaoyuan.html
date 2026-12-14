@@ -56,21 +56,21 @@ body.lineonly .legend .swatch{background:transparent;border:0;border-top:3px sol
 </style>
 <script src="https://map.qq.com/api/gljs?v=1.exp&key=OB4BZ-D4W3U-B7VVO-4PJWW-6TKDJ-WPB77"></script>
 </head>
-<body class="schematic">
+<body class="">
 <div id="map"></div>
-<div class="wm">示意范围 · 非真实边界</div>
+
 <aside class="panel">
   <div class="eyebrow">腾讯地图 · 政策区域叠加</div>
   <h1>辽源禁摩区域</h1>
   <div class="badges">
-    <span class="badge hot">中心城区禁摩</span>
-    <span class="badge">【待核实】辽源摩托车禁限行政策（第三方汇总）</span>
+    <span class="badge hot">城区路段禁摩</span>
+    <span class="badge">辽源市区摩托车禁行通告（人民大街、西宁大路）</span>
     <span class="badge">GCJ-02</span>
-    <span class="badge">示意图 · 待核实</span>
+    <span class="badge">线状禁摩路段 · 不闭合</span>
   </div>
   <div class="legend">
     <div class="swatch"></div>
-    <p>紫红色圆圈为该城市的示意范围（非真实禁摩边界）。C等级：路段/时段限行：核心路段或特定时段限行，其余道路一般可通行。来源为第三方汇总手册（截至2026年2月），非官方逐城核实，<span class="sub">例外情形以官方通告为准。</span></p>
+    <p>橙色线为辽源市区摩托车禁行路段：人民大街（南门路口／辽河大路交叉口北 至 四百路口／泰安大路交叉口南，南北走向途经大什街）与西宁大路（老公安局路口／康宁大街交叉口东 至 银座路口／长寿街交叉口西，东西走向途经大什街商圈），全天禁摩托车通行，二轮电动摩托车除外。市区已启用电子警察抓拍闯禁行。<span class="sub">依据辽源市公安局交警支队发布的摩托车禁行通告（城区大什街商圈周边两条主干道）。违反禁令标志罚款200元、记1分。</span></p>
   </div>
   <div class="controls">
     <h2>图层与操作</h2>
@@ -88,36 +88,37 @@ body.lineonly .legend .swatch{background:transparent;border:0;border-top:3px sol
   <div class="status" id="status">正在加载边界几何…</div>
   <div class="probe">
     <h2>点击地图测一测</h2>
-    <p>点击任意位置，判断该点是否落在合围范围内。</p>
+    <p>本页仅绘制禁摩路段，不做面状范围判定。</p>
     <div class="result" id="result">尚未选点 · 点击地图后显示结果</div>
   </div>
   <div class="roads">
     <h2>通告中的边界道路 / 区域</h2>
-    <p>路段/时段限行：核心路段或特定时段限行，其余道路一般可通行。来源为第三方汇总手册（截至2026年2月），非官方逐城核实，具体禁行范围、时段、车型与例外情形以当地公安机关交通管理部门最新通告和现场标志为准。</p>
+    <p>辽源市区以大什街商圈为中心的两条主干道禁摩托车通行（二轮电动摩托车除外）：人民大街南门路口（辽河大路与人民大街交叉口北）至四百路口（泰安大路与人民大街交叉口南），南北走向；西宁大路老公安局路口（康宁大街与西宁大路交叉口东）至银座路口（长寿街与西宁大路交叉口西），东西走向。全天禁行，已启用电子警察抓拍，违反禁令标志罚款200元、记1分。</p>
   </div>
   <div class="warning">
     <h2>精度与免责</h2>
-    <p>【待核实】本城政策信息来源为第三方汇总手册（截至2026年2月），非官方逐城核实。图中圆圈仅为城市位置的示意，不代表真实禁摩范围、边界或方向。具体是否禁摩、禁行区域、时段、车型与例外情形，请以当地公安机关交通管理部门最新通告和现场禁令标志为准。本页不具法定效力，不构成通行建议。</p>
+    <p>路段按官方通告所列道路名从 OpenStreetMap 真实路网抓取；泰安大路在 OSM 未匹配到可抓取路段，人民大街北端以大什街商圈核心段为参考，不强行闭合。不具法定效力，以现场标志和警方最新通告为准。</p>
   </div>
   <div class="sources">
     <h2>资料来源</h2>
-    
-    <span style="display:block;font-size:11px;color:#92400e;margin-top:5px">边界几何：暂缺（示意范围由城市中心点生成，非路网数据）</span>
+    <a href="https://www.thepaper.cn/newsDetail_forward_34355654" rel="noopener" target="_blank">辽源市区摩托车禁行通告（人民大街、西宁大路）</a>
+    <a href="辽源交警公众号/澎湃新闻：辽源城区人民大街、西宁大路部分路段摩托车禁行（二轮电动摩托车除外）" rel="noopener" target="_blank">补充来源</a>
+    <a href="https://www.openstreetmap.org/copyright" rel="noopener" target="_blank">路段几何：OpenStreetMap 贡献者（ODbL，经 GCJ-02 转换）</a>
   </div>
 </aside>
-<div class="credit">底图：腾讯地图 · GCJ-02 · 示意版 · 路网数据源恢复后将替换为真实边界</div>
+<div class="credit">底图：腾讯地图 · GCJ-02 · 城区主干道禁摩路段 · 线状（二轮电动摩托除外）</div>
 <div class="fatal" id="fatal"><div><strong>地图未能加载</strong><br>请检查网络后刷新。图层操作与坐标数据仍可正常使用。</div></div>
 <script>
-const RING_DATA = {"segments":[],"ring":[[42.902692,125.222349],[42.916063,125.221179],[42.929028,125.217705],[42.941192,125.212033],[42.952187,125.204334],[42.961677,125.194844],[42.969376,125.183849],[42.975048,125.171685],[42.978522,125.15872],[42.979692,125.145349],[42.978522,125.131978],[42.975048,125.119013],[42.969376,125.106849],[42.961677,125.095854],[42.952187,125.086364],[42.941192,125.078665],[42.929028,125.072993],[42.916063,125.069519],[42.902692,125.068349],[42.889321,125.069519],[42.876356,125.072993],[42.864192,125.078665],[42.853197,125.086364],[42.843707,125.095854],[42.836008,125.106849],[42.830336,125.119013],[42.826862,125.131978],[42.825692,125.145349],[42.826862,125.15872],[42.830336,125.171685],[42.836008,125.183849],[42.843707,125.194844],[42.853197,125.204334],[42.864192,125.212033],[42.876356,125.217705],[42.889321,125.221179]],"meta":{"points":36,"area_km2":0,"mode":"schematic","matched":0,"total":0}};
+const RING_DATA = {"ring":[],"segments":[{"name":"人民大街禁摩（辽河大路—泰安大路段/大什街商圈，全天）","path":[[42.895537,125.145204],[42.895689,125.145262],[42.897423,125.145592],[42.899572,125.146169],[42.900234,125.146305],[42.903239,125.147046],[42.907053,125.147883],[42.907528,125.147995],[42.907864,125.148121],[42.908171,125.148279],[42.90849,125.148576],[42.908969,125.149184],[42.909612,125.150291],[42.909901,125.150701],[42.910212,125.150998],[42.911395,125.15172],[42.912178,125.152108]],"length_km":1.97},{"name":"西宁大路禁摩（康宁大街—长寿街段/大什街商圈，全天）","path":[[42.900812,125.151327],[42.901113,125.151369],[42.901325,125.151356],[42.901495,125.151295],[42.902417,125.150814],[42.902562,125.150665],[42.902721,125.150395],[42.902777,125.15024],[42.902952,125.149139],[42.903239,125.147046],[42.903516,125.144767],[42.903721,125.143355]],"length_km":0.82}],"meta":{"mode":"line","method":"官方通告路段，OSM 真实路网，WGS-84 转 GCJ-02；路段不强行闭环","areas":[],"area_km2":0,"points":29,"segments":2,"length_km":2.8}};
 const BAN_PATH = RING_DATA.ring;
 const BAN_RINGS = (RING_DATA.rings && RING_DATA.rings.length) ? RING_DATA.rings : [BAN_PATH];
 const ROAD_SEGMENTS = RING_DATA.segments || [];
 const LANDMARKS = [];
 const CENTER = [42.90269, 125.14535];
-const ZOOM = 11;
-const SCHEMATIC = true;
+const ZOOM = 12;
+const SCHEMATIC = false;
 const HAS_BAN = true;
-const STATUS_TEXT = "示意版 · 路网数据源恢复后将替换为真实边界 · 供参考，非权威边界";
+const STATUS_TEXT = "城区主干道禁摩路段 · 线状（二轮电动摩托除外） · 供参考，非权威边界";
 let map, polygonLayer, roadLayer, roadLabelLayer, labelLayer, clickLayer, bounds, bound=false, activeRing=BAN_PATH.map(p=>[p[0],p[1]]);
 
 function setStatus(t,w){const e=document.getElementById('status');if(!e)return;e.textContent=t;e.className=w?'status warn':'status';}

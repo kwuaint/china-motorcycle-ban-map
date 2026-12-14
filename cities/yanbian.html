@@ -56,21 +56,21 @@ body.lineonly .legend .swatch{background:transparent;border:0;border-top:3px sol
 </style>
 <script src="https://map.qq.com/api/gljs?v=1.exp&key=OB4BZ-D4W3U-B7VVO-4PJWW-6TKDJ-WPB77"></script>
 </head>
-<body class="schematic">
+<body class="">
 <div id="map"></div>
-<div class="wm">示意范围 · 非真实边界</div>
+
 <aside class="panel">
   <div class="eyebrow">腾讯地图 · 政策区域叠加</div>
   <h1>延边禁摩区域</h1>
   <div class="badges">
-    <span class="badge hot">中心城区禁摩</span>
-    <span class="badge">【待核实】延边摩托车禁限行政策（第三方汇总）</span>
+    <span class="badge hot">光明街禁摩</span>
+    <span class="badge">延吉市人民政府关于光明街摩托车禁行的通告</span>
     <span class="badge">GCJ-02</span>
-    <span class="badge">示意图 · 待核实</span>
+    <span class="badge">线状禁摩路段 · 不闭合</span>
   </div>
   <div class="legend">
     <div class="swatch"></div>
-    <p>紫红色圆圈为该城市的示意范围（非真实禁摩边界）。C等级：路段/时段限行：核心路段或特定时段限行，其余道路一般可通行。来源为第三方汇总手册（截至2026年2月），非官方逐城核实，<span class="sub">例外情形以官方通告为准。</span></p>
+    <p>橙色线为延吉市光明街全路段（友谊路—爱丹路口）：延吉市政府通告将光明街列为摩托车禁行路段，交警在光明街与友谊路、爱丹路等路口设置禁行标志，严禁摩托车驶入，违者罚款200元、驾驶证记3分。<span class="sub">依据延吉市人民政府通告及延吉市交警大队公告（2018年起分时段限行8:00—16:00，2019年7月起强化为全路段禁行）。光明街为延吉市示范街路。</span></p>
   </div>
   <div class="controls">
     <h2>图层与操作</h2>
@@ -88,36 +88,37 @@ body.lineonly .legend .swatch{background:transparent;border:0;border-top:3px sol
   <div class="status" id="status">正在加载边界几何…</div>
   <div class="probe">
     <h2>点击地图测一测</h2>
-    <p>点击任意位置，判断该点是否落在合围范围内。</p>
+    <p>本页仅绘制禁摩路段，不做面状范围判定。</p>
     <div class="result" id="result">尚未选点 · 点击地图后显示结果</div>
   </div>
   <div class="roads">
     <h2>通告中的边界道路 / 区域</h2>
-    <p>路段/时段限行：核心路段或特定时段限行，其余道路一般可通行。来源为第三方汇总手册（截至2026年2月），非官方逐城核实，具体禁行范围、时段、车型与例外情形以当地公安机关交通管理部门最新通告和现场标志为准。</p>
+    <p>延吉市光明街（示范街路）全路段禁摩托车通行。2018年起分时段限行（8:00—16:00），2019年7月起按市政府通告强化为全路段禁行，交警在光明街与友谊路、爱丹路等路口设置禁行标志，违者罚款200元、驾驶证记3分。</p>
   </div>
   <div class="warning">
     <h2>精度与免责</h2>
-    <p>【待核实】本城政策信息来源为第三方汇总手册（截至2026年2月），非官方逐城核实。图中圆圈仅为城市位置的示意，不代表真实禁摩范围、边界或方向。具体是否禁摩、禁行区域、时段、车型与例外情形，请以当地公安机关交通管理部门最新通告和现场禁令标志为准。本页不具法定效力，不构成通行建议。</p>
+    <p>路段按官方通告道路名从 OpenStreetMap 真实路网抓取（OSM 中名为「光明街 광명거리」），未逐路口裁切到通告端点，不强行闭合。不具法定效力，以现场标志和警方最新通告为准。</p>
   </div>
   <div class="sources">
     <h2>资料来源</h2>
-    
-    <span style="display:block;font-size:11px;color:#92400e;margin-top:5px">边界几何：暂缺（示意范围由城市中心点生成，非路网数据）</span>
+    <a href="https://yanjinews.com/html/news/chinanews/2019/0703/129684.html" rel="noopener" target="_blank">延吉市人民政府关于光明街摩托车禁行的通告</a>
+    <a href="延吉新闻网/延边交通文艺广播：延吉光明街摩托车禁行通告（2018、2019）" rel="noopener" target="_blank">补充来源</a>
+    <a href="https://www.openstreetmap.org/copyright" rel="noopener" target="_blank">路段几何：OpenStreetMap 贡献者（ODbL，经 GCJ-02 转换）</a>
   </div>
 </aside>
-<div class="credit">底图：腾讯地图 · GCJ-02 · 示意版 · 路网数据源恢复后将替换为真实边界</div>
+<div class="credit">底图：腾讯地图 · GCJ-02 · 延吉光明街摩托车禁行 · 线状路段</div>
 <div class="fatal" id="fatal"><div><strong>地图未能加载</strong><br>请检查网络后刷新。图层操作与坐标数据仍可正常使用。</div></div>
 <script>
-const RING_DATA = {"segments":[],"ring":[[42.904823,129.590228],[42.918194,129.589058],[42.931159,129.585584],[42.943323,129.579912],[42.954318,129.572213],[42.963808,129.562723],[42.971507,129.551728],[42.977179,129.539564],[42.980653,129.526599],[42.981823,129.513228],[42.980653,129.499857],[42.977179,129.486892],[42.971507,129.474728],[42.963808,129.463733],[42.954318,129.454243],[42.943323,129.446544],[42.931159,129.440872],[42.918194,129.437398],[42.904823,129.436228],[42.891452,129.437398],[42.878487,129.440872],[42.866323,129.446544],[42.855328,129.454243],[42.845838,129.463733],[42.838139,129.474728],[42.832467,129.486892],[42.828993,129.499857],[42.827823,129.513228],[42.828993,129.526599],[42.832467,129.539564],[42.838139,129.551728],[42.845838,129.562723],[42.855328,129.572213],[42.866323,129.579912],[42.878487,129.585584],[42.891452,129.589058]],"meta":{"points":36,"area_km2":0,"mode":"schematic","matched":0,"total":0}};
+const RING_DATA = {"ring":[],"segments":[{"name":"光明街禁摩（全路段，友谊路—爱丹路）","path":[[42.901715,129.512302],[42.901566,129.512221],[42.901397,129.512081],[42.901715,129.512302],[42.902002,129.512397],[42.902305,129.512458],[42.902622,129.512449],[42.905581,129.512197],[42.906736,129.512044],[42.907783,129.511939],[42.907873,129.511891],[42.908496,129.511836],[42.909741,129.511677],[42.911754,129.511481],[42.911909,129.511407],[42.911741,129.511382],[42.90975,129.511575],[42.90778,129.511805]],"length_km":1.67}],"meta":{"mode":"line","method":"官方通告路段，OSM 真实路网，WGS-84 转 GCJ-02；路段不强行闭环","areas":[],"area_km2":0,"points":18,"segments":1,"length_km":1.7}};
 const BAN_PATH = RING_DATA.ring;
 const BAN_RINGS = (RING_DATA.rings && RING_DATA.rings.length) ? RING_DATA.rings : [BAN_PATH];
 const ROAD_SEGMENTS = RING_DATA.segments || [];
 const LANDMARKS = [];
 const CENTER = [42.90482, 129.51323];
-const ZOOM = 11;
-const SCHEMATIC = true;
+const ZOOM = 12;
+const SCHEMATIC = false;
 const HAS_BAN = true;
-const STATUS_TEXT = "示意版 · 路网数据源恢复后将替换为真实边界 · 供参考，非权威边界";
+const STATUS_TEXT = "延吉光明街摩托车禁行 · 线状路段 · 供参考，非权威边界";
 let map, polygonLayer, roadLayer, roadLabelLayer, labelLayer, clickLayer, bounds, bound=false, activeRing=BAN_PATH.map(p=>[p[0],p[1]]);
 
 function setStatus(t,w){const e=document.getElementById('status');if(!e)return;e.textContent=t;e.className=w?'status warn':'status';}
