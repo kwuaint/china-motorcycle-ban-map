@@ -14,11 +14,11 @@ provincial-level administrative region (31 regions covered). Each city is a stan
 | Item | Status |
 | --- | --- |
 | Notices, regulations, road lists, official source links | Verified city by city |
-| Real, geometry-derived boundary polygons | **45 cities** (see table below) |
+| Real, geometry-derived boundary polygons | **46 cities** (see table below) |
 | Schematic polygons (real-boundary cities) | **0 cities** — no remaining schematic among verified cities |
-|示意·待核实（第三方汇总，未逐城核实）| **222 cities** — city-location circles only, NOT real boundaries; see 示意版·待核实 label |
+|示意·待核实（第三方汇总，未逐城核实）| **210 cities** — city-location circles only, NOT real boundaries; see 示意版·待核实 label |
 | 22 cities with linear restrictions only | Notice pages with **drawn ban road segments**, no polygon and no point-in-area test |
-| 18 cities with no drawable restriction | Notice-only pages, **no polygon and no point-in-area test** |
+| 29 cities with no drawable restriction | Notice-only pages, **no polygon and no point-in-area test** |
 
 Cities whose boundary is now traced on the real OpenStreetMap road network:
 
@@ -33,6 +33,7 @@ Cities whose boundary is now traced on the real OpenStreetMap road network:
 | 山西省 | Datong | `cities/datong.html` | 2.9 km² | Old-city wall enclosure (the four gate inner streets 武定街/清远门内街/和阳门内街/永泰门内街), for the 24h ban on three-wheel motorcycles inside the walled city |
 | 辽宁省 | Shenyang | `cities/shenyang.html` | 453 km² | G1501 outer ring taken from its OSM route relation, one carriageway traced |
 | 辽宁省 | Dalian | `cities/dalian.html` | 559 km² | Union of Zhongshan, Xigang, Shahekou and Ganjingzi districts, clipped to land by the coastline; applies to non-local plates |
+| 辽宁省 | Jinzhou | `cities/jinzhou.html` | 47 km² | Main-city ban zone for two-/three-wheel motorcycles, enclosed by 松坡路 / 南广路+锦南路 / 凌西大街 / 百股大桥+中环东路 (~48 km² per official notice) |
 | 吉林省 | Changchun | `cities/changchun.html` | 18 km² | Six-road enclosure (Anda–Liaoning–Changbai–Yatai–Ziyou–Gongnong) traced road by road; the city is not banned city-wide |
 | 黑龙江省 | Harbin | `cities/haerbin.html` | 240 km² | 3rd Ring Road enclosure incl. Yangmingtan Bridge and Binbei Bridge crossing the Songhua River; applies to local (黑A) plates |
 | 江苏省 | Changzhou | `cities/changzhou.html` | 85 km² | Flood-fill enclosure, boundary snapped to the ring roads |
@@ -106,6 +107,15 @@ Several cities need a note on representation:
   drawable ring roads are shown, but 北兴路 lacks an OSM match so the ring is not closed. **Wuhai,
   Chifeng, Bayannur, Ulanqab and Hinggan League** have no permanent motorcycle ban (they only run
   plate/helmet/street-racing enforcement, or ban unlicensed e-tricycles), so they stay notice-only.
+- **Liaoning (12 cities verified from official sources; Shenyang and Dalian were already done)**:
+  **Jinzhou** has a closed main-city ban polygon (~48 km²) for two-/three-wheel motorcycles, enclosed
+  by 松坡路 / 南广路+锦南路 / 凌西大街 / 百股大桥+中环东路 (2024-06 notice). The other 11 have no
+  permanent city-wide two-wheel motorcycle ban: **Benxi** fully lifted its ban in Feb 2025 (police
+  reply); **Dandong** stopped issuing urban motorcycle plates in 1992 (registration restriction, no
+  drawn ban area); **Anshan, Fushun, Yingkou, Fuxin and Panjin** only ban three-/four-wheelers or
+  unlicensed vehicles; **Liaoyang** limits by emission standard (not motorcycles); **Tieling,
+  Chaoyang and Huludao** only run helmet/street-racing enforcement, festival-time controls or
+  pedestrian-street bans. All stay notice-only.
 - **Tangshan** (`cities/tangshan.html`, 说明页) restricts motorcycles only on three trunk roads at set
   times: 建设路 (大庆道—南湖大道) and 北新道 (站前路—龙泽路) 07:00–19:00, and 新华道 (站前路—龙泽路)
   07:00–21:00; all other roads allow legal motorcycles. Source: Tangshan municipal government notice
