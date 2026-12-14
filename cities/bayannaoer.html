@@ -56,21 +56,21 @@ body.lineonly .legend .swatch{background:transparent;border:0;border-top:3px sol
 </style>
 <script src="https://map.qq.com/api/gljs?v=1.exp&key=OB4BZ-D4W3U-B7VVO-4PJWW-6TKDJ-WPB77"></script>
 </head>
-<body class="schematic">
+<body class="noban">
 <div id="map"></div>
-<div class="wm">示意范围 · 非真实边界</div>
+
 <aside class="panel">
   <div class="eyebrow">腾讯地图 · 政策区域叠加</div>
   <h1>巴彦淖尔禁摩区域</h1>
   <div class="badges">
-    <span class="badge hot">中心城区禁摩</span>
-    <span class="badge">【待核实】巴彦淖尔摩托车禁限行政策（第三方汇总）</span>
+    <span class="badge hot">无常态禁摩规定</span>
+    <span class="badge">巴彦淖尔市（临河）摩托车通行管理政策核实说明（仅飙车炸街等违法整治，无常态禁摩）</span>
     <span class="badge">GCJ-02</span>
-    <span class="badge">示意图 · 待核实</span>
+    <span class="badge">说明页 · 不绘制范围</span>
   </div>
   <div class="legend">
     <div class="swatch"></div>
-    <p>紫红色圆圈为该城市的示意范围（非真实禁摩边界）。C等级：路段/时段限行：核心路段或特定时段限行，其余道路一般可通行。来源为第三方汇总手册（截至2026年2月），非官方逐城核实，<span class="sub">例外情形以官方通告为准。</span></p>
+    <p>本页不绘制禁摩范围：经核实该市无常态摩托车禁行区域。巴彦淖尔（临河）对摩托车主要开展飙车炸街、不戴头盔等违法专项整治，无常态禁摩区域。 对无牌无证、非法改装、飙车炸街等违法行为的专项整治不等于全域禁摩。<span class="sub">依据各市公安机关交管部门公开通告／答复核实；合法摩托车仍需遵守道路通行、牌证、头盔及噪声管理规定。</span></p>
   </div>
   <div class="controls">
     <h2>图层与操作</h2>
@@ -88,36 +88,36 @@ body.lineonly .legend .swatch{background:transparent;border:0;border-top:3px sol
   <div class="status" id="status">正在加载边界几何…</div>
   <div class="probe">
     <h2>点击地图测一测</h2>
-    <p>点击任意位置，判断该点是否落在合围范围内。</p>
+    <p>本页不绘制禁摩范围，无需测点。</p>
     <div class="result" id="result">尚未选点 · 点击地图后显示结果</div>
   </div>
   <div class="roads">
     <h2>通告中的边界道路 / 区域</h2>
-    <p>路段/时段限行：核心路段或特定时段限行，其余道路一般可通行。来源为第三方汇总手册（截至2026年2月），非官方逐城核实，具体禁行范围、时段、车型与例外情形以当地公安机关交通管理部门最新通告和现场标志为准。</p>
+    <p>巴彦淖尔（临河）对摩托车主要开展飙车炸街、不戴头盔等违法专项整治，无常态禁摩区域。</p>
   </div>
   <div class="warning">
     <h2>精度与免责</h2>
-    <p>【待核实】本城政策信息来源为第三方汇总手册（截至2026年2月），非官方逐城核实。图中圆圈仅为城市位置的示意，不代表真实禁摩范围、边界或方向。具体是否禁摩、禁行区域、时段、车型与例外情形，请以当地公安机关交通管理部门最新通告和现场禁令标志为准。本页不具法定效力，不构成通行建议。</p>
+    <p>不具法定效力，以现场标志和当地公安机关交通管理部门最新通告为准。</p>
   </div>
   <div class="sources">
     <h2>资料来源</h2>
-    
-    <span style="display:block;font-size:11px;color:#92400e;margin-top:5px">边界几何：暂缺（示意范围由城市中心点生成，非路网数据）</span>
+    <a href="https://news.qq.com/rain/a/20260403A06SKO00" rel="noopener" target="_blank">巴彦淖尔市（临河）摩托车通行管理政策核实说明（仅飙车炸街等违法整治，无常态禁摩）</a>
+    <span style="display:block;font-size:11px;color:#0f766e;margin-top:5px">边界几何：本页不绘制禁摩范围（该市无禁摩合围区）</span>
   </div>
 </aside>
-<div class="credit">底图：腾讯地图 · GCJ-02 · 示意版 · 路网数据源恢复后将替换为真实边界</div>
+<div class="credit">底图：腾讯地图 · GCJ-02 · 无常态禁摩规定 · 说明页</div>
 <div class="fatal" id="fatal"><div><strong>地图未能加载</strong><br>请检查网络后刷新。图层操作与坐标数据仍可正常使用。</div></div>
 <script>
-const RING_DATA = {"segments":[],"ring":[[40.757402,107.493959],[40.770773,107.492789],[40.783738,107.489315],[40.795902,107.483643],[40.806897,107.475944],[40.816387,107.466454],[40.824086,107.455459],[40.829758,107.443295],[40.833232,107.43033],[40.834402,107.416959],[40.833232,107.403588],[40.829758,107.390623],[40.824086,107.378459],[40.816387,107.367464],[40.806897,107.357974],[40.795902,107.350275],[40.783738,107.344603],[40.770773,107.341129],[40.757402,107.339959],[40.744031,107.341129],[40.731066,107.344603],[40.718902,107.350275],[40.707907,107.357974],[40.698417,107.367464],[40.690718,107.378459],[40.685046,107.390623],[40.681572,107.403588],[40.680402,107.416959],[40.681572,107.43033],[40.685046,107.443295],[40.690718,107.455459],[40.698417,107.466454],[40.707907,107.475944],[40.718902,107.483643],[40.731066,107.489315],[40.744031,107.492789]],"meta":{"points":36,"area_km2":0,"mode":"schematic","matched":0,"total":0}};
+const RING_DATA = {"ring":[],"segments":[],"meta":{"mode":"none"}};
 const BAN_PATH = RING_DATA.ring;
 const BAN_RINGS = (RING_DATA.rings && RING_DATA.rings.length) ? RING_DATA.rings : [BAN_PATH];
 const ROAD_SEGMENTS = RING_DATA.segments || [];
 const LANDMARKS = [];
 const CENTER = [40.7574, 107.41696];
 const ZOOM = 11;
-const SCHEMATIC = true;
-const HAS_BAN = true;
-const STATUS_TEXT = "示意版 · 路网数据源恢复后将替换为真实边界 · 供参考，非权威边界";
+const SCHEMATIC = false;
+const HAS_BAN = false;
+const STATUS_TEXT = "无常态禁摩规定 · 说明页 · 供参考，非权威边界";
 let map, polygonLayer, roadLayer, roadLabelLayer, labelLayer, clickLayer, bounds, bound=false, activeRing=BAN_PATH.map(p=>[p[0],p[1]]);
 
 function setStatus(t,w){const e=document.getElementById('status');if(!e)return;e.textContent=t;e.className=w?'status warn':'status';}

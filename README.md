@@ -16,9 +16,9 @@ provincial-level administrative region (31 regions covered). Each city is a stan
 | Notices, regulations, road lists, official source links | Verified city by city |
 | Real, geometry-derived boundary polygons | **45 cities** (see table below) |
 | Schematic polygons (real-boundary cities) | **0 cities** — no remaining schematic among verified cities |
-|示意·待核实（第三方汇总，未逐城核实）| **230 cities** — city-location circles only, NOT real boundaries; see 示意版·待核实 label |
-| 19 cities with linear restrictions only | Notice pages with **drawn ban road segments**, no polygon and no point-in-area test |
-| 13 cities with no drawable restriction | Notice-only pages, **no polygon and no point-in-area test** |
+|示意·待核实（第三方汇总，未逐城核实）| **222 cities** — city-location circles only, NOT real boundaries; see 示意版·待核实 label |
+| 22 cities with linear restrictions only | Notice pages with **drawn ban road segments**, no polygon and no point-in-area test |
+| 18 cities with no drawable restriction | Notice-only pages, **no polygon and no point-in-area test** |
 
 Cities whose boundary is now traced on the real OpenStreetMap road network:
 
@@ -95,6 +95,17 @@ Several cities need a note on representation:
   Jinzhong, Linfen and Lvliang** have no permanent city-wide motorcycle ban (Changzhi's 2022 Binhu Ave
   ban was a temporary measure that has expired; Jincheng exempts two-/three-wheelers from plate-based
   limits; the others rely on temporary controls or violation enforcement only), so they stay notice-only.
+- **Inner Mongolia (8 cities verified from official sources; Hohhot was already verified as de-banned)**: 
+  **Baotou, Hulunbuir and Tongliao** have drawable line restrictions from real OSM roads, shown as
+  non-closed magenta line segments. **Baotou** restricts motorcycles 24h on the Fuxing Street
+  expressway mainline (民族东路—210国道段, the former 110 national highway city section) — its earlier
+  multi-road ban notice was repealed in May 2025, leaving the expressway as the only standing ban.
+  **Hulunbuir** bans motorcycles and e-bikes 24h on two Hailar riverside road segments (滨河东路
+  呼伦桥—安达大桥 and 滨河西路 新港二路—海拉尔桥). **Tongliao** restricts motorcycles ≥250cc to
+  22:00–06:00 inside the development-zone ring (北兴路—北绕城线—创业大道—霍林河大街—柳荫路); the four
+  drawable ring roads are shown, but 北兴路 lacks an OSM match so the ring is not closed. **Wuhai,
+  Chifeng, Bayannur, Ulanqab and Hinggan League** have no permanent motorcycle ban (they only run
+  plate/helmet/street-racing enforcement, or ban unlicensed e-tricycles), so they stay notice-only.
 - **Tangshan** (`cities/tangshan.html`, 说明页) restricts motorcycles only on three trunk roads at set
   times: 建设路 (大庆道—南湖大道) and 北新道 (站前路—龙泽路) 07:00–19:00, and 新华道 (站前路—龙泽路)
   07:00–21:00; all other roads allow legal motorcycles. Source: Tangshan municipal government notice
