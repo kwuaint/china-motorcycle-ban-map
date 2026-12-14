@@ -14,10 +14,10 @@ provincial-level administrative region (31 regions covered). Each city is a stan
 | Item | Status |
 | --- | --- |
 | Notices, regulations, road lists, official source links | Verified city by city |
-| Real, geometry-derived boundary polygons | **46 cities** (see table below) |
+| Real, geometry-derived boundary polygons | **47 cities** (see table below) |
 | Schematic polygons (real-boundary cities) | **0 cities** — no remaining schematic among verified cities |
 |示意·待核实（第三方汇总，未逐城核实）| **160 cities** — city-location circles only, NOT real boundaries; see 示意版·待核实 label |
-| 35 cities with linear restrictions only | Notice pages with **drawn ban road segments**, no polygon and no point-in-area test |
+| 34 cities with linear restrictions only | Notice pages with **drawn ban road segments**, no polygon and no point-in-area test |
 | 66 cities with no drawable restriction | Notice-only pages, **no polygon and no point-in-area test** |
 
 Cities whose boundary is now traced on the real OpenStreetMap road network:
@@ -49,6 +49,7 @@ Cities whose boundary is now traced on the real OpenStreetMap road network:
 | 浙江省 | Jiaxing | `cities/jiaxing.html` | 101 km² | 3rd Ring Road enclosure; south/east/north-west sides from OSM roads, the two gaps closed along the real road network |
 | 浙江省 | Shaoxing | `cities/shaoxing.html` | 7.4 km² | Old town inside the ring road / moat (环城河); four named ring roads stitched, north-east gap filled along the real network |
 | 安徽省 | Hefei | `cities/hefei.html` | 19.4 km² | 1st Ring Road enclosure (2014 notice, 24h ban); south/west sides from named OSM roads, north/east sides filled along the ring's real-network alignment |
+| 安徽省 | Bozhou | `cities/bozhou.html` | 2.0 km² | Enclosure of 紫苑路/药都路/希夷大道/汤王大道 traced from OSM, 20:00–08:00 night ban (1-class acoustic zone) |
 | 福建省 | Fuzhou | `cities/fuzhou.html` | 46 km² | 2nd Ring Road enclosure (2013 notice, incl. main and service roads); four named sides (南二环/北二环/西二环/连江路 east side), corner gaps filled along the real network |
 | 福建省 | Xiamen | `cities/xiamen.html` | 255 km² | Siming + Huli districts (Xiamen Island), administrative borders union; island-wide ban under the special-zone traffic regulation |
 | 福建省 | Quanzhou | `cities/quanzhou.html` | 16 km² | Central-city enclosure (Pingshan/ Jiangbinbei / Chengxi roads), boundary roads excluded |
@@ -138,19 +139,20 @@ Several cities need a note on representation:
   Hegang, Yichun, Qitaihe, Heihe and Suihua** only run enforcement/"strict road" measures or ban
   three-wheelers — no standing two-wheel ban. All stay notice-only.
 - **Jiangsu, Zhejiang, Anhui and Fujian (31 cities verified from official sources)**:
-  Drawable restrictions (line segments / four-boundary approach roads from OSM): **Huaian** (old-city
-  plate-managed enclosure), **Yancheng** (traffic-management core zone ban on all motorcycles),
-  **Huzhou** (three enclosed no-motorcycle blocks in the center city, 2018 notice), **Zhoushan**
-  (海天大道 etc. motorcycle ban + fuel-moto limits), **Bengbu** (seven roads 21:00–06:00 fuel-moto
-  limit), **Chuzhou** (five roads 22:00–06:00 ban on ≥300cc motorcycles, effective Nov 2026),
-  **Bozhou** (紫苑路/药都路/希夷大道/汤王大道 enclosure 20:00–08:00 night ban) and **Zhangzhou**
-  (center-city 24h ban: 九龙大道 west, 江滨路 north, 西洋坪路 east, 漳华路 south; plate issuance
-  frozen in 芗城/龙文). The other 31 cities have no standing two-wheel motorcycle ban: several police
-  departments explicitly confirmed this (Ma'anshan "no ban policy", Huangshan "no ban zone", Fuyang
-  "no ban measure", Daqing "not restricted"), while others only ban three-wheelers/non-standard
-  vehicles, restrict on flyovers/tunnels/expressways, or run helmet/noise enforcement. Third-party
-  aggregator ratings for this region were frequently wrong and were not relied upon. All stay
-  notice-only.
+  Drawable restrictions: **Bozhou** is drawn as a **closed 2.0 km² polygon** (紫苑路/药都路/希夷大道/汤王大道
+  enclosure, 20:00–08:00 night ban, point-in-area test passes); the rest are line segments / four-boundary
+  approach roads from OSM: **Huaian** (2003 plate-managed old-city enclosure — north 长江路, east 翔宇大道,
+  south 里运河/canal bank, west 西安路), **Yancheng** (traffic-management core zone ban on all motorcycles —
+  north 新洋港, east 通榆河 river, south 盐渎路, west 西环路), **Huzhou** (three enclosed no-motorcycle
+  blocks in the center city, 2018 notice), **Zhoushan** (海天大道 etc. motorcycle ban + fuel-moto limits),
+  **Bengbu** (seven roads 21:00–06:00 fuel-moto limit), **Chuzhou** (five roads 22:00–06:00 ban on ≥300cc
+  motorcycles, effective Nov 2026) and **Zhangzhou** (center-city 24h ban: 九龙大道 west, 江滨路 north,
+  西洋坪路 east, 漳华路 south; plate issuance frozen in 芗城/龙文). The other 23 cities have no standing
+  two-wheel motorcycle ban: several police departments explicitly confirmed this (Ma'anshan "no ban policy",
+  Huangshan "no ban zone", Fuyang "no ban measure", Daqing "not restricted"), while others only ban
+  three-wheelers/non-standard vehicles, restrict on flyovers/tunnels/expressways, or run helmet/noise
+  enforcement. Third-party aggregator ratings for this region were frequently wrong and were not relied
+  upon. All stay notice-only.
 - **Tangshan** (`cities/tangshan.html`, 说明页) restricts motorcycles only on three trunk roads at set
   times: 建设路 (大庆道—南湖大道) and 北新道 (站前路—龙泽路) 07:00–19:00, and 新华道 (站前路—龙泽路)
   07:00–21:00; all other roads allow legal motorcycles. Source: Tangshan municipal government notice
