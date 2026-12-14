@@ -56,21 +56,21 @@ body.lineonly .legend .swatch{background:transparent;border:0;border-top:3px sol
 </style>
 <script src="https://map.qq.com/api/gljs?v=1.exp&key=OB4BZ-D4W3U-B7VVO-4PJWW-6TKDJ-WPB77"></script>
 </head>
-<body class="schematic">
+<body class="noban">
 <div id="map"></div>
-<div class="wm">示意范围 · 非真实边界</div>
+
 <aside class="panel">
   <div class="eyebrow">腾讯地图 · 政策区域叠加</div>
   <h1>鸡西禁摩区域</h1>
   <div class="badges">
-    <span class="badge hot">中心城区禁摩</span>
-    <span class="badge">【待核实】鸡西摩托车禁限行政策（第三方汇总）</span>
+    <span class="badge hot">无常态禁摩规定</span>
+    <span class="badge">鸡西市道路限行及违法整治</span>
     <span class="badge">GCJ-02</span>
-    <span class="badge">示意图 · 待核实</span>
+    <span class="badge">说明页 · 不绘制范围</span>
   </div>
   <div class="legend">
     <div class="swatch"></div>
-    <p>紫红色圆圈为该城市的示意范围（非真实禁摩边界）。C等级：路段/时段限行：核心路段或特定时段限行，其余道路一般可通行。来源为第三方汇总手册（截至2026年2月），非官方逐城核实，<span class="sub">例外情形以官方通告为准。</span></p>
+    <p>本页不绘制禁摩范围：经核实该市无常态摩托车禁行区域。鸡西官方限行主要是高速（鹤大/建鸡/密兴高速禁摩托）+ 个别单行措施；市区对摩托车开展违法整治，无常态禁摩路段。第三方汇总「鸡冠区核心路段限行」实为高速限行。 对无牌无证、非法改装、飙车炸街等违法行为的专项整治不等于全域禁摩。<span class="sub">依据各市公安机关交管部门公开通告／答复核实；合法摩托车仍需遵守道路通行、牌证、头盔及噪声管理规定。</span></p>
   </div>
   <div class="controls">
     <h2>图层与操作</h2>
@@ -88,36 +88,37 @@ body.lineonly .legend .swatch{background:transparent;border:0;border-top:3px sol
   <div class="status" id="status">正在加载边界几何…</div>
   <div class="probe">
     <h2>点击地图测一测</h2>
-    <p>点击任意位置，判断该点是否落在合围范围内。</p>
+    <p>本页不绘制禁摩范围，无需测点。</p>
     <div class="result" id="result">尚未选点 · 点击地图后显示结果</div>
   </div>
   <div class="roads">
     <h2>通告中的边界道路 / 区域</h2>
-    <p>路段/时段限行：核心路段或特定时段限行，其余道路一般可通行。来源为第三方汇总手册（截至2026年2月），非官方逐城核实，具体禁行范围、时段、车型与例外情形以当地公安机关交通管理部门最新通告和现场标志为准。</p>
+    <p>鸡西官方限行主要为高速（鹤大、建鸡、密兴高速限摩托）及个别单行措施；市区对摩托车开展违法整治，无常态禁摩路段。第三方汇总「鸡冠区核心路段限行」实为高速限行。</p>
   </div>
   <div class="warning">
     <h2>精度与免责</h2>
-    <p>【待核实】本城政策信息来源为第三方汇总手册（截至2026年2月），非官方逐城核实。图中圆圈仅为城市位置的示意，不代表真实禁摩范围、边界或方向。具体是否禁摩、禁行区域、时段、车型与例外情形，请以当地公安机关交通管理部门最新通告和现场禁令标志为准。本页不具法定效力，不构成通行建议。</p>
+    <p>不具法定效力，以现场标志和当地公安机关交通管理部门最新通告为准。</p>
   </div>
   <div class="sources">
     <h2>资料来源</h2>
-    
-    <span style="display:block;font-size:11px;color:#92400e;margin-top:5px">边界几何：暂缺（示意范围由城市中心点生成，非路网数据）</span>
+    <a href="https://m.thepaper.cn/baijiahao_20679680" rel="noopener" target="_blank">鸡西市道路限行及违法整治</a>
+    <a href="鸡西市道路限行及违法整治" rel="noopener" target="_blank">补充来源</a>
+    <span style="display:block;font-size:11px;color:#0f766e;margin-top:5px">边界几何：本页不绘制禁摩范围（该市无禁摩合围区）</span>
   </div>
 </aside>
-<div class="credit">底图：腾讯地图 · GCJ-02 · 示意版 · 路网数据源恢复后将替换为真实边界</div>
+<div class="credit">底图：腾讯地图 · GCJ-02 · 无常态禁摩规定 · 说明页</div>
 <div class="fatal" id="fatal"><div><strong>地图未能加载</strong><br>请检查网络后刷新。图层操作与坐标数据仍可正常使用。</div></div>
 <script>
-const RING_DATA = {"segments":[],"ring":[[45.300046,131.052966],[45.313417,131.051796],[45.326382,131.048322],[45.338546,131.04265],[45.349541,131.034951],[45.359031,131.025461],[45.36673,131.014466],[45.372402,131.002302],[45.375876,130.989337],[45.377046,130.975966],[45.375876,130.962595],[45.372402,130.94963],[45.36673,130.937466],[45.359031,130.926471],[45.349541,130.916981],[45.338546,130.909282],[45.326382,130.90361],[45.313417,130.900136],[45.300046,130.898966],[45.286675,130.900136],[45.27371,130.90361],[45.261546,130.909282],[45.250551,130.916981],[45.241061,130.926471],[45.233362,130.937466],[45.22769,130.94963],[45.224216,130.962595],[45.223046,130.975966],[45.224216,130.989337],[45.22769,131.002302],[45.233362,131.014466],[45.241061,131.025461],[45.250551,131.034951],[45.261546,131.04265],[45.27371,131.048322],[45.286675,131.051796]],"meta":{"points":36,"area_km2":0,"mode":"schematic","matched":0,"total":0}};
+const RING_DATA = {"ring":[],"segments":[],"meta":{"mode":"none"}};
 const BAN_PATH = RING_DATA.ring;
 const BAN_RINGS = (RING_DATA.rings && RING_DATA.rings.length) ? RING_DATA.rings : [BAN_PATH];
 const ROAD_SEGMENTS = RING_DATA.segments || [];
 const LANDMARKS = [];
 const CENTER = [45.30005, 130.97597];
 const ZOOM = 11;
-const SCHEMATIC = true;
-const HAS_BAN = true;
-const STATUS_TEXT = "示意版 · 路网数据源恢复后将替换为真实边界 · 供参考，非权威边界";
+const SCHEMATIC = false;
+const HAS_BAN = false;
+const STATUS_TEXT = "无常态禁摩规定 · 说明页 · 供参考，非权威边界";
 let map, polygonLayer, roadLayer, roadLabelLayer, labelLayer, clickLayer, bounds, bound=false, activeRing=BAN_PATH.map(p=>[p[0],p[1]]);
 
 function setStatus(t,w){const e=document.getElementById('status');if(!e)return;e.textContent=t;e.className=w?'status warn':'status';}

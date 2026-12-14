@@ -56,21 +56,21 @@ body.lineonly .legend .swatch{background:transparent;border:0;border-top:3px sol
 </style>
 <script src="https://map.qq.com/api/gljs?v=1.exp&key=OB4BZ-D4W3U-B7VVO-4PJWW-6TKDJ-WPB77"></script>
 </head>
-<body class="schematic">
+<body class="">
 <div id="map"></div>
-<div class="wm">示意范围 · 非真实边界</div>
+
 <aside class="panel">
   <div class="eyebrow">腾讯地图 · 政策区域叠加</div>
   <h1>舟山禁摩区域</h1>
   <div class="badges">
-    <span class="badge hot">中心城区禁摩</span>
-    <span class="badge">【待核实】舟山摩托车禁限行政策（第三方汇总）</span>
+    <span class="badge hot">市区路段摩托禁行/限行</span>
+    <span class="badge">舟山市公安局交警支队关于市区部分道路摩托车禁行和限行管理措施的通告</span>
     <span class="badge">GCJ-02</span>
-    <span class="badge">示意图 · 待核实</span>
+    <span class="badge">线状禁摩路段 · 不闭合</span>
   </div>
   <div class="legend">
     <div class="swatch"></div>
-    <p>紫红色圆圈为该城市的示意范围（非真实禁摩边界）。C等级：路段/时段限行：核心路段或特定时段限行，其余道路一般可通行。来源为第三方汇总手册（截至2026年2月），非官方逐城核实，<span class="sub">例外情形以官方通告为准。</span></p>
+    <p>橙色线为舟山市区摩托车禁行/限行路段：海天大道定海文化路至普陀海印路等路段机动车道禁摩托车通行；滨海大道（浙大路—富丽岛路）、千岛路（新城大道—滨海大道）、港岛路、海宇道等路段全时段限制燃油摩托车通行（允许直行横过）。另本岛及周边岛屿全时段禁正三轮摩托车。<span class="sub">依据舟山市公安局交警支队《关于在市区部分道路实施摩托车禁行和限行管理措施的通告》（2022年）及2017年正三轮摩托车限行通告。</span></p>
   </div>
   <div class="controls">
     <h2>图层与操作</h2>
@@ -88,36 +88,37 @@ body.lineonly .legend .swatch{background:transparent;border:0;border-top:3px sol
   <div class="status" id="status">正在加载边界几何…</div>
   <div class="probe">
     <h2>点击地图测一测</h2>
-    <p>点击任意位置，判断该点是否落在合围范围内。</p>
+    <p>本页仅绘制禁摩路段，不做面状范围判定。</p>
     <div class="result" id="result">尚未选点 · 点击地图后显示结果</div>
   </div>
   <div class="roads">
     <h2>通告中的边界道路 / 区域</h2>
-    <p>路段/时段限行：核心路段或特定时段限行，其余道路一般可通行。来源为第三方汇总手册（截至2026年2月），非官方逐城核实，具体禁行范围、时段、车型与例外情形以当地公安机关交通管理部门最新通告和现场标志为准。</p>
+    <p>舟山市区海天大道定海文化路至普陀海印路等路段机动车道禁摩托车通行；滨海大道（浙大路—富丽岛路）、千岛路（新城大道—滨海大道）、港岛路、海宇道等路段全时段限制燃油摩托车通行（允许直行横过）。另本岛及周边岛屿全时段禁正三轮摩托车。</p>
   </div>
   <div class="warning">
     <h2>精度与免责</h2>
-    <p>【待核实】本城政策信息来源为第三方汇总手册（截至2026年2月），非官方逐城核实。图中圆圈仅为城市位置的示意，不代表真实禁摩范围、边界或方向。具体是否禁摩、禁行区域、时段、车型与例外情形，请以当地公安机关交通管理部门最新通告和现场禁令标志为准。本页不具法定效力，不构成通行建议。</p>
+    <p>路段按官方通告所列道路名从 OSM 真实路网抓取，部分辅道/路段未逐一匹配，不强行闭合。不具法定效力，以现场标志和警方最新通告为准。</p>
   </div>
   <div class="sources">
     <h2>资料来源</h2>
-    
-    <span style="display:block;font-size:11px;color:#92400e;margin-top:5px">边界几何：暂缺（示意范围由城市中心点生成，非路网数据）</span>
+    <a href="https://police.zhoushan.gov.cn/art/2022/11/17/art_1229564494_3735800.html" rel="noopener" target="_blank">舟山市公安局交警支队关于市区部分道路摩托车禁行和限行管理措施的通告</a>
+    <a href="舟山市公安局交警支队关于市区部分道路摩托车禁行和限行管理措施的通告" rel="noopener" target="_blank">补充来源</a>
+    <a href="https://www.openstreetmap.org/copyright" rel="noopener" target="_blank">路段几何：OpenStreetMap 贡献者（ODbL，经 GCJ-02 转换）</a>
   </div>
 </aside>
-<div class="credit">底图：腾讯地图 · GCJ-02 · 示意版 · 路网数据源恢复后将替换为真实边界</div>
+<div class="credit">底图：腾讯地图 · GCJ-02 · 市区路段摩托禁行/限行</div>
 <div class="fatal" id="fatal"><div><strong>地图未能加载</strong><br>请检查网络后刷新。图层操作与坐标数据仍可正常使用。</div></div>
 <script>
-const RING_DATA = {"segments":[],"ring":[[30.016028,122.183863],[30.029399,122.182693],[30.042364,122.179219],[30.054528,122.173547],[30.065523,122.165848],[30.075013,122.156358],[30.082712,122.145363],[30.088384,122.133199],[30.091858,122.120234],[30.093028,122.106863],[30.091858,122.093492],[30.088384,122.080527],[30.082712,122.068363],[30.075013,122.057368],[30.065523,122.047878],[30.054528,122.040179],[30.042364,122.034507],[30.029399,122.031033],[30.016028,122.029863],[30.002657,122.031033],[29.989692,122.034507],[29.977528,122.040179],[29.966533,122.047878],[29.957043,122.057368],[29.949344,122.068363],[29.943672,122.080527],[29.940198,122.093492],[29.939028,122.106863],[29.940198,122.120234],[29.943672,122.133199],[29.949344,122.145363],[29.957043,122.156358],[29.966533,122.165848],[29.977528,122.173547],[29.989692,122.179219],[30.002657,122.182693]],"meta":{"points":36,"area_km2":0,"mode":"schematic","matched":0,"total":0}};
+const RING_DATA = {"ring":[],"segments":[{"name":"海天大道摩托禁行/限行段","path":[[30.019312,122.135942],[30.019443,122.134925],[30.01949,122.134374],[30.019524,122.133389],[30.019538,122.129389],[30.019589,122.126398],[30.019627,122.12586],[30.019312,122.135942],[30.019071,122.136963],[30.018821,122.137888],[30.018488,122.138766],[30.017868,122.140245],[30.017227,122.141371],[30.017128,122.141599],[30.016998,122.141828],[30.016545,122.142438],[30.015557,122.143547],[30.015039,122.144001],[30.013829,122.14481],[30.013022,122.14521],[30.010581,122.146486],[30.008572,122.147612],[30.004833,122.149862],[30.002905,122.150968],[30.001618,122.152005],[30.000888,122.152745],[30.000215,122.153491],[29.999804,122.154009],[29.999398,122.15456]],"length_km":4.9},{"name":"东皋岭隧道禁摩段","path":[[30.038645,122.12311],[30.040255,122.126384],[30.043723,122.133535]],"length_km":1.15}],"meta":{"mode":"line","method":"官方通告路段/四至界路，OSM 真实路网，WGS-84 转 GCJ-02；不强行闭合","areas":[],"area_km2":0,"points":32,"segments":2,"length_km":6.1}};
 const BAN_PATH = RING_DATA.ring;
 const BAN_RINGS = (RING_DATA.rings && RING_DATA.rings.length) ? RING_DATA.rings : [BAN_PATH];
 const ROAD_SEGMENTS = RING_DATA.segments || [];
 const LANDMARKS = [];
 const CENTER = [30.01603, 122.10686];
-const ZOOM = 11;
-const SCHEMATIC = true;
+const ZOOM = 12;
+const SCHEMATIC = false;
 const HAS_BAN = true;
-const STATUS_TEXT = "示意版 · 路网数据源恢复后将替换为真实边界 · 供参考，非权威边界";
+const STATUS_TEXT = "市区路段摩托禁行/限行 · 供参考，非权威边界";
 let map, polygonLayer, roadLayer, roadLabelLayer, labelLayer, clickLayer, bounds, bound=false, activeRing=BAN_PATH.map(p=>[p[0],p[1]]);
 
 function setStatus(t,w){const e=document.getElementById('status');if(!e)return;e.textContent=t;e.className=w?'status warn':'status';}

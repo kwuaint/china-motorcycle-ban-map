@@ -16,9 +16,9 @@ provincial-level administrative region (31 regions covered). Each city is a stan
 | Notices, regulations, road lists, official source links | Verified city by city |
 | Real, geometry-derived boundary polygons | **46 cities** (see table below) |
 | Schematic polygons (real-boundary cities) | **0 cities** — no remaining schematic among verified cities |
-|示意·待核实（第三方汇总，未逐城核实）| **202 cities** — city-location circles only, NOT real boundaries; see 示意版·待核实 label |
-| 24 cities with linear restrictions only | Notice pages with **drawn ban road segments**, no polygon and no point-in-area test |
-| 35 cities with no drawable restriction | Notice-only pages, **no polygon and no point-in-area test** |
+|示意·待核实（第三方汇总，未逐城核实）| **160 cities** — city-location circles only, NOT real boundaries; see 示意版·待核实 label |
+| 35 cities with linear restrictions only | Notice pages with **drawn ban road segments**, no polygon and no point-in-area test |
+| 66 cities with no drawable restriction | Notice-only pages, **no polygon and no point-in-area test** |
 
 Cities whose boundary is now traced on the real OpenStreetMap road network:
 
@@ -129,6 +129,28 @@ Several cities need a note on representation:
   **Baishan** bans fuel/electric three- and four-wheelers (not two-wheelers) in a 浑江区 enclosure
   24h; **Songyuan** bans three-wheel motorcycles and non-standard vehicles city-wide, not compliant
   two-wheel motorcycles. All stay notice-only.
+- **Heilongjiang (11 cities verified from official sources; Harbin was already done)**:
+  **Qiqihar, Jiamusi and Shuangyashan** have drawable line restrictions from real OSM roads: Qiqihar
+  bans motorcycles 06:00–20:00 on 龙华路/卜奎大街/站前大街/青云街/新明大街 etc.; Jiamusi bans two-/
+  three-wheelers 06:00–21:00 on ten named roads (长安路/西林路/光复路 etc.); Shuangyashan bans
+  motorcycles on a section of 新兴大街. **Daqing** police confirmed in Apr 2026 that "motorcycles
+  are not restricted in Daqing" (only three-wheelers are banned on some roads); **Mudanjiang, Jixi,
+  Hegang, Yichun, Qitaihe, Heihe and Suihua** only run enforcement/"strict road" measures or ban
+  three-wheelers — no standing two-wheel ban. All stay notice-only.
+- **Jiangsu, Zhejiang, Anhui and Fujian (31 cities verified from official sources)**:
+  Drawable restrictions (line segments / four-boundary approach roads from OSM): **Huaian** (old-city
+  plate-managed enclosure), **Yancheng** (traffic-management core zone ban on all motorcycles),
+  **Huzhou** (three enclosed no-motorcycle blocks in the center city, 2018 notice), **Zhoushan**
+  (海天大道 etc. motorcycle ban + fuel-moto limits), **Bengbu** (seven roads 21:00–06:00 fuel-moto
+  limit), **Chuzhou** (five roads 22:00–06:00 ban on ≥300cc motorcycles, effective Nov 2026),
+  **Bozhou** (紫苑路/药都路/希夷大道/汤王大道 enclosure 20:00–08:00 night ban) and **Zhangzhou**
+  (center-city 24h ban: 九龙大道 west, 江滨路 north, 西洋坪路 east, 漳华路 south; plate issuance
+  frozen in 芗城/龙文). The other 31 cities have no standing two-wheel motorcycle ban: several police
+  departments explicitly confirmed this (Ma'anshan "no ban policy", Huangshan "no ban zone", Fuyang
+  "no ban measure", Daqing "not restricted"), while others only ban three-wheelers/non-standard
+  vehicles, restrict on flyovers/tunnels/expressways, or run helmet/noise enforcement. Third-party
+  aggregator ratings for this region were frequently wrong and were not relied upon. All stay
+  notice-only.
 - **Tangshan** (`cities/tangshan.html`, 说明页) restricts motorcycles only on three trunk roads at set
   times: 建设路 (大庆道—南湖大道) and 北新道 (站前路—龙泽路) 07:00–19:00, and 新华道 (站前路—龙泽路)
   07:00–21:00; all other roads allow legal motorcycles. Source: Tangshan municipal government notice

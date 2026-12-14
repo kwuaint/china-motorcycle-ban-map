@@ -56,21 +56,21 @@ body.lineonly .legend .swatch{background:transparent;border:0;border-top:3px sol
 </style>
 <script src="https://map.qq.com/api/gljs?v=1.exp&key=OB4BZ-D4W3U-B7VVO-4PJWW-6TKDJ-WPB77"></script>
 </head>
-<body class="schematic">
+<body class="">
 <div id="map"></div>
-<div class="wm">示意范围 · 非真实边界</div>
+
 <aside class="panel">
   <div class="eyebrow">腾讯地图 · 政策区域叠加</div>
   <h1>亳州禁摩区域</h1>
   <div class="badges">
-    <span class="badge hot">中心城区禁摩</span>
-    <span class="badge">【待核实】亳州摩托车禁限行政策（第三方汇总）</span>
+    <span class="badge hot">夜间禁摩区（声环境）</span>
+    <span class="badge">亳州市公安局交警支队关于禁止摩托车在部分道路区域行驶的通告</span>
     <span class="badge">GCJ-02</span>
-    <span class="badge">示意图 · 待核实</span>
+    <span class="badge">线状禁摩路段 · 不闭合</span>
   </div>
   <div class="legend">
     <div class="swatch"></div>
-    <p>紫红色圆圈为该城市的示意范围（非真实禁摩边界）。B等级：核心区禁行：中心城区或核心区全天禁行（部分城市按号牌/通行证管理）。来源为第三方汇总手册（截至2026年2月），非官方逐<span class="sub">例外情形以官方通告为准。</span></p>
+    <p>橙色线为亳州夜间禁摩区界路：紫苑路、药都路、希夷大道、汤王大道形成的合围区及合围区边界道路，每日20:00—次日8:00禁止摩托车通行（1类声环境功能区，为医疗病患者营造安静康复环境；军警消防等特种摩托车除外）。图中画已匹配界路作参考，不闭合。<span class="sub">依据亳州市公安局交警支队《关于禁止摩托车在部分道路区域行驶的通告》（2025-03-18）。</span></p>
   </div>
   <div class="controls">
     <h2>图层与操作</h2>
@@ -88,36 +88,37 @@ body.lineonly .legend .swatch{background:transparent;border:0;border-top:3px sol
   <div class="status" id="status">正在加载边界几何…</div>
   <div class="probe">
     <h2>点击地图测一测</h2>
-    <p>点击任意位置，判断该点是否落在合围范围内。</p>
+    <p>本页仅绘制禁摩路段，不做面状范围判定。</p>
     <div class="result" id="result">尚未选点 · 点击地图后显示结果</div>
   </div>
   <div class="roads">
     <h2>通告中的边界道路 / 区域</h2>
-    <p>核心区禁行：中心城区或核心区全天禁行（部分城市按号牌/通行证管理）。来源为第三方汇总手册（截至2026年2月），非官方逐城核实，具体禁行范围、时段、车型与例外情形以当地公安机关交通管理部门最新通告和现场标志为准。</p>
+    <p>亳州紫苑路、药都路、希夷大道、汤王大道形成的合围区及合围区边界道路，每日20:00—次日8:00禁止摩托车通行（1类声环境功能区夜间禁噪）。</p>
   </div>
   <div class="warning">
     <h2>精度与免责</h2>
-    <p>【待核实】本城政策信息来源为第三方汇总手册（截至2026年2月），非官方逐城核实。图中圆圈仅为城市位置的示意，不代表真实禁摩范围、边界或方向。具体是否禁摩、禁行区域、时段、车型与例外情形，请以当地公安机关交通管理部门最新通告和现场禁令标志为准。本页不具法定效力，不构成通行建议。</p>
+    <p>官方禁区为紫苑路/药都路/希夷大道/汤王大道围合的闭合区，因紫苑路 OSM 未匹配，图中仅画已匹配界路作参考，不强行闭合。不具法定效力，以现场标志和警方最新通告为准。</p>
   </div>
   <div class="sources">
     <h2>资料来源</h2>
-    
-    <span style="display:block;font-size:11px;color:#92400e;margin-top:5px">边界几何：暂缺（示意范围由城市中心点生成，非路网数据）</span>
+    <a href="https://www.bozhou.gov.cn/News/show/679800.html" rel="noopener" target="_blank">亳州市公安局交警支队关于禁止摩托车在部分道路区域行驶的通告</a>
+    <a href="亳州市公安局交警支队关于禁止摩托车在部分道路区域行驶的通告" rel="noopener" target="_blank">补充来源</a>
+    <a href="https://www.openstreetmap.org/copyright" rel="noopener" target="_blank">路段几何：OpenStreetMap 贡献者（ODbL，经 GCJ-02 转换）</a>
   </div>
 </aside>
-<div class="credit">底图：腾讯地图 · GCJ-02 · 示意版 · 路网数据源恢复后将替换为真实边界</div>
+<div class="credit">底图：腾讯地图 · GCJ-02 · 夜间禁摩区（声环境）</div>
 <div class="fatal" id="fatal"><div><strong>地图未能加载</strong><br>请检查网络后刷新。图层操作与坐标数据仍可正常使用。</div></div>
 <script>
-const RING_DATA = {"segments":[],"ring":[[33.869338,115.859939],[33.882709,115.858769],[33.895674,115.855295],[33.907838,115.849623],[33.918833,115.841924],[33.928323,115.832434],[33.936022,115.821439],[33.941694,115.809275],[33.945168,115.79631],[33.946338,115.782939],[33.945168,115.769568],[33.941694,115.756603],[33.936022,115.744439],[33.928323,115.733444],[33.918833,115.723954],[33.907838,115.716255],[33.895674,115.710583],[33.882709,115.707109],[33.869338,115.705939],[33.855967,115.707109],[33.843002,115.710583],[33.830838,115.716255],[33.819843,115.723954],[33.810353,115.733444],[33.802654,115.744439],[33.796982,115.756603],[33.793508,115.769568],[33.792338,115.782939],[33.793508,115.79631],[33.796982,115.809275],[33.802654,115.821439],[33.810353,115.832434],[33.819843,115.841924],[33.830838,115.849623],[33.843002,115.855295],[33.855967,115.858769]],"meta":{"points":36,"area_km2":0,"mode":"schematic","matched":0,"total":0}};
+const RING_DATA = {"ring":[],"segments":[{"name":"亳州夜间禁摩界 药都路（20-8时）","path":[[33.840366,115.823194],[33.840291,115.823234],[33.837434,115.815465],[33.83735,115.815084],[33.837317,115.814628],[33.83743,115.812159],[33.837493,115.811427],[33.838549,115.794862],[33.838734,115.792872],[33.839103,115.787558],[33.839194,115.785302],[33.839612,115.778574],[33.840127,115.770908],[33.840366,115.823194],[33.837511,115.815452],[33.837433,115.815048],[33.8374,115.814618],[33.837526,115.812309],[33.83866,115.794881],[33.838819,115.792876],[33.839203,115.78745],[33.839282,115.785263],[33.839702,115.77873],[33.839695,115.778584],[33.840253,115.770753]],"length_km":14.72},{"name":"亳州夜间禁摩界 希夷大道（20-8时）","path":[[33.830567,115.778642],[33.835145,115.778673],[33.837213,115.778762],[33.837999,115.778777],[33.839611,115.778713],[33.839702,115.77873],[33.842336,115.778783],[33.842734,115.778771],[33.844304,115.778661]],"length_km":1.52},{"name":"亳州夜间禁摩界 汤王大道（20-8时）","path":[[33.830849,115.765617],[33.832503,115.765666],[33.838997,115.765749],[33.840459,115.765827]],"length_km":1.06}],"meta":{"mode":"line","method":"官方通告路段/四至界路，OSM 真实路网，WGS-84 转 GCJ-02；不强行闭合","areas":[],"area_km2":0,"points":38,"segments":3,"length_km":17.3}};
 const BAN_PATH = RING_DATA.ring;
 const BAN_RINGS = (RING_DATA.rings && RING_DATA.rings.length) ? RING_DATA.rings : [BAN_PATH];
 const ROAD_SEGMENTS = RING_DATA.segments || [];
 const LANDMARKS = [];
 const CENTER = [33.86934, 115.78294];
-const ZOOM = 11;
-const SCHEMATIC = true;
+const ZOOM = 12;
+const SCHEMATIC = false;
 const HAS_BAN = true;
-const STATUS_TEXT = "示意版 · 路网数据源恢复后将替换为真实边界 · 供参考，非权威边界";
+const STATUS_TEXT = "夜间禁摩区（声环境） · 供参考，非权威边界";
 let map, polygonLayer, roadLayer, roadLabelLayer, labelLayer, clickLayer, bounds, bound=false, activeRing=BAN_PATH.map(p=>[p[0],p[1]]);
 
 function setStatus(t,w){const e=document.getElementById('status');if(!e)return;e.textContent=t;e.className=w?'status warn':'status';}
