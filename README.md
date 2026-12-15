@@ -51,7 +51,7 @@ Cities whose boundary is now traced on the real OpenStreetMap road network:
 | 安徽省 | Hefei | `cities/hefei.html` | 19.4 km² | 1st Ring Road enclosure (2014 notice, 24h ban); south/west sides from named OSM roads, north/east sides filled along the ring's real-network alignment |
 | 安徽省 | Bozhou | `cities/bozhou.html` | 2.0 km² | Enclosure of 紫苑路/药都路/希夷大道/汤王大道 traced from OSM, 20:00–08:00 night ban (1-class acoustic zone) |
 | 福建省 | Fuzhou | `cities/fuzhou.html` | 46 km² | 2nd Ring Road enclosure (2013 notice, incl. main and service roads); four named sides (南二环/北二环/西二环/连江路 east side), corner gaps filled along the real network |
-| 福建省 | Xiamen | `cities/xiamen.html` | 255 km² | Siming + Huli districts (Xiamen Island), administrative borders union; island-wide ban under the special-zone traffic regulation |
+| 福建省 | Xiamen | `cities/xiamen.html` | 161.8 km² | Siming + Huli districts (Xiamen Island + Gulangyu), official district boundaries from Aliyun DataV / AMap (GCJ-02), land only without sea fill; island-wide ban under the special-zone traffic regulation |
 | 福建省 | Quanzhou | `cities/quanzhou.html` | 16 km² | Central-city enclosure (Pingshan/ Jiangbinbei / Chengxi roads), boundary roads excluded |
 | 山东省 | Qingdao | `cities/qingdao.html` | 1.2 km² | Southern coastal enclosure (Huiquan/Nanhai/Wengdeng/Hong Kong W. roads + coastline), 24h ban |
 | 河南省 | Zhengzhou | `cities/zhengzhou.html` | 1037 km² | Five central districts union, approximating the statutory "built-up area" ban |

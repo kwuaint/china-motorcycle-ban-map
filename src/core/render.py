@@ -270,6 +270,10 @@ def render(data, out_path):
         '__WATERMARK__': ('<div class="wm">示意范围 · 非真实边界</div>'
                           if d.get('has_ban', True) and d['ring_data'].get('meta', {}).get('mode') == 'schematic' else ''),
         '__GEOM_SOURCE__': (
+            ('<a href="https://datav.aliyun.com/portal/school/atlas/area_selector" rel="noopener" target="_blank">%s：阿里云 DataV GeoAtlas / 高德地图行政区划（GCJ-02）</a>'
+             % ('路段几何' if d['ring_data'].get('meta', {}).get('mode') == 'line' else '边界几何'))
+            if d['ring_data'].get('meta', {}).get('source', '').startswith('阿里云 DataV')
+               and d['ring_data'].get('meta', {}).get('mode') in ('road', 'admin', 'line') else
             ('<a href="https://www.openstreetmap.org/copyright" rel="noopener" target="_blank">%s：OpenStreetMap 贡献者（ODbL，经 GCJ-02 转换）</a>'
              % ('路段几何' if d['ring_data'].get('meta', {}).get('mode') == 'line' else '边界几何'))
             if d['ring_data'].get('meta', {}).get('mode') in ('road', 'admin', 'line') else
