@@ -56,21 +56,21 @@ body.lineonly .legend .swatch{background:transparent;border:0;border-top:3px sol
 </style>
 <script src="https://map.qq.com/api/gljs?v=1.exp&key=OB4BZ-D4W3U-B7VVO-4PJWW-6TKDJ-WPB77"></script>
 </head>
-<body class="schematic">
+<body class="">
 <div id="map"></div>
-<div class="wm">示意范围 · 非真实边界</div>
+
 <aside class="panel">
   <div class="eyebrow">腾讯地图 · 政策区域叠加</div>
   <h1>安顺禁摩区域</h1>
   <div class="badges">
-    <span class="badge hot">中心城区禁摩</span>
-    <span class="badge">【待核实】安顺摩托车禁限行政策（第三方汇总）</span>
+    <span class="badge hot">夜间步行街禁行</span>
+    <span class="badge">安顺市公安局交通管理支队城区二大队关于顾府街二、三轮摩托车及电动车限时通行的通告</span>
     <span class="badge">GCJ-02</span>
-    <span class="badge">示意图 · 待核实</span>
+    <span class="badge">线状限行路段 · 不闭合</span>
   </div>
   <div class="legend">
     <div class="swatch"></div>
-    <p>紫红色圆圈为该城市的示意范围（非真实禁摩边界）。C等级：路段/时段限行：核心路段或特定时段限行，其余道路一般可通行。来源为第三方汇总手册（截至2026年2月），非官方逐城核实，<span class="sub">例外情形以官方通告为准。</span></p>
+    <p>橙色线为安顺西秀区顾府街全段步行区域：每日18时至24时（挡车立柱升起期间）禁止摩托车、电动自行车、电动三轮车等所有二、三轮车辆（含外卖配送车辆）通行。<span class="sub">依据安顺市公安局交通管理支队城区二大队《关于顾府街二、三轮摩托车及电动车限时通行的通告》（2026-02-12）。</span></p>
   </div>
   <div class="controls">
     <h2>图层与操作</h2>
@@ -88,36 +88,36 @@ body.lineonly .legend .swatch{background:transparent;border:0;border-top:3px sol
   <div class="status" id="status">正在加载边界几何…</div>
   <div class="probe">
     <h2>点击地图测一测</h2>
-    <p>点击任意位置，判断该点是否落在合围范围内。</p>
+    <p>本页仅绘制禁摩路段，不做面状范围判定。</p>
     <div class="result" id="result">尚未选点 · 点击地图后显示结果</div>
   </div>
   <div class="roads">
     <h2>通告中的边界道路 / 区域</h2>
-    <p>路段/时段限行：核心路段或特定时段限行，其余道路一般可通行。来源为第三方汇总手册（截至2026年2月），非官方逐城核实，具体禁行范围、时段、车型与例外情形以当地公安机关交通管理部门最新通告和现场标志为准。</p>
+    <p>每日18时至24时，安顺西秀区顾府街全段步行区域（挡车立柱升起期间）禁止摩托车、电动自行车、电动三轮车等所有二轮、三轮车辆（含外卖配送车辆）通行；西秀区无其他常态禁摩区。</p>
   </div>
   <div class="warning">
     <h2>精度与免责</h2>
-    <p>【待核实】本城政策信息来源为第三方汇总手册（截至2026年2月），非官方逐城核实。图中圆圈仅为城市位置的示意，不代表真实禁摩范围、边界或方向。具体是否禁摩、禁行区域、时段、车型与例外情形，请以当地公安机关交通管理部门最新通告和现场禁令标志为准。本页不具法定效力，不构成通行建议。</p>
+    <p>该时段外及非步行区域可通行；周边设临时取餐停放点；路段按 OSM 中心线绘制。不具法定效力，以现场标志和警方最新通告为准。</p>
   </div>
   <div class="sources">
     <h2>资料来源</h2>
-    
-    <span style="display:block;font-size:11px;color:#92400e;margin-top:5px">边界几何：暂缺（示意范围由城市中心点生成，非路网数据）</span>
+    <a href="https://xixiu.gov.cn/web2023/xwzx/tzgg/202602/t20260212_89508969.html" rel="noopener" target="_blank">安顺市公安局交通管理支队城区二大队关于顾府街二、三轮摩托车及电动车限时通行的通告（2026-02-12）</a>
+    <a href="https://www.openstreetmap.org/copyright" rel="noopener" target="_blank">路段几何：OpenStreetMap 贡献者（ODbL，经 GCJ-02 转换）</a>
   </div>
 </aside>
-<div class="credit">底图：腾讯地图 · GCJ-02 · 示意版 · 路网数据源恢复后将替换为真实边界</div>
+<div class="credit">底图：腾讯地图 · GCJ-02 · 顾府街夜间步行街禁行 · 线状路段</div>
 <div class="fatal" id="fatal"><div><strong>地图未能加载</strong><br>请检查网络后刷新。图层操作与坐标数据仍可正常使用。</div></div>
 <script>
-const RING_DATA = {"segments":[],"ring":[[26.245544,106.009188],[26.258915,106.008018],[26.27188,106.004544],[26.284044,105.998872],[26.295039,105.991173],[26.304529,105.981683],[26.312228,105.970688],[26.3179,105.958524],[26.321374,105.945559],[26.322544,105.932188],[26.321374,105.918817],[26.3179,105.905852],[26.312228,105.893688],[26.304529,105.882693],[26.295039,105.873203],[26.284044,105.865504],[26.27188,105.859832],[26.258915,105.856358],[26.245544,105.855188],[26.232173,105.856358],[26.219208,105.859832],[26.207044,105.865504],[26.196049,105.873203],[26.186559,105.882693],[26.17886,105.893688],[26.173188,105.905852],[26.169714,105.918817],[26.168544,105.932188],[26.169714,105.945559],[26.173188,105.958524],[26.17886,105.970688],[26.186559,105.981683],[26.196049,105.991173],[26.207044,105.998872],[26.219208,106.004544],[26.232173,106.008018]],"meta":{"points":36,"area_km2":0,"mode":"schematic","matched":0,"total":0}};
+const RING_DATA = {"ring":[],"segments":[{"name":"安顺顾府街限时禁行","mode":"ROAD","path":[[26.246135,105.935216],[26.24326,105.936748],[26.242134,105.938181]],"length_km":0.54}],"meta":{"mode":"line","source":"OpenStreetMap (ODbL)","method":"road-name-match-cleaned","area_km2":null,"points":0,"segments":1,"note":"每日18时至24时，顾府街全段步行区域（挡车立柱升起期间）禁二三轮摩托及电动车；其余路段不限"}};
 const BAN_PATH = RING_DATA.ring;
 const BAN_RINGS = (RING_DATA.rings && RING_DATA.rings.length) ? RING_DATA.rings : [BAN_PATH];
 const ROAD_SEGMENTS = RING_DATA.segments || [];
 const LANDMARKS = [];
 const CENTER = [26.24554, 105.93219];
-const ZOOM = 11;
-const SCHEMATIC = true;
+const ZOOM = 12;
+const SCHEMATIC = false;
 const HAS_BAN = true;
-const STATUS_TEXT = "示意版 · 路网数据源恢复后将替换为真实边界 · 供参考，非权威边界";
+const STATUS_TEXT = "顾府街夜间步行街禁行 · 线状路段 · 供参考，非权威边界";
 let map, polygonLayer, roadLayer, roadLabelLayer, labelLayer, clickLayer, bounds, bound=false, activeRing=BAN_PATH.map(p=>[p[0],p[1]]);
 
 function setStatus(t,w){const e=document.getElementById('status');if(!e)return;e.textContent=t;e.className=w?'status warn':'status';}

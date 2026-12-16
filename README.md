@@ -14,11 +14,11 @@ provincial-level administrative region (31 regions covered). Each city is a stan
 | Item | Status |
 | --- | --- |
 | Notices, regulations, road lists, official source links | Verified city by city |
-| Real, geometry-derived boundary polygons | **50 cities** (see table below) |
+| Real, geometry-derived boundary polygons | **53 cities** (see table below) |
 | Schematic polygons (real-boundary cities) | **0 cities** — no remaining schematic among verified cities |
-|示意·待核实（第三方汇总，未逐城核实）| **98 cities** — city-location circles only, NOT real boundaries; see 示意版·待核实 label |
-| 40 cities with linear restrictions only | Notice pages with **drawn ban road segments**, no polygon and no point-in-area test |
-| 119 cities with no drawable restriction | Notice-only pages, **no polygon and no point-in-area test** |
+|示意·待核实（第三方汇总，未逐城核实）| **45 cities** — city-location circles only, NOT real boundaries; see 示意版·待核实 label |
+| 46 cities with linear restrictions only | Notice pages with **drawn ban road segments**, no polygon and no point-in-area test |
+| 163 cities with no drawable restriction | Notice-only pages, **no polygon and no point-in-area test** |
 
 Cities whose boundary is now traced on the real OpenStreetMap road network:
 
@@ -67,7 +67,10 @@ Cities whose boundary is now traced on the real OpenStreetMap road network:
 | 广东省 | Huizhou | `cities/huizhou.html` | 78 km² | 3rd Ring / Huixin Ave enclosure traced from OSM, including the跨东江 river crossing |
 | 广东省 | Dongguan | `cities/dongguan.html` | 223 km² | Union of the four urban subdistricts (莞城/东城/南城/万江), approximating the ring-road city area ban |
 | 广东省 | Foshan | `cities/foshan.html` | 642 km² | Four disjoint ban zones (Chancheng+Guicheng, Daliang, Hecheng, Xinan) drawn as separate polygons |
+| 广东省 | Zhanjiang | `cities/zhanjiang.html` | 182.9 km² | Union of Chikan + Xiashan districts (official Aliyun DataV district borders, GCJ-02), offshore islands clipped; non-local plates banned, registration frozen since 2002 |
 | 广西壮族自治区 | Nanning | `cities/nanning.html` | 314 km² | Flood-fill enclosure, boundary snapped to the ring expressway |
+| 广西壮族自治区 | Guilin | `cities/guilin.html` | 2.25 km² | Inner ring (滨江路–凤北路–翊武路–丽泽桥–信义路–南环路) sliced from real road centrelines; 4 junction gaps routed through real streets, 0 gaps |
+| 广西壮族自治区 | Liuzhou | `cities/liuzhou.html` | 50.4 km² | Ring notice roads (东环路–燎原路–柳石路–银山隧道–航银路北段–城站路–龙屯立交桥–柳太路–潭中西路–双冲大桥–胜利路–河东大桥–河东路) sliced from real centrelines; gaps routed along real streets |
 | 四川省 | Chengdu | `cities/chengdu.html` | 191 km² | Flood-fill enclosure, boundary snapped to the 3rd Ring Road |
 | 贵州省 | Guiyang | `cities/guiyang.html` | 8.6 km² | 1st Ring Road enclosure (Beijing/Baoshan/Jiefang/Huaxi roads), non-local plate ban |
 | 云南省 | Kunming | `cities/kunming.html` | 3198 km² | Union of Wuhua/Panlong/Guandu/Xishan/Chenggong districts; ban on newly registered and out-of-area motorcycles |
@@ -311,6 +314,32 @@ The red line follows the real OSM road alignment; where a notice names only a ro
 the line is a reference to the named boundary roads and is not a legal boundary. Requests to the map
 data provider were throttled to avoid rate limiting.
 
+## Verification of Guangdong / Guangxi / Hainan / Sichuan / Guizhou (this release)
+
+53 cities across these five provinces (including autonomous regions) were checked city by city against
+official traffic-police notices, government replies and hotline answers. 44 of them have **no standing
+two-wheeler ban**: controls are limited to three-wheelers, expressways/viaducts, night-time
+high-displacement restrictions, or **temporary enforcement campaigns** (e.g. 无牌无证/非法改装
+专项整治) — shown as notice-only pages with no drawn boundary. Cities with a traceable restriction are:
+
+- **Zhanjiang (湛江)** — real polygon (182.9 km²): the union of Chikan and Xiashan districts (the urban
+  centre), official district borders from Aliyun DataV / OSM, GCJ-02; non-local plates banned and
+  registration frozen since 2002. Mazhang, Potou and the offshore islands are outside.
+- **Guilin (桂林)** — real polygon (2.25 km²): inner-ring roads (滨江路–凤北路–翊武路–丽泽桥–信义路–南环路)
+  sliced from OSM centrelines; 4 junction gaps routed through real streets, 0 gaps, no self-intersections.
+- **Liuzhou (柳州)** — real polygon (50.4 km²): the 2003/2005 ring of notice roads (东环路–燎原路–
+  柳石路–南二环路西段/银山隧道–航银路北段–城站路–龙屯立交桥–柳太路–潭中西路–双冲大桥–胜利路–
+  河东大桥–河东路), sliced from OSM centrelines; missing links routed along real streets, 0 gaps.
+- **Shantou (汕头)**, **Zhaoqing (肇庆)**, **Beihai (北海)**, **Sanya (三亚)**, **Liangshan/Xichang (凉山)**,
+  **Anshun (安顺)** — line pages drawing the official boundary roads / restricted road sections from OSM,
+  not closed polygons (unclosed boundary roads, water/coastline edges or only one named segment).
+
+Notes on quality: every boundary road is matched by name against OSM, opposite carriageways are reduced
+to a single centreline, and junctions are connected only along real roads (never straight-line bridges).
+Where a notice names a road OSM does not carry (e.g. 汕樟北路/泰山路 in Shantou, 御海路/鹿回头路 in Sanya,
+廉州湾大道延长线 in Beihai), it is omitted and stated on the page. Overpass requests were serialised with
+caching and back-off to avoid rate limiting.
+
 ## Page features
 
 - Tencent Map GL JS basemap (GCJ-02), public key, no login required
@@ -319,17 +348,17 @@ data provider were throttled to avoid rate limiting.
 - Fit view, clear markers, copy boundary coordinates
 - Panel shows the full notice title, boundary road list, exceptions and source links
 
-## 示意版·待核实城市（98 cities）
+## 示意版·待核实城市（45 cities）
 
-In addition to the 48 real-boundary cities and the 42 line-restriction cities, this release adds
-**98 further cities** with motorcycle restrictions, grouped by province. These are sourced from a
+In addition to the 53 real-boundary cities and the 46 line-restriction cities, this release adds
+**45 further cities** with motorcycle restrictions, grouped by province. These are sourced from a
 third-party nationwide policy handbook (data as of 2026-02) and have **not** been verified against
 each city's official notice one by one. Their pages show a city-location circle labelled
 "示意图·待核实" — it marks only the city's approximate position and is **not** a real ban boundary.
 Whether and how a city restricts motorcycles, the restricted area, hours, vehicle classes and
 exceptions must all be confirmed against the latest notice and on-site signs from the local traffic
 police. The level badge follows the handbook: A = whole built-up area, B = core district,
-C = specific roads/time windows. Coverage spans 26 provincial-level regions. Cities in Shandong / Jiangxi / Henan / Hubei / Hunan were verified in this release and are no longer schematic.
+C = specific roads/time windows. Coverage spans 26 provincial-level regions. Cities in Shandong / Jiangxi / Henan / Hubei / Hunan / Guangdong / Guangxi / Hainan / Sichuan / Guizhou were verified in this release and are no longer schematic.
 
 These pages are intentionally schematic; do not interpret the circle as a legal boundary.
 Official verification and real boundaries can be added city by city later.

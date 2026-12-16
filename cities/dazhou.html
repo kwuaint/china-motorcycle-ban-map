@@ -56,21 +56,21 @@ body.lineonly .legend .swatch{background:transparent;border:0;border-top:3px sol
 </style>
 <script src="https://map.qq.com/api/gljs?v=1.exp&key=OB4BZ-D4W3U-B7VVO-4PJWW-6TKDJ-WPB77"></script>
 </head>
-<body class="schematic">
+<body class="noban">
 <div id="map"></div>
-<div class="wm">示意范围 · 非真实边界</div>
+
 <aside class="panel">
   <div class="eyebrow">腾讯地图 · 政策区域叠加</div>
   <h1>达州禁摩区域</h1>
   <div class="badges">
-    <span class="badge hot">中心城区禁摩</span>
-    <span class="badge">【待核实】达州摩托车禁限行政策（第三方汇总）</span>
+    <span class="badge hot">无常态二轮禁摩</span>
+    <span class="badge">达州市公安局交管支队关于摩托车管理政策的答复（2026年）</span>
     <span class="badge">GCJ-02</span>
-    <span class="badge">示意图 · 待核实</span>
+    <span class="badge">说明页 · 不绘制范围</span>
   </div>
   <div class="legend">
     <div class="swatch"></div>
-    <p>紫红色圆圈为该城市的示意范围（非真实禁摩边界）。B等级：核心区禁行：中心城区或核心区全天禁行（部分城市按号牌/通行证管理）。来源为第三方汇总手册（截至2026年2月），非官方逐<span class="sub">例外情形以官方通告为准。</span></p>
+    <p>本页不绘制禁摩范围：经核实该市无常态化二轮摩托车禁行区域。达州公安交管明确答复：达州市未实施城区禁摩政策，对合规出厂、注册登记的摩托车不得随意扣留或处罚；现行以飙车炸街、非法改装、超速等违法整治为主。城区另对正三轮摩托车等设有历史限行。 对无牌无证、非法改装、飙车炸街等违法行为的专项整治不等于全域禁摩。<span class="sub">依据各市公安机关交管部门公开通告／政务答复核实；合法摩托车仍需遵守道路通行、牌证、头盔及噪声管理规定，上述省份境内高速普遍禁摩。</span></p>
   </div>
   <div class="controls">
     <h2>图层与操作</h2>
@@ -88,36 +88,36 @@ body.lineonly .legend .swatch{background:transparent;border:0;border-top:3px sol
   <div class="status" id="status">正在加载边界几何…</div>
   <div class="probe">
     <h2>点击地图测一测</h2>
-    <p>点击任意位置，判断该点是否落在合围范围内。</p>
+    <p>本页不绘制禁摩范围，无需测点。</p>
     <div class="result" id="result">尚未选点 · 点击地图后显示结果</div>
   </div>
   <div class="roads">
     <h2>通告中的边界道路 / 区域</h2>
-    <p>核心区禁行：中心城区或核心区全天禁行（部分城市按号牌/通行证管理）。来源为第三方汇总手册（截至2026年2月），非官方逐城核实，具体禁行范围、时段、车型与例外情形以当地公安机关交通管理部门最新通告和现场标志为准。</p>
+    <p>达州公安交管明确答复：达州市未实施城区禁摩政策，对合规出厂、注册登记的摩托车不得随意扣留或处罚；现行以飙车炸街、非法改装、超速等违法整治为主。城区另对正三轮摩托车等设有历史限行。</p>
   </div>
   <div class="warning">
     <h2>精度与免责</h2>
-    <p>【待核实】本城政策信息来源为第三方汇总手册（截至2026年2月），非官方逐城核实。图中圆圈仅为城市位置的示意，不代表真实禁摩范围、边界或方向。具体是否禁摩、禁行区域、时段、车型与例外情形，请以当地公安机关交通管理部门最新通告和现场禁令标志为准。本页不具法定效力，不构成通行建议。</p>
+    <p>不具法定效力，以现场标志和当地公安机关交通管理部门最新通告为准。</p>
   </div>
   <div class="sources">
     <h2>资料来源</h2>
-    
-    <span style="display:block;font-size:11px;color:#92400e;margin-top:5px">边界几何：暂缺（示意范围由城市中心点生成，非路网数据）</span>
+    <a href="https://www.dzrm.cn/cms/a/454569018/content" rel="noopener" target="_blank">达州市公安局交管支队关于摩托车管理政策的答复（2026年）</a>
+    <span style="display:block;font-size:11px;color:#0f766e;margin-top:5px">边界几何：本页不绘制禁摩范围（该市无禁摩合围区）</span>
   </div>
 </aside>
-<div class="credit">底图：腾讯地图 · GCJ-02 · 示意版 · 路网数据源恢复后将替换为真实边界</div>
+<div class="credit">底图：腾讯地图 · GCJ-02 · 无常态二轮禁摩规定 · 说明页</div>
 <div class="fatal" id="fatal"><div><strong>地图未能加载</strong><br>请检查网络后刷新。图层操作与坐标数据仍可正常使用。</div></div>
 <script>
-const RING_DATA = {"segments":[],"ring":[[31.209484,107.579262],[31.222855,107.578092],[31.23582,107.574618],[31.247984,107.568946],[31.258979,107.561247],[31.268469,107.551757],[31.276168,107.540762],[31.28184,107.528598],[31.285314,107.515633],[31.286484,107.502262],[31.285314,107.488891],[31.28184,107.475926],[31.276168,107.463762],[31.268469,107.452767],[31.258979,107.443277],[31.247984,107.435578],[31.23582,107.429906],[31.222855,107.426432],[31.209484,107.425262],[31.196113,107.426432],[31.183148,107.429906],[31.170984,107.435578],[31.159989,107.443277],[31.150499,107.452767],[31.1428,107.463762],[31.137128,107.475926],[31.133654,107.488891],[31.132484,107.502262],[31.133654,107.515633],[31.137128,107.528598],[31.1428,107.540762],[31.150499,107.551757],[31.159989,107.561247],[31.170984,107.568946],[31.183148,107.574618],[31.196113,107.578092]],"meta":{"points":36,"area_km2":0,"mode":"schematic","matched":0,"total":0}};
+const RING_DATA = {"ring":[],"segments":[],"meta":{"mode":"none"}};
 const BAN_PATH = RING_DATA.ring;
 const BAN_RINGS = (RING_DATA.rings && RING_DATA.rings.length) ? RING_DATA.rings : [BAN_PATH];
 const ROAD_SEGMENTS = RING_DATA.segments || [];
 const LANDMARKS = [];
 const CENTER = [31.20948, 107.50226];
 const ZOOM = 11;
-const SCHEMATIC = true;
-const HAS_BAN = true;
-const STATUS_TEXT = "示意版 · 路网数据源恢复后将替换为真实边界 · 供参考，非权威边界";
+const SCHEMATIC = false;
+const HAS_BAN = false;
+const STATUS_TEXT = "无常态二轮禁摩规定 · 说明页 · 供参考，非权威边界";
 let map, polygonLayer, roadLayer, roadLabelLayer, labelLayer, clickLayer, bounds, bound=false, activeRing=BAN_PATH.map(p=>[p[0],p[1]]);
 
 function setStatus(t,w){const e=document.getElementById('status');if(!e)return;e.textContent=t;e.className=w?'status warn':'status';}
