@@ -14,10 +14,10 @@ provincial-level administrative region (31 regions covered). Each city is a stan
 | Item | Status |
 | --- | --- |
 | Notices, regulations, road lists, official source links | Verified city by city |
-| Real, geometry-derived boundary polygons | **48 cities** (see table below) |
+| Real, geometry-derived boundary polygons | **50 cities** (see table below) |
 | Schematic polygons (real-boundary cities) | **0 cities** — no remaining schematic among verified cities |
 |示意·待核实（第三方汇总，未逐城核实）| **98 cities** — city-location circles only, NOT real boundaries; see 示意版·待核实 label |
-| 42 cities with linear restrictions only | Notice pages with **drawn ban road segments**, no polygon and no point-in-area test |
+| 40 cities with linear restrictions only | Notice pages with **drawn ban road segments**, no polygon and no point-in-area test |
 | 119 cities with no drawable restriction | Notice-only pages, **no polygon and no point-in-area test** |
 
 Cities whose boundary is now traced on the real OpenStreetMap road network:
@@ -54,9 +54,11 @@ Cities whose boundary is now traced on the real OpenStreetMap road network:
 | 福建省 | Xiamen | `cities/xiamen.html` | 161.8 km² | Siming + Huli districts (Xiamen Island + Gulangyu), official district boundaries from Aliyun DataV / AMap (GCJ-02), land only without sea fill; island-wide ban under the special-zone traffic regulation |
 | 福建省 | Quanzhou | `cities/quanzhou.html` | 16 km² | Central-city enclosure (Pingshan/ Jiangbinbei / Chengxi roads), boundary roads excluded |
 | 山东省 | Qingdao | `cities/qingdao.html` | 1.2 km² | Southern coastal enclosure (Huiquan/Nanhai/Wengdeng/Hong Kong W. roads + coastline), 24h ban |
+| 山东省 | Zaozhuang | `cities/zaozhuang.html` | 8.0 km² | Xuecheng district four-boundary closure (祁连山路/黑龙江路/武夷山路/黄河路) traced from OSM, junction-to-junction ring, 4 road segments, 0 gaps; 24h ban for ≥300 cc and modified motorcycles |
 | 河南省 | Zhengzhou | `cities/zhengzhou.html` | 1037 km² | Five central districts union, approximating the statutory "built-up area" ban |
+| 河南省 | Anyang | `cities/anyang.html` | 20.1 km² | Four-boundary closure (人民大道/东风路/文昌大道/光明路) traced from OSM, junction-to-junction ring, 4 road segments, 0 gaps; 20:00–06:00 ban for ≥150 cc motorcycles |
 | 湖北省 | Wuhan | `cities/wuhan.html` | 522 km² | 3rd Ring Road taken from its OSM route relation, one carriageway traced; river-crossing bridges included |
-| 湖南省 | Shaoyang | `cities/shaoyang.html` | 61.4 km² | Whole-day fuel-motorcycle restriction inside the ring of boundary roads (塔北路/双坡路/宝庆东路/建设南路/邵阳大道/佘湖桥/西湖南路/敏州西路/雪峰路/资江北路/魏源路 etc.), hull of the official enclosure |
+| 湖南省 | Shaoyang | `cities/shaoyang.html` | 59.7 km² | Whole-day fuel-motorcycle restriction inside the ring of boundary roads (北路 variants in OSM: 塔北西路/雪峰北路+南路/西湖路 etc.), outer hull of matched boundary roads; several official road names (双坡路/佘湖桥/邵洲路/资兴路/红星路/西湖北路) are absent from OSM |
 | 湖南省 | Changsha | `cities/changsha.html` | 241 km² | Early flood-fill enclosure from notice boundary roads (rolled back at user request) |
 | 广东省 | Shenzhen | `cities/shenzhen.html` | 1935 km² | Union of 9 districts + Dapeng New Area, clipped to land by the coastline |
 | 广东省 | Guangzhou | `cities/guangzhou.html` | 519 km² | 18 northern boundary roads checked segment by segment; east/south/west sides are district borders (Huangpu–Zengcheng, Haizhu/Huangpu–Panyu, Liwan/Baiyun–Foshan) |
@@ -293,8 +295,17 @@ limited to three-wheelers, urban expressways/viaducts, high-displacement motorcy
 event-based temporary controls, or general law-enforcement campaigns — these are shown as
 notice-only pages with no drawn boundary. Cities with a traceable restriction are:
 
-- **Shaoyang (邵阳)** — real polygon (61.4 km²): whole-day fuel-motorcycle restriction inside the ring of boundary roads; electric motorcycles exempt.
-- **Zaozhuang/枣庄 (薛城区)**, **Ganzhou (章贡区)**, **Ji'an (吉州区)**, **Jiujiang (长虹大道)**, **Anyang (安阳)**, **Hebi (鹤壁)**, **Yichang (宜昌 inner ring)**, **Hengyang (衡阳)** — line pages drawing the official boundary roads / restricted road sections from OSM, not closed polygons.
+- **Shaoyang (邵阳)** — real polygon (59.7 km²): whole-day fuel-motorcycle restriction inside the ring of boundary roads; electric motorcycles exempt. Outer hull of matched roads (several official names are missing from OSM).
+- **Zaozhuang (枣庄·薛城区)** — real polygon (8.0 km²): four-boundary closure 祁连山路/黑龙江路/武夷山路/黄河路, ring built from actual junction intersections, 0 gaps.
+- **Anyang (安阳)** — real polygon (20.1 km²): four-boundary closure 人民大道/东风路/文昌大道/光明路, ring built from actual junction intersections, 0 gaps.
+- **Ganzhou (章贡区)**, **Ji'an (吉州区)**, **Jiujiang (长虹大道)**, **Hebi (鹤壁)**, **Yichang (宜昌 inner ring)**, **Hengyang (衡阳)** — line pages drawing the official boundary roads / restricted road sections from OSM, not closed polygons.
+
+Refinement pass (this release): opposite carriageways are no longer stitched into out-and-back loops —
+each named road is rebuilt as a single clean centreline, parallel duplicates are removed, and the
+four-boundary cities use a junction-candidate DP to pick the real corner intersections. Jiujiang now
+matches the notice length (长虹西大道 + 长虹大道 ≈ 9.0 km, notice says 8 km). Where a notice names a
+boundary road that OSM does not carry (e.g. 双坡北路/佘湖桥/邵洲路/天竺山路/金螺大道/淇滨大道), that
+road is intentionally omitted rather than approximated, and this is stated on the page.
 
 The red line follows the real OSM road alignment; where a notice names only a rough four-sided area,
 the line is a reference to the named boundary roads and is not a legal boundary. Requests to the map
