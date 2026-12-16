@@ -14,11 +14,11 @@ provincial-level administrative region (31 regions covered). Each city is a stan
 | Item | Status |
 | --- | --- |
 | Notices, regulations, road lists, official source links | Verified city by city |
-| Real, geometry-derived boundary polygons | **47 cities** (see table below) |
+| Real, geometry-derived boundary polygons | **48 cities** (see table below) |
 | Schematic polygons (real-boundary cities) | **0 cities** — no remaining schematic among verified cities |
-|示意·待核实（第三方汇总，未逐城核实）| **160 cities** — city-location circles only, NOT real boundaries; see 示意版·待核实 label |
-| 34 cities with linear restrictions only | Notice pages with **drawn ban road segments**, no polygon and no point-in-area test |
-| 66 cities with no drawable restriction | Notice-only pages, **no polygon and no point-in-area test** |
+|示意·待核实（第三方汇总，未逐城核实）| **98 cities** — city-location circles only, NOT real boundaries; see 示意版·待核实 label |
+| 42 cities with linear restrictions only | Notice pages with **drawn ban road segments**, no polygon and no point-in-area test |
+| 119 cities with no drawable restriction | Notice-only pages, **no polygon and no point-in-area test** |
 
 Cities whose boundary is now traced on the real OpenStreetMap road network:
 
@@ -56,6 +56,7 @@ Cities whose boundary is now traced on the real OpenStreetMap road network:
 | 山东省 | Qingdao | `cities/qingdao.html` | 1.2 km² | Southern coastal enclosure (Huiquan/Nanhai/Wengdeng/Hong Kong W. roads + coastline), 24h ban |
 | 河南省 | Zhengzhou | `cities/zhengzhou.html` | 1037 km² | Five central districts union, approximating the statutory "built-up area" ban |
 | 湖北省 | Wuhan | `cities/wuhan.html` | 522 km² | 3rd Ring Road taken from its OSM route relation, one carriageway traced; river-crossing bridges included |
+| 湖南省 | Shaoyang | `cities/shaoyang.html` | 61.4 km² | Whole-day fuel-motorcycle restriction inside the ring of boundary roads (塔北路/双坡路/宝庆东路/建设南路/邵阳大道/佘湖桥/西湖南路/敏州西路/雪峰路/资江北路/魏源路 etc.), hull of the official enclosure |
 | 湖南省 | Changsha | `cities/changsha.html` | 241 km² | Early flood-fill enclosure from notice boundary roads (rolled back at user request) |
 | 广东省 | Shenzhen | `cities/shenzhen.html` | 1935 km² | Union of 9 districts + Dapeng New Area, clipped to land by the coastline |
 | 广东省 | Guangzhou | `cities/guangzhou.html` | 519 km² | 18 northern boundary roads checked segment by segment; east/south/west sides are district borders (Huangpu–Zengcheng, Haizhu/Huangpu–Panyu, Liwan/Baiyun–Foshan) |
@@ -284,6 +285,21 @@ bridges under their own names. Schematic pages are labelled
 > banned around the clock in Zhongshan, Xigang, Shahekou and Ganjingzi (including the Hi-Tech Zone)**.
 > The November 2026 draft core-area restriction notice has not taken effect.
 
+## Verification of Shandong / Jiangxi / Henan / Hubei / Hunan (this release)
+
+62 cities across these five provinces were checked city by city against official traffic-police
+notices and government hotline replies. Most have **no standing two-wheeler ban**: restrictions are
+limited to three-wheelers, urban expressways/viaducts, high-displacement motorcycles at night,
+event-based temporary controls, or general law-enforcement campaigns — these are shown as
+notice-only pages with no drawn boundary. Cities with a traceable restriction are:
+
+- **Shaoyang (邵阳)** — real polygon (61.4 km²): whole-day fuel-motorcycle restriction inside the ring of boundary roads; electric motorcycles exempt.
+- **Zaozhuang/枣庄 (薛城区)**, **Ganzhou (章贡区)**, **Ji'an (吉州区)**, **Jiujiang (长虹大道)**, **Anyang (安阳)**, **Hebi (鹤壁)**, **Yichang (宜昌 inner ring)**, **Hengyang (衡阳)** — line pages drawing the official boundary roads / restricted road sections from OSM, not closed polygons.
+
+The red line follows the real OSM road alignment; where a notice names only a rough four-sided area,
+the line is a reference to the named boundary roads and is not a legal boundary. Requests to the map
+data provider were throttled to avoid rate limiting.
+
 ## Page features
 
 - Tencent Map GL JS basemap (GCJ-02), public key, no login required
@@ -292,17 +308,17 @@ bridges under their own names. Schematic pages are labelled
 - Fit view, clear markers, copy boundary coordinates
 - Panel shows the full notice title, boundary road list, exceptions and source links
 
-## 示意版·待核实城市（240 cities）
+## 示意版·待核实城市（98 cities）
 
-In addition to the 43 real-boundary cities and the 12 line-restriction cities, this release adds
-**249 further cities** with motorcycle restrictions, grouped by province. These are sourced from a
+In addition to the 48 real-boundary cities and the 42 line-restriction cities, this release adds
+**98 further cities** with motorcycle restrictions, grouped by province. These are sourced from a
 third-party nationwide policy handbook (data as of 2026-02) and have **not** been verified against
 each city's official notice one by one. Their pages show a city-location circle labelled
 "示意图·待核实" — it marks only the city's approximate position and is **not** a real ban boundary.
 Whether and how a city restricts motorcycles, the restricted area, hours, vehicle classes and
 exceptions must all be confirmed against the latest notice and on-site signs from the local traffic
 police. The level badge follows the handbook: A = whole built-up area, B = core district,
-C = specific roads/time windows. Coverage spans 26 provincial-level regions.
+C = specific roads/time windows. Coverage spans 26 provincial-level regions. Cities in Shandong / Jiangxi / Henan / Hubei / Hunan were verified in this release and are no longer schematic.
 
 These pages are intentionally schematic; do not interpret the circle as a legal boundary.
 Official verification and real boundaries can be added city by city later.
