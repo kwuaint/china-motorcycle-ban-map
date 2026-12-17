@@ -56,21 +56,21 @@ body.lineonly .legend .swatch{background:transparent;border:0;border-top:3px sol
 </style>
 <script src="https://map.qq.com/api/gljs?v=1.exp&key=OB4BZ-D4W3U-B7VVO-4PJWW-6TKDJ-WPB77"></script>
 </head>
-<body class="schematic">
+<body class="">
 <div id="map"></div>
-<div class="wm">示意范围 · 非真实边界</div>
+
 <aside class="panel">
   <div class="eyebrow">腾讯地图 · 政策区域叠加</div>
   <h1>平凉禁摩区域</h1>
   <div class="badges">
-    <span class="badge hot">中心城区禁摩</span>
-    <span class="badge">【待核实】平凉摩托车禁限行政策（第三方汇总）</span>
+    <span class="badge hot">部分道路禁摩</span>
+    <span class="badge">平凉市公安局崆峒分局关于辖区道路实施限行禁行的通告（2022-10）</span>
     <span class="badge">GCJ-02</span>
-    <span class="badge">示意图 · 待核实</span>
+    <span class="badge">线状限行路段 · 不闭合</span>
   </div>
   <div class="legend">
     <div class="swatch"></div>
-    <p>紫红色圆圈为该城市的示意范围（非真实禁摩边界）。B等级：核心区禁行：中心城区或核心区全天禁行（部分城市按号牌/通行证管理）。来源为第三方汇总手册（截至2026年2月），非官方逐<span class="sub">例外情形以官方通告为准。</span></p>
+    <p>橙色线为平凉崆峒区城区禁行/限制路段：摩托车、电动三四轮车等禁止在东西大街（解放路至西城路段）通行，禁止在崆峒大道东西方向直贯穿行（多借支线到达目的地）。<span class="sub">依据平凉市公安局崆峒分局《关于辖区道路实施限行禁行的通告》（2022-10-25）。</span></p>
   </div>
   <div class="controls">
     <h2>图层与操作</h2>
@@ -88,36 +88,36 @@ body.lineonly .legend .swatch{background:transparent;border:0;border-top:3px sol
   <div class="status" id="status">正在加载边界几何…</div>
   <div class="probe">
     <h2>点击地图测一测</h2>
-    <p>点击任意位置，判断该点是否落在合围范围内。</p>
+    <p>本页仅绘制禁摩路段，不做面状范围判定。</p>
     <div class="result" id="result">尚未选点 · 点击地图后显示结果</div>
   </div>
   <div class="roads">
     <h2>通告中的边界道路 / 区域</h2>
-    <p>核心区禁行：中心城区或核心区全天禁行（部分城市按号牌/通行证管理）。来源为第三方汇总手册（截至2026年2月），非官方逐城核实，具体禁行范围、时段、车型与例外情形以当地公安机关交通管理部门最新通告和现场标志为准。</p>
+    <p>摩托车、电动三四轮车等禁止在东西大街（解放路至西城路段）通行，禁止在崆峒大道东西方向直贯穿行（多借支线到达目的地）；中心城区其余道路无禁摩。</p>
   </div>
   <div class="warning">
     <h2>精度与免责</h2>
-    <p>【待核实】本城政策信息来源为第三方汇总手册（截至2026年2月），非官方逐城核实。图中圆圈仅为城市位置的示意，不代表真实禁摩范围、边界或方向。具体是否禁摩、禁行区域、时段、车型与例外情形，请以当地公安机关交通管理部门最新通告和现场禁令标志为准。本页不具法定效力，不构成通行建议。</p>
+    <p>OSM 按东大街、西大街、崆峒大道（含崆峒大道中路）绘制，未逐路口裁切到通告端点；中心城区其余道路无禁摩，线状参考不闭合为面。不具法定效力，以现场标志为准。</p>
   </div>
   <div class="sources">
     <h2>资料来源</h2>
-    
-    <span style="display:block;font-size:11px;color:#92400e;margin-top:5px">边界几何：暂缺（示意范围由城市中心点生成，非路网数据）</span>
+    <a href="https://www.pingliang.gov.cn/xwdt/ggtz/art/2022/art_2aa778c2904c43f0928d363bbbb9a374.html" rel="noopener" target="_blank">平凉市公安局崆峒分局关于辖区道路实施限行禁行的通告（2022-10）</a>
+    <a href="https://www.openstreetmap.org/copyright" rel="noopener" target="_blank">路段几何：OpenStreetMap 贡献者（ODbL，经 GCJ-02 转换）</a>
   </div>
 </aside>
-<div class="credit">底图：腾讯地图 · GCJ-02 · 示意版 · 路网数据源恢复后将替换为真实边界</div>
+<div class="credit">底图：腾讯地图 · GCJ-02 · 东西大街/崆峒大道禁摩 · 线状路段</div>
 <div class="fatal" id="fatal"><div><strong>地图未能加载</strong><br>请检查网络后刷新。图层操作与坐标数据仍可正常使用。</div></div>
 <script>
-const RING_DATA = {"segments":[],"ring":[[35.54279,106.761691],[35.556161,106.760521],[35.569126,106.757047],[35.58129,106.751375],[35.592285,106.743676],[35.601775,106.734186],[35.609474,106.723191],[35.615146,106.711027],[35.61862,106.698062],[35.61979,106.684691],[35.61862,106.67132],[35.615146,106.658355],[35.609474,106.646191],[35.601775,106.635196],[35.592285,106.625706],[35.58129,106.618007],[35.569126,106.612335],[35.556161,106.608861],[35.54279,106.607691],[35.529419,106.608861],[35.516454,106.612335],[35.50429,106.618007],[35.493295,106.625706],[35.483805,106.635196],[35.476106,106.646191],[35.470434,106.658355],[35.46696,106.67132],[35.46579,106.684691],[35.46696,106.698062],[35.470434,106.711027],[35.476106,106.723191],[35.483805,106.734186],[35.493295,106.743676],[35.50429,106.751375],[35.516454,106.757047],[35.529419,106.760521]],"meta":{"points":36,"area_km2":0,"mode":"schematic","matched":0,"total":0}};
+const RING_DATA = {"ring":[],"segments":[{"name":"平凉禁行 东西大街（东大街）","mode":"ROAD","path":[[35.539763,106.677715],[35.539106,106.680341],[35.538593,106.682484],[35.53756,106.687038]],"length_km":0.88},{"name":"平凉禁行 东西大街（西大街）","mode":"ROAD","path":[[35.539763,106.677715],[35.540312,106.675389],[35.540944,106.672517],[35.542875,106.66631],[35.543056,106.665963],[35.543409,106.66464],[35.543755,106.664052],[35.544505,106.661657]],"length_km":1.55},{"name":"平凉禁行直穿 崆峒大道","mode":"ROAD","path":[[35.537566,106.69783],[35.537585,106.697555],[35.537656,106.697351],[35.537962,106.696698],[35.539202,106.694211],[35.540468,106.691754],[35.541354,106.689961],[35.541741,106.689067],[35.544692,106.681703],[35.545545,106.679717],[35.54608,106.678296],[35.546327,106.677344],[35.546452,106.676784],[35.546561,106.676173],[35.546662,106.675747],[35.547893,106.669714],[35.548477,106.665652],[35.549314,106.65924],[35.549555,106.657209],[35.549708,106.656177],[35.550112,106.653038],[35.550515,106.650155],[35.551155,106.645208],[35.551406,106.643791],[35.552248,106.637328],[35.553152,106.630785],[35.553497,106.627948],[35.553761,106.626079],[35.55393,106.624683],[35.553978,106.624111]],"length_km":6.98}],"meta":{"mode":"line","source":"OpenStreetMap (ODbL)","method":"road-name-match-cleaned","area_km2":null,"points":0,"segments":3,"note":"通告：摩托车、电动三四轮车禁止在东西大街（解放路至西城路段）通行，禁止在崆峒大道东西方向直贯穿行（多借支线到达目的地）；OSM 按东大街、西大街、崆峒大道（含崆峒大道中路）分段绘制，未逐路口裁切到通告端点"}};
 const BAN_PATH = RING_DATA.ring;
 const BAN_RINGS = (RING_DATA.rings && RING_DATA.rings.length) ? RING_DATA.rings : [BAN_PATH];
 const ROAD_SEGMENTS = RING_DATA.segments || [];
 const LANDMARKS = [];
 const CENTER = [35.54279, 106.68469];
-const ZOOM = 11;
-const SCHEMATIC = true;
+const ZOOM = 12;
+const SCHEMATIC = false;
 const HAS_BAN = true;
-const STATUS_TEXT = "示意版 · 路网数据源恢复后将替换为真实边界 · 供参考，非权威边界";
+const STATUS_TEXT = "东西大街/崆峒大道禁摩 · 线状路段 · 供参考，非权威边界";
 let map, polygonLayer, roadLayer, roadLabelLayer, labelLayer, clickLayer, bounds, bound=false, activeRing=BAN_PATH.map(p=>[p[0],p[1]]);
 
 function setStatus(t,w){const e=document.getElementById('status');if(!e)return;e.textContent=t;e.className=w?'status warn':'status';}

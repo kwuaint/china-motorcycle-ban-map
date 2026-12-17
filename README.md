@@ -9,16 +9,15 @@ provincial-level administrative region (31 regions covered). Each city is a stan
 - Index: `index.html`
 - City pages: `cities/beijing.html`, `cities/shanghai.html`, `cities/changsha.html`, …
 
-## Current release status: mixed (real + schematic)
+## Current release status: all 307 cities verified
 
 | Item | Status |
 | --- | --- |
-| Notices, regulations, road lists, official source links | Verified city by city |
-| Real, geometry-derived boundary polygons | **53 cities** (see table below) |
-| Schematic polygons (real-boundary cities) | **0 cities** — no remaining schematic among verified cities |
-|示意·待核实（第三方汇总，未逐城核实）| **45 cities** — city-location circles only, NOT real boundaries; see 示意版·待核实 label |
-| 46 cities with linear restrictions only | Notice pages with **drawn ban road segments**, no polygon and no point-in-area test |
-| 163 cities with no drawable restriction | Notice-only pages, **no polygon and no point-in-area test** |
+| Notices, regulations, road lists, official source links | Verified city by city against official sources |
+| Real, geometry-derived boundary polygons | **54 cities** (see table below) |
+| Schematic / pending-verification pages | **0 cities** — none remain |
+| 50 cities with linear restrictions only | Notice pages with **drawn ban road segments**, no polygon and no point-in-area test |
+| 203 cities with no drawable restriction | Notice-only pages, **no polygon and no point-in-area test** |
 
 Cities whose boundary is now traced on the real OpenStreetMap road network:
 
@@ -74,6 +73,7 @@ Cities whose boundary is now traced on the real OpenStreetMap road network:
 | 四川省 | Chengdu | `cities/chengdu.html` | 191 km² | Flood-fill enclosure, boundary snapped to the 3rd Ring Road |
 | 贵州省 | Guiyang | `cities/guiyang.html` | 8.6 km² | 1st Ring Road enclosure (Beijing/Baoshan/Jiefang/Huaxi roads), non-local plate ban |
 | 云南省 | Kunming | `cities/kunming.html` | 3198 km² | Union of Wuhua/Panlong/Guandu/Xishan/Chenggong districts; ban on newly registered and out-of-area motorcycles |
+| 新疆维吾尔自治区 | Kashgar | `cities/kashi.html` | 3.7 km² | Inner 1st Ring enclosed by 帕依纳普路–吐曼路–亚瓦格路–色满路–尤木拉克协海尔路–克孜勒都维路–健康路 (boundary roads included), sliced from OSM centrelines and stitched at their real junction; 亚瓦格路 missing in OSM so that link follows old-town streets; 24h fuel-motorcycle ban, electric motorcycles exempt |
 
 Several cities need a note on representation:
 
@@ -266,24 +266,20 @@ Several cities need a note on representation:
   (lon 117.30) sides are filled along the real network in the ring's direction. The 2nd Ring rule for
   non-local plates and the elevated-road/overpass bans are line- or plate-based and are not drawn.
 
-**Why the rest are still schematic**: a real boundary needs the listed roads to form a *closed* loop in
+**Why many cities show no area**: a polygon needs the listed roads to form a *closed* loop in
 OpenStreetMap. Many notices only name the roads where riding is banned (not a closed perimeter), several
 listed roads do not exist under that name in OSM, and some ring roads change names at bridges and tunnels
 which can leave kilometre-scale gaps. Closing those gaps with a straight line would be shape-fitting,
-which this project explicitly avoids, so those cities stay schematic until each boundary road set is
-checked by hand. Wuhan was resolved by using the OSM route relation, which carries the river-crossing
-bridges under their own names. Schematic pages are labelled
-"schematic extent · not a real boundary" and must not be used for enforcement or navigation.
+which this project explicitly avoids, so those cities show only the matched line segments (if any) or a
+notice-only page. Line-, time-, plate- and displacement-based rules are never forced into a closed shape.
 
 ## Coverage by boundary type
 
-| Boundary type | Count | Notes |
+| Page type | Count | Notes |
 | --- | --- | --- |
-| Road-list enclosure `road_list` | 24 | The notice names the enclosing roads, so they can be traced |
-| Ring road / expressway `ring_road` | 17 | Defined by ring roads or expressways (e.g. Beijing rings, Tianjin outer ring) |
-| Entire administrative area `admin_area` | 8 | Ban covers the whole district (e.g. Shenzhen, Hangzhou, Xiamen Island) |
-| No ban / lifted `none` | 6 | No enclosing zone or already repealed (Taiyuan, Hohhot, Lhasa, Lanzhou, Yinchuan, Weifang) |
-| No enclosing zone, road/time-based `none` | 3 | Chongqing: expressway / Inner Ring ban; Jinhua: 1st Ring + scenic-road lines, 2nd Ring area rule still draft; Taizhou: line/time-based bans in three districts |
+| Enclosed area polygon | 54 | Traced from real OSM roads or official administrative borders (road-list / ring-road / admin-area bans) |
+| Line-only restriction | 50 | Official restricted roads drawn as magenta segments; no closed area and no point-in-area test |
+| Notice-only (no drawn geometry) | 203 | No standing city-wide two-wheeler ban, or a restriction whose geometry cannot be closed from real OSM roads |
 
 > Dalian (`dalian.html`) is classified as **restricted**, not lifted: under the 2025-04-21 notice local
 > plates may use most roads except 32 expressways, tunnels and viaducts, while **non-local plates are
@@ -340,6 +336,40 @@ Where a notice names a road OSM does not carry (e.g. 汕樟北路/泰山路 in S
 廉州湾大道延长线 in Beihai), it is omitted and stated on the page. Overpass requests were serialised with
 caching and back-off to avoid rate limiting.
 
+## Verification of Yunnan / Shaanxi / Gansu / Qinghai / Ningxia / Xinjiang (+ Chongzuo)
+
+45 remaining cities (33 in the Yunnan–Shaanxi–Gansu file, 12 in the Qinghai–Ningxia–Xinjiang file,
+plus Chongzuo in Guangxi) were checked against official notices, government replies and traffic-police
+answers. 37 have **no standing two-wheeler ban** (three-wheeler-only, low-speed EV, expressway, plate or
+noise limits, or enforcement campaigns only) and are notice-only pages. Cities with a traceable
+restriction:
+
+- **Kashgar (喀什)** — real polygon (3.7 km²): 24h ban on fuel motorcycles (two- and three-wheel)
+  inside the 1st Ring, bounded by 帕依纳普路–吐曼路–亚瓦格路–色满路–尤木拉克协海尔路–克孜勒都维路–健康路
+  (boundary roads included); electric motorcycles exempt. Six named roads are matched from OSM
+  centrelines and sliced at their real junction; 亚瓦格路 is absent from OSM, so that link follows
+  old-town streets instead of a straight chord.
+- **Aksu (阿克苏)** — line page: 22:00–08:00 ban for ordinary two-wheelers ≥245 cc on 30 named roads;
+  14 are matched in OSM (including renamed/split roads 前进东路, 南昌东路, 新华街, 王三路, 迎宾路).
+- **Yan'an (延安)** — line page: peak-hour (07:00–09:00, 17:00–20:00) ban on "five vehicle types"
+  (incl. two-wheel motorcycles) on 北大街/二道街/大桥街/中心街/东大街, part of 南大街 and the new-district
+  roads; 中心街、二道街、大桥街 are matched.
+- **Pingliang (平凉)** — line page: motorcycles barred from 东西大街 (解放路—西城路段) and from
+  east–west through-riding on 崆峒大道.
+- **Mengzi / Honghe (红河·蒙自)** — line page: the current 2005 notice bans ≥200 cc two-wheelers all day
+  on 人民路/南湖环路/天马路/凤凰路/明珠路/文萃路/银河路; the new 蒙政规〔2026〕3号 (from 2027-01-01)
+  bans ≥300 cc 19:00–07:00 inside 贲古路—红河大道—北京路—龙树路—龙井路. Segments are drawn from OSM
+  (龙树路 missing → not drawn; 龙井街 mapped to 龙井路).
+- **Notice-only with an active restriction (no geometry)**: **Bayingolin/Korla (巴音郭楞·库尔勒)**
+  restricts ≥249 cc two-wheelers 23:00–08:00 inside 新城北路/石化路/复兴大道/天山路 — only 新城北路
+  has an OSM match, so the area cannot be closed; **Ankang (安康)** bans all vehicles incl. motorcycles
+  on 临江路 (a riverside pedestrian/leisure path absent from OSM); **Tianshui (天水)** bans motorcycles
+  from the Tianshui South Railway Station front road (also absent from OSM).
+
+Notes: 崇左 restricts only three-wheelers and low-speed EVs 07:00–22:00; 伊犁's ≥249 cc night ban is
+still a draft; 石河子 restricts only heavy diesel trucks; several cities (曲靖, 楚雄, 咸阳, 渭南) have
+explicit police/government replies confirming no motorcycle ban.
+
 ## Page features
 
 - Tencent Map GL JS basemap (GCJ-02), public key, no login required
@@ -348,20 +378,12 @@ caching and back-off to avoid rate limiting.
 - Fit view, clear markers, copy boundary coordinates
 - Panel shows the full notice title, boundary road list, exceptions and source links
 
-## 示意版·待核实城市（45 cities）
+## Schematic / pending-verification pages (none remaining)
 
-In addition to the 53 real-boundary cities and the 46 line-restriction cities, this release adds
-**45 further cities** with motorcycle restrictions, grouped by province. These are sourced from a
-third-party nationwide policy handbook (data as of 2026-02) and have **not** been verified against
-each city's official notice one by one. Their pages show a city-location circle labelled
-"示意图·待核实" — it marks only the city's approximate position and is **not** a real ban boundary.
-Whether and how a city restricts motorcycles, the restricted area, hours, vehicle classes and
-exceptions must all be confirmed against the latest notice and on-site signs from the local traffic
-police. The level badge follows the handbook: A = whole built-up area, B = core district,
-C = specific roads/time windows. Coverage spans 26 provincial-level regions. Cities in Shandong / Jiangxi / Henan / Hubei / Hunan / Guangdong / Guangxi / Hainan / Sichuan / Guizhou were verified in this release and are no longer schematic.
-
-These pages are intentionally schematic; do not interpret the circle as a legal boundary.
-Official verification and real boundaries can be added city by city later.
+The 45 cities that previously carried a schematic city-location circle (Yunnan 10, Shaanxi 10, Gansu 11,
+Qinghai 1, Ningxia 4, Xinjiang 7, plus Chongzuo in Guangxi) were verified one by one in the final pass
+and are now real-polygon, line or notice-only pages. No schematic page remains in the repository; every
+city page is backed by an official notice or a government/police reply.
 
 ## Disclaimer
 

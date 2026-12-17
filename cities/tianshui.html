@@ -56,21 +56,21 @@ body.lineonly .legend .swatch{background:transparent;border:0;border-top:3px sol
 </style>
 <script src="https://map.qq.com/api/gljs?v=1.exp&key=OB4BZ-D4W3U-B7VVO-4PJWW-6TKDJ-WPB77"></script>
 </head>
-<body class="schematic">
+<body class="">
 <div id="map"></div>
-<div class="wm">示意范围 · 非真实边界</div>
+
 <aside class="panel">
   <div class="eyebrow">腾讯地图 · 政策区域叠加</div>
   <h1>天水禁摩区域</h1>
   <div class="badges">
-    <span class="badge hot">中心城区禁摩</span>
-    <span class="badge">【待核实】天水摩托车禁限行政策（第三方汇总）</span>
+    <span class="badge hot">站前路禁摩</span>
+    <span class="badge">天水市公安局麦积分局关于将天水南站站前路设置为交通安全严管路段的通告（2026-</span>
     <span class="badge">GCJ-02</span>
-    <span class="badge">示意图 · 待核实</span>
+    <span class="badge">说明页 · 不绘制范围</span>
   </div>
   <div class="legend">
     <div class="swatch"></div>
-    <p>紫红色圆圈为该城市的示意范围（非真实禁摩边界）。B等级：核心区禁行：中心城区或核心区全天禁行（部分城市按号牌/通行证管理）。来源为第三方汇总手册（截至2026年2月），非官方逐<span class="sub">例外情形以官方通告为准。</span></p>
+    <p>本页不绘制范围：天水南站站前路实施由西向东单向通行，禁止非机动车、摩托车、电动三轮车、农用车驶入；秦州区等其余城区无常态禁摩，仅有违法专项整治。<span class="sub">依据天水市公安局麦积分局《关于将天水南站站前路设置为交通安全严管路段的通告》（2026-08-19）。</span></p>
   </div>
   <div class="controls">
     <h2>图层与操作</h2>
@@ -88,36 +88,36 @@ body.lineonly .legend .swatch{background:transparent;border:0;border-top:3px sol
   <div class="status" id="status">正在加载边界几何…</div>
   <div class="probe">
     <h2>点击地图测一测</h2>
-    <p>点击任意位置，判断该点是否落在合围范围内。</p>
+    <p>本页不绘制禁摩范围，无需测点。</p>
     <div class="result" id="result">尚未选点 · 点击地图后显示结果</div>
   </div>
   <div class="roads">
     <h2>通告中的边界道路 / 区域</h2>
-    <p>核心区禁行：中心城区或核心区全天禁行（部分城市按号牌/通行证管理）。来源为第三方汇总手册（截至2026年2月），非官方逐城核实，具体禁行范围、时段、车型与例外情形以当地公安机关交通管理部门最新通告和现场标志为准。</p>
+    <p>天水南站站前路实施由西向东单向通行，禁止非机动车、摩托车、电动三轮车、农用车驶入；秦州区等其余城区无常态禁摩，仅有专项整治。</p>
   </div>
   <div class="warning">
     <h2>精度与免责</h2>
-    <p>【待核实】本城政策信息来源为第三方汇总手册（截至2026年2月），非官方逐城核实。图中圆圈仅为城市位置的示意，不代表真实禁摩范围、边界或方向。具体是否禁摩、禁行区域、时段、车型与例外情形，请以当地公安机关交通管理部门最新通告和现场禁令标志为准。本页不具法定效力，不构成通行建议。</p>
+    <p>站前路为高铁站前新建道路，OSM 无同名道路数据，故不绘制线；送站机动车按指定区域即停即走。不具法定效力，以现场标志为准。</p>
   </div>
   <div class="sources">
     <h2>资料来源</h2>
-    
-    <span style="display:block;font-size:11px;color:#92400e;margin-top:5px">边界几何：暂缺（示意范围由城市中心点生成，非路网数据）</span>
+    <a href="http://www.tszf.gov.cn/index.php?m=mobile&amp;a=show&amp;catid=52&amp;id=62712" rel="noopener" target="_blank">天水市公安局麦积分局关于将天水南站站前路设置为交通安全严管路段的通告（2026-08）</a>
+    <span style="display:block;font-size:11px;color:#0f766e;margin-top:5px">边界几何：本页不绘制禁摩范围（该市无禁摩合围区）</span>
   </div>
 </aside>
-<div class="credit">底图：腾讯地图 · GCJ-02 · 示意版 · 路网数据源恢复后将替换为真实边界</div>
+<div class="credit">底图：腾讯地图 · GCJ-02 · 天水南站站前路禁摩 · 说明页（无几何）</div>
 <div class="fatal" id="fatal"><div><strong>地图未能加载</strong><br>请检查网络后刷新。图层操作与坐标数据仍可正常使用。</div></div>
 <script>
-const RING_DATA = {"segments":[],"ring":[[34.578529,105.801998],[34.5919,105.800828],[34.604865,105.797354],[34.617029,105.791682],[34.628024,105.783983],[34.637514,105.774493],[34.645213,105.763498],[34.650885,105.751334],[34.654359,105.738369],[34.655529,105.724998],[34.654359,105.711627],[34.650885,105.698662],[34.645213,105.686498],[34.637514,105.675503],[34.628024,105.666013],[34.617029,105.658314],[34.604865,105.652642],[34.5919,105.649168],[34.578529,105.647998],[34.565158,105.649168],[34.552193,105.652642],[34.540029,105.658314],[34.529034,105.666013],[34.519544,105.675503],[34.511845,105.686498],[34.506173,105.698662],[34.502699,105.711627],[34.501529,105.724998],[34.502699,105.738369],[34.506173,105.751334],[34.511845,105.763498],[34.519544,105.774493],[34.529034,105.783983],[34.540029,105.791682],[34.552193,105.797354],[34.565158,105.800828]],"meta":{"points":36,"area_km2":0,"mode":"schematic","matched":0,"total":0}};
+const RING_DATA = {"ring":[],"segments":[],"meta":{"mode":"none"}};
 const BAN_PATH = RING_DATA.ring;
 const BAN_RINGS = (RING_DATA.rings && RING_DATA.rings.length) ? RING_DATA.rings : [BAN_PATH];
 const ROAD_SEGMENTS = RING_DATA.segments || [];
 const LANDMARKS = [];
 const CENTER = [34.57853, 105.725];
-const ZOOM = 11;
-const SCHEMATIC = true;
+const ZOOM = 12;
+const SCHEMATIC = false;
 const HAS_BAN = true;
-const STATUS_TEXT = "示意版 · 路网数据源恢复后将替换为真实边界 · 供参考，非权威边界";
+const STATUS_TEXT = "天水南站站前路禁摩 · 说明页（无几何） · 供参考，非权威边界";
 let map, polygonLayer, roadLayer, roadLabelLayer, labelLayer, clickLayer, bounds, bound=false, activeRing=BAN_PATH.map(p=>[p[0],p[1]]);
 
 function setStatus(t,w){const e=document.getElementById('status');if(!e)return;e.textContent=t;e.className=w?'status warn':'status';}

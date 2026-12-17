@@ -56,21 +56,21 @@ body.lineonly .legend .swatch{background:transparent;border:0;border-top:3px sol
 </style>
 <script src="https://map.qq.com/api/gljs?v=1.exp&key=OB4BZ-D4W3U-B7VVO-4PJWW-6TKDJ-WPB77"></script>
 </head>
-<body class="schematic">
+<body class="">
 <div id="map"></div>
-<div class="wm">示意范围 · 非真实边界</div>
+
 <aside class="panel">
   <div class="eyebrow">腾讯地图 · 政策区域叠加</div>
   <h1>延安禁摩区域</h1>
   <div class="badges">
-    <span class="badge hot">中心城区禁摩</span>
-    <span class="badge">【待核实】延安摩托车禁限行政策（第三方汇总）</span>
+    <span class="badge hot">五类车高峰限行</span>
+    <span class="badge">延安市公安局交通警察支队关于实行“五类车”市区部分路段限行的通告（2019-06</span>
     <span class="badge">GCJ-02</span>
-    <span class="badge">示意图 · 待核实</span>
+    <span class="badge">线状限行路段 · 不闭合</span>
   </div>
   <div class="legend">
     <div class="swatch"></div>
-    <p>紫红色圆圈为该城市的示意范围（非真实禁摩边界）。C等级：路段/时段限行：核心路段或特定时段限行，其余道路一般可通行。来源为第三方汇总手册（截至2026年2月），非官方逐城核实，<span class="sub">例外情形以官方通告为准。</span></p>
+    <p>橙色线为延安市区“五类车”限行路段（含二轮摩托、正三轮/侧三轮摩托、电动摩托、电动自行车等）：早高峰7:00—9:00、晚高峰17:00—20:00禁止在北大街、二道街、大桥街、中心街、东大街全段，南大街（南门坡至南桥），新区东方红大道、人民路通行。<span class="sub">依据延安市公安局交通警察支队《关于实行“五类车”市区部分路段限行的通告》（2019-06-18）。</span></p>
   </div>
   <div class="controls">
     <h2>图层与操作</h2>
@@ -88,36 +88,36 @@ body.lineonly .legend .swatch{background:transparent;border:0;border-top:3px sol
   <div class="status" id="status">正在加载边界几何…</div>
   <div class="probe">
     <h2>点击地图测一测</h2>
-    <p>点击任意位置，判断该点是否落在合围范围内。</p>
+    <p>本页仅绘制禁摩路段，不做面状范围判定。</p>
     <div class="result" id="result">尚未选点 · 点击地图后显示结果</div>
   </div>
   <div class="roads">
     <h2>通告中的边界道路 / 区域</h2>
-    <p>路段/时段限行：核心路段或特定时段限行，其余道路一般可通行。来源为第三方汇总手册（截至2026年2月），非官方逐城核实，具体禁行范围、时段、车型与例外情形以当地公安机关交通管理部门最新通告和现场标志为准。</p>
+    <p>早高峰7:00—9:00、晚高峰17:00—20:00，禁止“五类车”（含二轮摩托、正三轮/侧三轮摩托、电动摩托、电动自行车等）在北大街、二道街、大桥街、中心街、东大街全段，南大街（南门坡至南桥），新区东方红大道、人民路通行。</p>
   </div>
   <div class="warning">
     <h2>精度与免责</h2>
-    <p>【待核实】本城政策信息来源为第三方汇总手册（截至2026年2月），非官方逐城核实。图中圆圈仅为城市位置的示意，不代表真实禁摩范围、边界或方向。具体是否禁摩、禁行区域、时段、车型与例外情形，请以当地公安机关交通管理部门最新通告和现场禁令标志为准。本页不具法定效力，不构成通行建议。</p>
+    <p>OSM 可匹配中心街、二道街、大桥街3条，北大街/东大街/南大街/东方红大道/人民路未找到同名道路，未绘；限行时段外可通行，线状参考不闭合为面。不具法定效力，以现场标志为准。</p>
   </div>
   <div class="sources">
     <h2>资料来源</h2>
-    
-    <span style="display:block;font-size:11px;color:#92400e;margin-top:5px">边界几何：暂缺（示意范围由城市中心点生成，非路网数据）</span>
+    <a href="https://www.sanqin.com/2019-06/24/content_425384.html" rel="noopener" target="_blank">延安市公安局交通警察支队关于实行“五类车”市区部分路段限行的通告（2019-06）</a>
+    <a href="https://www.openstreetmap.org/copyright" rel="noopener" target="_blank">路段几何：OpenStreetMap 贡献者（ODbL，经 GCJ-02 转换）</a>
   </div>
 </aside>
-<div class="credit">底图：腾讯地图 · GCJ-02 · 示意版 · 路网数据源恢复后将替换为真实边界</div>
+<div class="credit">底图：腾讯地图 · GCJ-02 · 五类车高峰期限行 · 线状路段</div>
 <div class="fatal" id="fatal"><div><strong>地图未能加载</strong><br>请检查网络后刷新。图层操作与坐标数据仍可正常使用。</div></div>
 <script>
-const RING_DATA = {"segments":[],"ring":[[36.596537,109.56781],[36.609908,109.56664],[36.622873,109.563166],[36.635037,109.557494],[36.646032,109.549795],[36.655522,109.540305],[36.663221,109.52931],[36.668893,109.517146],[36.672367,109.504181],[36.673537,109.49081],[36.672367,109.477439],[36.668893,109.464474],[36.663221,109.45231],[36.655522,109.441315],[36.646032,109.431825],[36.635037,109.424126],[36.622873,109.418454],[36.609908,109.41498],[36.596537,109.41381],[36.583166,109.41498],[36.570201,109.418454],[36.558037,109.424126],[36.547042,109.431825],[36.537552,109.441315],[36.529853,109.45231],[36.524181,109.464474],[36.520707,109.477439],[36.519537,109.49081],[36.520707,109.504181],[36.524181,109.517146],[36.529853,109.52931],[36.537552,109.540305],[36.547042,109.549795],[36.558037,109.557494],[36.570201,109.563166],[36.583166,109.56664]],"meta":{"points":36,"area_km2":0,"mode":"schematic","matched":0,"total":0}};
+const RING_DATA = {"ring":[],"segments":[{"name":"延安五类车限行 中心街","mode":"ROAD","path":[[36.593947,109.490695],[36.596605,109.487412],[36.600163,109.482693],[36.605245,109.477364],[36.607527,109.47444],[36.608863,109.472538],[36.610063,109.470694],[36.613128,109.465637],[36.613457,109.464994],[36.614251,109.463296],[36.614725,109.462517],[36.61483,109.462205],[36.615015,109.461767],[36.615269,109.461454],[36.615658,109.460755],[36.616009,109.45987],[36.616592,109.45877],[36.616847,109.458483],[36.617059,109.458513]],"length_km":3.88},{"name":"延安五类车限行 二道街","mode":"ROAD","path":[[36.595021,109.491445],[36.599042,109.486262],[36.59976,109.485326],[36.599859,109.485161],[36.600553,109.484249]],"length_km":0.89},{"name":"延安五类车限行 大桥街","mode":"ROAD","path":[[36.595717,109.488509],[36.597397,109.490831]],"length_km":0.28}],"meta":{"mode":"line","source":"OpenStreetMap (ODbL)","method":"road-name-match-cleaned","area_km2":null,"points":0,"segments":3,"note":"通告列明北大街、二道街、大桥街、中心街、东大街全段，南大街（南门坡至南桥），新区东方红大道、人民路；OSM 仅可匹配中心街、二道街、大桥街，北大街/东大街/南大街/东方红大道/人民路未找到同名道路，未绘；限行时段为早高峰7:00—9:00、晚高峰17:00—20:00"}};
 const BAN_PATH = RING_DATA.ring;
 const BAN_RINGS = (RING_DATA.rings && RING_DATA.rings.length) ? RING_DATA.rings : [BAN_PATH];
 const ROAD_SEGMENTS = RING_DATA.segments || [];
 const LANDMARKS = [];
 const CENTER = [36.59654, 109.49081];
-const ZOOM = 11;
-const SCHEMATIC = true;
+const ZOOM = 12;
+const SCHEMATIC = false;
 const HAS_BAN = true;
-const STATUS_TEXT = "示意版 · 路网数据源恢复后将替换为真实边界 · 供参考，非权威边界";
+const STATUS_TEXT = "五类车高峰期限行 · 线状路段 · 供参考，非权威边界";
 let map, polygonLayer, roadLayer, roadLabelLayer, labelLayer, clickLayer, bounds, bound=false, activeRing=BAN_PATH.map(p=>[p[0],p[1]]);
 
 function setStatus(t,w){const e=document.getElementById('status');if(!e)return;e.textContent=t;e.className=w?'status warn':'status';}

@@ -56,21 +56,21 @@ body.lineonly .legend .swatch{background:transparent;border:0;border-top:3px sol
 </style>
 <script src="https://map.qq.com/api/gljs?v=1.exp&key=OB4BZ-D4W3U-B7VVO-4PJWW-6TKDJ-WPB77"></script>
 </head>
-<body class="schematic">
+<body class="">
 <div id="map"></div>
-<div class="wm">示意范围 · 非真实边界</div>
+
 <aside class="panel">
   <div class="eyebrow">腾讯地图 · 政策区域叠加</div>
   <h1>安康禁摩区域</h1>
   <div class="badges">
-    <span class="badge hot">中心城区禁摩</span>
-    <span class="badge">【待核实】安康摩托车禁限行政策（第三方汇总）</span>
+    <span class="badge hot">临江路全段禁行</span>
+    <span class="badge">关于城区临江路（西津汉江大桥至316国道老君关桥下）道路全段实行通行限制的通告（</span>
     <span class="badge">GCJ-02</span>
-    <span class="badge">示意图 · 待核实</span>
+    <span class="badge">说明页 · 不绘制范围</span>
   </div>
   <div class="legend">
     <div class="swatch"></div>
-    <p>紫红色圆圈为该城市的示意范围（非真实禁摩边界）。C等级：路段/时段限行：核心路段或特定时段限行，其余道路一般可通行。来源为第三方汇总手册（截至2026年2月），非官方逐城核实，<span class="sub">例外情形以官方通告为准。</span></p>
+    <p>本页不绘制范围：安康城区临江路全段（西津汉江大桥至316国道老君关桥下）禁止汽车、摩托车、电动车、三轮车等所有车辆通行；其余城区道路无常态禁摩。<span class="sub">依据安康市公安局、安康市住房和城乡建设局《关于城区临江路（西津汉江大桥至316国道老君关桥下）道路全段实行通行限制的通告》（2023-06-01施行）。</span></p>
   </div>
   <div class="controls">
     <h2>图层与操作</h2>
@@ -88,36 +88,36 @@ body.lineonly .legend .swatch{background:transparent;border:0;border-top:3px sol
   <div class="status" id="status">正在加载边界几何…</div>
   <div class="probe">
     <h2>点击地图测一测</h2>
-    <p>点击任意位置，判断该点是否落在合围范围内。</p>
+    <p>本页不绘制禁摩范围，无需测点。</p>
     <div class="result" id="result">尚未选点 · 点击地图后显示结果</div>
   </div>
   <div class="roads">
     <h2>通告中的边界道路 / 区域</h2>
-    <p>路段/时段限行：核心路段或特定时段限行，其余道路一般可通行。来源为第三方汇总手册（截至2026年2月），非官方逐城核实，具体禁行范围、时段、车型与例外情形以当地公安机关交通管理部门最新通告和现场标志为准。</p>
+    <p>城区临江路全段（西津汉江大桥至316国道老君关桥下）禁止汽车、摩托车、电动车、三轮车等所有车辆通行；其余城区道路无常态禁摩。</p>
   </div>
   <div class="warning">
     <h2>精度与免责</h2>
-    <p>【待核实】本城政策信息来源为第三方汇总手册（截至2026年2月），非官方逐城核实。图中圆圈仅为城市位置的示意，不代表真实禁摩范围、边界或方向。具体是否禁摩、禁行区域、时段、车型与例外情形，请以当地公安机关交通管理部门最新通告和现场禁令标志为准。本页不具法定效力，不构成通行建议。</p>
+    <p>临江路为汉江边人行步道/健身步道，OSM 无同名道路数据，故不绘制线；公安、消防、执法、救护等特种车辆及市政、园林、环卫作业车辆除外。不具法定效力，以现场标志为准。</p>
   </div>
   <div class="sources">
     <h2>资料来源</h2>
-    
-    <span style="display:block;font-size:11px;color:#92400e;margin-top:5px">边界几何：暂缺（示意范围由城市中心点生成，非路网数据）</span>
+    <a href="https://www.ankang.gov.cn/Content-2575576.html" rel="noopener" target="_blank">关于城区临江路（西津汉江大桥至316国道老君关桥下）道路全段实行通行限制的通告（2023-05）</a>
+    <span style="display:block;font-size:11px;color:#0f766e;margin-top:5px">边界几何：本页不绘制禁摩范围（该市无禁摩合围区）</span>
   </div>
 </aside>
-<div class="credit">底图：腾讯地图 · GCJ-02 · 示意版 · 路网数据源恢复后将替换为真实边界</div>
+<div class="credit">底图：腾讯地图 · GCJ-02 · 临江路全段禁行 · 说明页（无几何）</div>
 <div class="fatal" id="fatal"><div><strong>地图未能加载</strong><br>请检查网络后刷新。图层操作与坐标数据仍可正常使用。</div></div>
 <script>
-const RING_DATA = {"segments":[],"ring":[[32.6903,109.106273],[32.703671,109.105103],[32.716636,109.101629],[32.7288,109.095957],[32.739795,109.088258],[32.749285,109.078768],[32.756984,109.067773],[32.762656,109.055609],[32.76613,109.042644],[32.7673,109.029273],[32.76613,109.015902],[32.762656,109.002937],[32.756984,108.990773],[32.749285,108.979778],[32.739795,108.970288],[32.7288,108.962589],[32.716636,108.956917],[32.703671,108.953443],[32.6903,108.952273],[32.676929,108.953443],[32.663964,108.956917],[32.6518,108.962589],[32.640805,108.970288],[32.631315,108.979778],[32.623616,108.990773],[32.617944,109.002937],[32.61447,109.015902],[32.6133,109.029273],[32.61447,109.042644],[32.617944,109.055609],[32.623616,109.067773],[32.631315,109.078768],[32.640805,109.088258],[32.6518,109.095957],[32.663964,109.101629],[32.676929,109.105103]],"meta":{"points":36,"area_km2":0,"mode":"schematic","matched":0,"total":0}};
+const RING_DATA = {"ring":[],"segments":[],"meta":{"mode":"none"}};
 const BAN_PATH = RING_DATA.ring;
 const BAN_RINGS = (RING_DATA.rings && RING_DATA.rings.length) ? RING_DATA.rings : [BAN_PATH];
 const ROAD_SEGMENTS = RING_DATA.segments || [];
 const LANDMARKS = [];
 const CENTER = [32.6903, 109.02927];
-const ZOOM = 11;
-const SCHEMATIC = true;
+const ZOOM = 12;
+const SCHEMATIC = false;
 const HAS_BAN = true;
-const STATUS_TEXT = "示意版 · 路网数据源恢复后将替换为真实边界 · 供参考，非权威边界";
+const STATUS_TEXT = "临江路全段禁行 · 说明页（无几何） · 供参考，非权威边界";
 let map, polygonLayer, roadLayer, roadLabelLayer, labelLayer, clickLayer, bounds, bound=false, activeRing=BAN_PATH.map(p=>[p[0],p[1]]);
 
 function setStatus(t,w){const e=document.getElementById('status');if(!e)return;e.textContent=t;e.className=w?'status warn':'status';}
