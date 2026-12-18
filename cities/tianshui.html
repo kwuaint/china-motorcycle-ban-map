@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>天水禁摩规定 · 说明页 · 腾讯地图叠加</title>
+<title>天水不禁摩 · 通行说明 · 腾讯地图叠加</title>
 <style>
 :root{--accent:#d6006e;--accent-soft:rgba(214,0,110,.14);--ink:#1f2430;--muted:#6b7280;--line:#e5e7eb;--paper:#ffffff;--ok:#0f766e;--warn:#b42318}
 *{box-sizing:border-box}
@@ -60,21 +60,21 @@ body.nogeo .toggles label.tgl-poly,body.nogeo .toggles label.tgl-road,body.nogeo
 </style>
 <script src="https://map.qq.com/api/gljs?v=1.exp&key=OB4BZ-D4W3U-B7VVO-4PJWW-6TKDJ-WPB77"></script>
 </head>
-<body class="nogeo">
+<body class="noban">
 <div id="map"></div>
 
 <aside class="panel">
   <div class="eyebrow">腾讯地图 · 政策区域叠加</div>
-  <h1>天水禁摩规定 · 说明页</h1>
+  <h1>天水不禁摩 · 通行说明</h1>
   <div class="badges">
-    <span class="badge hot">站前路禁摩</span>
+    <span class="badge hot">无常态二轮禁摩</span>
     <span class="badge">天水市公安局麦积分局关于将天水南站站前路设置为交通安全严管路段的通告（2026-</span>
     <span class="badge">GCJ-02</span>
     <span class="badge">说明页 · 不绘制范围</span>
   </div>
   <div class="legend">
     <div class="swatch"></div>
-    <p>本页不绘制范围：天水南站站前路实施由西向东单向通行，禁止非机动车、摩托车、电动三轮车、农用车驶入；秦州区等其余城区无常态禁摩，仅有违法专项整治。<span class="sub">依据天水市公安局麦积分局《关于将天水南站站前路设置为交通安全严管路段的通告》（2026-08-19）。</span></p>
+    <p>天水城区没有常态化二轮摩托车禁行规定，本页不绘制禁摩范围。<span class="sub">天水南站站前路为高铁站前严管路段，实施由西向东单向通行，禁止非机动车、摩托车、电动三轮车、农用车驶入，属站前交通管理，并非针对二轮摩托的常态禁摩；秦州区等其余城区二轮摩托可正常通行，仅有违法专项整治。</span></p>
   </div>
   <div class="controls">
     <h2>图层与操作</h2>
@@ -101,15 +101,15 @@ body.nogeo .toggles label.tgl-poly,body.nogeo .toggles label.tgl-road,body.nogeo
   </div>
   <div class="warning">
     <h2>精度与免责</h2>
-    <p>站前路为高铁站前新建道路，OSM 无同名道路数据，故不绘制线；送站机动车按指定区域即停即走。不具法定效力，以现场标志为准。</p>
+    <p>依据天水市公安局麦积分局《关于将天水南站站前路设置为交通安全严管路段的通告》（2026-08-19）核实；送站机动车按指定区域即停即走。不具法定效力，以现场标志和警方最新通告为准。</p>
   </div>
   <div class="sources">
     <h2>资料来源</h2>
     <a href="http://www.tszf.gov.cn/index.php?m=mobile&amp;a=show&amp;catid=52&amp;id=62712" rel="noopener" target="_blank">天水市公安局麦积分局关于将天水南站站前路设置为交通安全严管路段的通告（2026-08）</a>
-    <span style="display:block;font-size:11px;color:#92400e;margin-top:5px">边界几何：本页不绘制禁摩范围（有禁摩规定，但暂无可绘制几何）</span>
+    <span style="display:block;font-size:11px;color:#0f766e;margin-top:5px">边界几何：本页不绘制禁摩范围（该市市区不禁摩）</span>
   </div>
 </aside>
-<div class="credit">底图：腾讯地图 · GCJ-02 · 天水南站站前路禁摩 · 说明页（无几何）</div>
+<div class="credit">底图：腾讯地图 · GCJ-02 · 市区不禁摩（南站站前路严管）· 说明页</div>
 <div class="fatal" id="fatal"><div><strong>地图未能加载</strong><br>请检查网络后刷新。图层操作与坐标数据仍可正常使用。</div></div>
 <script>
 const RING_DATA = {"ring":[],"segments":[],"meta":{"mode":"none"}};
@@ -118,10 +118,10 @@ const BAN_RINGS = (RING_DATA.rings && RING_DATA.rings.length) ? RING_DATA.rings 
 const ROAD_SEGMENTS = RING_DATA.segments || [];
 const LANDMARKS = [];
 const CENTER = [34.57853, 105.725];
-const ZOOM = 12;
+const ZOOM = 11;
 const SCHEMATIC = false;
-const HAS_BAN = true;
-const STATUS_TEXT = "天水南站站前路禁摩 · 说明页（无几何） · 供参考，非权威边界";
+const HAS_BAN = false;
+const STATUS_TEXT = "市区不禁摩（南站站前路严管）· 说明页 · 供参考，非权威边界";
 let map, polygonLayer, roadLayer, roadLabelLayer, labelLayer, clickLayer, bounds, bound=false, activeRing=BAN_PATH.map(p=>[p[0],p[1]]);
 
 function setStatus(t,w){const e=document.getElementById('status');if(!e)return;e.textContent=t;e.className=w?'status warn':'status';}

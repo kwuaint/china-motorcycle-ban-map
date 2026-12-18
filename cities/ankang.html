@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>安康禁摩规定 · 说明页 · 腾讯地图叠加</title>
+<title>安康不禁摩 · 通行说明 · 腾讯地图叠加</title>
 <style>
 :root{--accent:#d6006e;--accent-soft:rgba(214,0,110,.14);--ink:#1f2430;--muted:#6b7280;--line:#e5e7eb;--paper:#ffffff;--ok:#0f766e;--warn:#b42318}
 *{box-sizing:border-box}
@@ -60,21 +60,21 @@ body.nogeo .toggles label.tgl-poly,body.nogeo .toggles label.tgl-road,body.nogeo
 </style>
 <script src="https://map.qq.com/api/gljs?v=1.exp&key=OB4BZ-D4W3U-B7VVO-4PJWW-6TKDJ-WPB77"></script>
 </head>
-<body class="nogeo">
+<body class="noban">
 <div id="map"></div>
 
 <aside class="panel">
   <div class="eyebrow">腾讯地图 · 政策区域叠加</div>
-  <h1>安康禁摩规定 · 说明页</h1>
+  <h1>安康不禁摩 · 通行说明</h1>
   <div class="badges">
-    <span class="badge hot">临江路全段禁行</span>
+    <span class="badge hot">无常态二轮禁摩</span>
     <span class="badge">关于城区临江路（西津汉江大桥至316国道老君关桥下）道路全段实行通行限制的通告（</span>
     <span class="badge">GCJ-02</span>
     <span class="badge">说明页 · 不绘制范围</span>
   </div>
   <div class="legend">
     <div class="swatch"></div>
-    <p>本页不绘制范围：安康城区临江路全段（西津汉江大桥至316国道老君关桥下）禁止汽车、摩托车、电动车、三轮车等所有车辆通行；其余城区道路无常态禁摩。<span class="sub">依据安康市公安局、安康市住房和城乡建设局《关于城区临江路（西津汉江大桥至316国道老君关桥下）道路全段实行通行限制的通告》（2023-06-01施行）。</span></p>
+    <p>安康城区没有常态化二轮摩托车禁行规定，本页不绘制禁摩范围。<span class="sub">临江路（西津汉江大桥至316国道老君关桥下）为汉江边人行／健身步道，禁止包括摩托车在内的所有车辆通行，属步道全车种禁行，并非针对二轮摩托的禁摩；其余城区道路二轮摩托可正常通行。</span></p>
   </div>
   <div class="controls">
     <h2>图层与操作</h2>
@@ -101,15 +101,15 @@ body.nogeo .toggles label.tgl-poly,body.nogeo .toggles label.tgl-road,body.nogeo
   </div>
   <div class="warning">
     <h2>精度与免责</h2>
-    <p>临江路为汉江边人行步道/健身步道，OSM 无同名道路数据，故不绘制线；公安、消防、执法、救护等特种车辆及市政、园林、环卫作业车辆除外。不具法定效力，以现场标志为准。</p>
+    <p>依据安康市公安局、安康市住房和城乡建设局《关于城区临江路（西津汉江大桥至316国道老君关桥下）道路全段实行通行限制的通告》（2023-06-01施行）核实；公安、消防、执法、救护等特种车辆及市政、园林、环卫作业车辆除外。不具法定效力，以现场标志和警方最新通告为准。</p>
   </div>
   <div class="sources">
     <h2>资料来源</h2>
     <a href="https://www.ankang.gov.cn/Content-2575576.html" rel="noopener" target="_blank">关于城区临江路（西津汉江大桥至316国道老君关桥下）道路全段实行通行限制的通告（2023-05）</a>
-    <span style="display:block;font-size:11px;color:#92400e;margin-top:5px">边界几何：本页不绘制禁摩范围（有禁摩规定，但暂无可绘制几何）</span>
+    <span style="display:block;font-size:11px;color:#0f766e;margin-top:5px">边界几何：本页不绘制禁摩范围（该市市区不禁摩）</span>
   </div>
 </aside>
-<div class="credit">底图：腾讯地图 · GCJ-02 · 临江路全段禁行 · 说明页（无几何）</div>
+<div class="credit">底图：腾讯地图 · GCJ-02 · 市区不禁摩（临江路步道禁所有车辆）· 说明页</div>
 <div class="fatal" id="fatal"><div><strong>地图未能加载</strong><br>请检查网络后刷新。图层操作与坐标数据仍可正常使用。</div></div>
 <script>
 const RING_DATA = {"ring":[],"segments":[],"meta":{"mode":"none"}};
@@ -118,10 +118,10 @@ const BAN_RINGS = (RING_DATA.rings && RING_DATA.rings.length) ? RING_DATA.rings 
 const ROAD_SEGMENTS = RING_DATA.segments || [];
 const LANDMARKS = [];
 const CENTER = [32.6903, 109.02927];
-const ZOOM = 12;
+const ZOOM = 11;
 const SCHEMATIC = false;
-const HAS_BAN = true;
-const STATUS_TEXT = "临江路全段禁行 · 说明页（无几何） · 供参考，非权威边界";
+const HAS_BAN = false;
+const STATUS_TEXT = "市区不禁摩（临江路步道禁所有车辆）· 说明页 · 供参考，非权威边界";
 let map, polygonLayer, roadLayer, roadLabelLayer, labelLayer, clickLayer, bounds, bound=false, activeRing=BAN_PATH.map(p=>[p[0],p[1]]);
 
 function setStatus(t,w){const e=document.getElementById('status');if(!e)return;e.textContent=t;e.className=w?'status warn':'status';}
