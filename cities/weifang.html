@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>潍坊禁摩区域 · 腾讯地图叠加</title>
+<title>潍坊禁摩/限行路段 · 腾讯地图叠加</title>
 <style>
 :root{--accent:#d6006e;--accent-soft:rgba(214,0,110,.14);--ink:#1f2430;--muted:#6b7280;--line:#e5e7eb;--paper:#ffffff;--ok:#0f766e;--warn:#b42318}
 *{box-sizing:border-box}
@@ -52,31 +52,35 @@ body.noban .legend .swatch{display:none}
 body.noban .toggles label.tgl-poly,body.noban .probe{display:none}
 body.noban:not(.lineonly) .toggles label.tgl-road,body.noban:not(.lineonly) .legend .swatch{display:none}
 body.lineonly .legend .swatch{background:transparent;border:0;border-top:3px solid var(--accent);border-radius:0;height:0;margin-top:12px}
+body.lineonly .toggles label.tgl-poly{display:none}
+body.nogeo .legend{background:#fffbeb;border-color:#fde68a}
+body.nogeo .legend .swatch{display:none}
+body.nogeo .toggles label.tgl-poly,body.nogeo .toggles label.tgl-road,body.nogeo .probe{display:none}
 @media (max-width:760px){.panel{left:8px;right:8px;top:auto;bottom:8px;width:auto;max-height:46vh;padding:14px}.credit{display:none}}
 </style>
 <script src="https://map.qq.com/api/gljs?v=1.exp&key=OB4BZ-D4W3U-B7VVO-4PJWW-6TKDJ-WPB77"></script>
 </head>
-<body class="noban lineonly">
+<body class="lineonly">
 <div id="map"></div>
 
 <aside class="panel">
   <div class="eyebrow">腾讯地图 · 政策区域叠加</div>
-  <h1>潍坊禁摩区域</h1>
+  <h1>潍坊禁摩/限行路段</h1>
   <div class="badges">
     <span class="badge hot">高架路禁摩</span>
     <span class="badge">潍坊市公安局交通警察支队关于宝通街快速路限制通行的规定（2021-12-27公告</span>
     <span class="badge">GCJ-02</span>
-    <span class="badge">线状禁摩路段 · 不闭合</span>
+    <span class="badge">线状禁摩/限行路段 · 不闭合</span>
   </div>
   <div class="legend">
     <div class="swatch"></div>
-    <p>紫红色线为官方通告列明的禁摩/限行路段；本城没有统一闭合禁摩面，因此不绘制面状范围。<span class="sub">宝通街（和平路—志远路）高架路禁止摩托车通行，地面道路可正常通行；噪声超过 80 分贝的机动车另有分时段禁行。</span></p>
+    <p>紫红色线为官方通告列明的禁摩/限行路段；本页仅按路段绘制，不构成闭合禁摩面，不做面状范围判定。<span class="sub">宝通街（和平路—志远路）高架路禁止摩托车通行，地面道路可正常通行；噪声超过 80 分贝的机动车另有分时段禁行。</span></p>
   </div>
   <div class="controls">
     <h2>图层与操作</h2>
     <div class="toggles">
       <label class="tgl-poly"><input checked id="tglPoly" type="checkbox">禁摩多边形</label>
-      <label class="tgl-road"><input checked id="tglRoad" type="checkbox">边界道路</label>
+      <label class="tgl-road"><input checked id="tglRoad" type="checkbox">禁摩/限行路段</label>
       <label><input checked id="tglLabel" type="checkbox">参考地标</label>
     </div>
     <div class="btns">
@@ -88,11 +92,11 @@ body.lineonly .legend .swatch{background:transparent;border:0;border-top:3px sol
   <div class="status" id="status">正在加载边界几何…</div>
   <div class="probe">
     <h2>点击地图测一测</h2>
-    <p>本页仅绘制禁摩路段，不做面状范围判定。</p>
+    <p>本页仅绘制禁摩/限行路段，不做面状范围判定。</p>
     <div class="result" id="result">尚未选点 · 点击地图后显示结果</div>
   </div>
   <div class="roads">
-    <h2>通告中的边界道路 / 区域</h2>
+    <h2>通告中的禁摩/限行路段</h2>
     <p>潍坊市区无全域摩托车禁行规定。现行限制：宝通街（和平路—志远路）高架路禁止摩托车通行（地面路可通行）；噪声超过80分贝的机动车限时段禁行。</p>
   </div>
   <div class="warning">
@@ -107,7 +111,7 @@ body.lineonly .legend .swatch{background:transparent;border:0;border-top:3px sol
     <a href="https://www.openstreetmap.org/copyright" rel="noopener" target="_blank">路段几何：OpenStreetMap 贡献者（ODbL，经 GCJ-02 转换）</a>
   </div>
 </aside>
-<div class="credit">底图：腾讯地图 · GCJ-02 · 已绘制宝通街高架禁摩路段 · 非闭合禁摩面</div>
+<div class="credit">底图：腾讯地图 · GCJ-02 · 已绘制宝通街高架禁摩路段 · 线状路段（不构成面）</div>
 <div class="fatal" id="fatal"><div><strong>地图未能加载</strong><br>请检查网络后刷新。图层操作与坐标数据仍可正常使用。</div></div>
 <script>
 const RING_DATA = {"ring":[],"segments":[{"name":"宝通街高架路（禁摩，地面可通行）","path":[[36.670374,119.093599],[36.670405,119.091487],[36.670329,119.099206],[36.67034,119.10094],[36.67041,119.102946],[36.670676,119.107198],[36.671037,119.111979],[36.671212,119.115055],[36.672292,119.13122],[36.672333,119.13205],[36.67252,119.134577],[36.67264,119.135447],[36.672741,119.135896],[36.672926,119.136506],[36.673165,119.13719],[36.673578,119.138007],[36.673882,119.138491],[36.674279,119.139038],[36.675545,119.140444],[36.678059,119.143144],[36.678922,119.144175],[36.679412,119.144992],[36.679752,119.145704],[36.6801,119.146573],[36.680321,119.147429],[36.680497,119.148466],[36.680549,119.149592],[36.680455,119.167565],[36.680474,119.174438],[36.680404,119.184894],[36.680408,119.189768],[36.680388,119.192104]],"length_km":9.52}],"meta":{"mode":"line","points":32,"segments":1,"length_km":9.5,"method":"OpenStreetMap named road chains, WGS-84 to GCJ-02"}};
@@ -116,10 +120,10 @@ const BAN_RINGS = (RING_DATA.rings && RING_DATA.rings.length) ? RING_DATA.rings 
 const ROAD_SEGMENTS = RING_DATA.segments || [];
 const LANDMARKS = [];
 const CENTER = [36.7073, 126.7069];
-const ZOOM = 11;
+const ZOOM = 12;
 const SCHEMATIC = false;
-const HAS_BAN = false;
-const STATUS_TEXT = "已绘制宝通街高架禁摩路段 · 非闭合禁摩面 · 供参考，非权威边界";
+const HAS_BAN = true;
+const STATUS_TEXT = "已绘制宝通街高架禁摩路段 · 线状路段（不构成面） · 供参考，非权威边界";
 let map, polygonLayer, roadLayer, roadLabelLayer, labelLayer, clickLayer, bounds, bound=false, activeRing=BAN_PATH.map(p=>[p[0],p[1]]);
 
 function setStatus(t,w){const e=document.getElementById('status');if(!e)return;e.textContent=t;e.className=w?'status warn':'status';}

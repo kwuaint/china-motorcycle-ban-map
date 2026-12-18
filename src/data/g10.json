@@ -106,7 +106,7 @@
   "has_ban": true,
   "notice_title": "库尔勒市关于大排量摩托车在城区道路实行限行管理的通告（2025-05-13）",
   "notice_url": "https://www.xjkel.gov.cn/xjkrls/c111515/202505/70953fe8ccfe40fb8bd7458cf5749e6e.shtml",
-  "boundary_type": "admin_area",
+  "boundary_type": "road_list",
   "roads": [
    "新城北路",
    "石化路",

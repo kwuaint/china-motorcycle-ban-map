@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>廊坊禁摩区域 · 腾讯地图叠加</title>
+<title>廊坊禁摩/限行路段 · 腾讯地图叠加</title>
 <style>
 :root{--accent:#d6006e;--accent-soft:rgba(214,0,110,.14);--ink:#1f2430;--muted:#6b7280;--line:#e5e7eb;--paper:#ffffff;--ok:#0f766e;--warn:#b42318}
 *{box-sizing:border-box}
@@ -52,21 +52,25 @@ body.noban .legend .swatch{display:none}
 body.noban .toggles label.tgl-poly,body.noban .probe{display:none}
 body.noban:not(.lineonly) .toggles label.tgl-road,body.noban:not(.lineonly) .legend .swatch{display:none}
 body.lineonly .legend .swatch{background:transparent;border:0;border-top:3px solid var(--accent);border-radius:0;height:0;margin-top:12px}
+body.lineonly .toggles label.tgl-poly{display:none}
+body.nogeo .legend{background:#fffbeb;border-color:#fde68a}
+body.nogeo .legend .swatch{display:none}
+body.nogeo .toggles label.tgl-poly,body.nogeo .toggles label.tgl-road,body.nogeo .probe{display:none}
 @media (max-width:760px){.panel{left:8px;right:8px;top:auto;bottom:8px;width:auto;max-height:46vh;padding:14px}.credit{display:none}}
 </style>
 <script src="https://map.qq.com/api/gljs?v=1.exp&key=OB4BZ-D4W3U-B7VVO-4PJWW-6TKDJ-WPB77"></script>
 </head>
-<body class="">
+<body class="lineonly">
 <div id="map"></div>
 
 <aside class="panel">
   <div class="eyebrow">腾讯地图 · 政策区域叠加</div>
-  <h1>廊坊禁摩区域</h1>
+  <h1>廊坊禁摩/限行路段</h1>
   <div class="badges">
     <span class="badge hot">按时段/路段限行</span>
     <span class="badge">廊坊市公安局关于市区部分路段禁止摩托车、人力三轮车通行的公告</span>
     <span class="badge">GCJ-02</span>
-    <span class="badge">线状禁摩路段 · 不闭合</span>
+    <span class="badge">线状禁摩/限行路段 · 不闭合</span>
   </div>
   <div class="legend">
     <div class="swatch"></div>
@@ -76,7 +80,7 @@ body.lineonly .legend .swatch{background:transparent;border:0;border-top:3px sol
     <h2>图层与操作</h2>
     <div class="toggles">
       <label class="tgl-poly"><input checked id="tglPoly" type="checkbox">禁摩多边形</label>
-      <label class="tgl-road"><input checked id="tglRoad" type="checkbox">边界道路</label>
+      <label class="tgl-road"><input checked id="tglRoad" type="checkbox">禁摩/限行路段</label>
       <label><input checked id="tglLabel" type="checkbox">参考地标</label>
     </div>
     <div class="btns">
@@ -88,11 +92,11 @@ body.lineonly .legend .swatch{background:transparent;border:0;border-top:3px sol
   <div class="status" id="status">正在加载边界几何…</div>
   <div class="probe">
     <h2>点击地图测一测</h2>
-    <p>本页仅绘制禁摩路段，不做面状范围判定。</p>
+    <p>本页仅绘制禁摩/限行路段，不做面状范围判定。</p>
     <div class="result" id="result">尚未选点 · 点击地图后显示结果</div>
   </div>
   <div class="roads">
-    <h2>通告中的边界道路 / 区域</h2>
+    <h2>通告中的禁摩/限行路段</h2>
     <p>每日7:00—19:00，市区新华路（南起解放道、北至广阳道）、金光道（东起新开路、西至银河北路）、爱民道（东起新开路、西至银河北路）、银河路（南起金光道、北至爱民道）禁止二、三轮摩托车及轻便摩托车通行；各路口允许穿行。</p>
   </div>
   <div class="warning">
@@ -106,7 +110,7 @@ body.lineonly .legend .swatch{background:transparent;border:0;border-top:3px sol
     <a href="https://www.openstreetmap.org/copyright" rel="noopener" target="_blank">路段几何：OpenStreetMap 贡献者（ODbL，经 GCJ-02 转换）</a>
   </div>
 </aside>
-<div class="credit">底图：腾讯地图 · GCJ-02 · 市区四条主干道分时段禁摩路段 · 非闭合禁摩面</div>
+<div class="credit">底图：腾讯地图 · GCJ-02 · 市区四条主干道分时段禁摩路段 · 线状路段（不构成面）</div>
 <div class="fatal" id="fatal"><div><strong>地图未能加载</strong><br>请检查网络后刷新。图层操作与坐标数据仍可正常使用。</div></div>
 <script>
 const RING_DATA = {"ring":[],"segments":[{"name":"新华路 解放道—广阳道（7:00—19:00）","path":[[39.511999,116.709431],[39.515537,116.709018],[39.517859,116.708708],[39.520666,116.708378],[39.527358,116.707509],[39.531305,116.707077],[39.533417,116.706775],[39.550146,116.704716],[39.556537,116.703986],[39.557054,116.703909],[39.56558,116.702874],[39.579319,116.701488]],"length_km":7.47},{"name":"金光道 新开路—银河北路（7:00—19:00）","path":[[39.519669,116.697447],[39.519587,116.696089],[39.519525,116.694581],[39.519438,116.693432],[39.519336,116.692429],[39.518977,116.689807],[39.519669,116.697447],[39.519778,116.699336],[39.519948,116.701224],[39.520225,116.703807],[39.522591,116.727761],[39.524385,116.745278],[39.524504,116.745239],[39.523831,116.738632]],"length_km":6.03},{"name":"银河路 金光道—爱民道（7:00—19:00）","path":[[39.561818,116.694129],[39.55822,116.694663],[39.551917,116.695508],[39.549423,116.695924]],"length_km":1.38}],"meta":{"mode":"line","method":"官方通告四至/路段，OSM 真实路网，WGS-84 转 GCJ-02；路段不强行闭环","areas":[],"area_km2":0,"points":30,"segments":3,"length_km":14.9}};
@@ -118,7 +122,7 @@ const CENTER = [39.52393, 116.70444];
 const ZOOM = 12;
 const SCHEMATIC = false;
 const HAS_BAN = true;
-const STATUS_TEXT = "市区四条主干道分时段禁摩路段 · 非闭合禁摩面 · 供参考，非权威边界";
+const STATUS_TEXT = "市区四条主干道分时段禁摩路段 · 线状路段（不构成面） · 供参考，非权威边界";
 let map, polygonLayer, roadLayer, roadLabelLayer, labelLayer, clickLayer, bounds, bound=false, activeRing=BAN_PATH.map(p=>[p[0],p[1]]);
 
 function setStatus(t,w){const e=document.getElementById('status');if(!e)return;e.textContent=t;e.className=w?'status warn':'status';}

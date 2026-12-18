@@ -153,7 +153,7 @@
  },
  {
   "city": "潍坊",
-  "has_ban": false,
+  "has_ban": true,
   "notice_title": "潍坊市公安局交通警察支队关于宝通街快速路限制通行的规定（2021-12-27公告）",
   "notice_url": "https://mp.weixin.qq.com/s?__biz=MzA4MjM5MTMyMQ==&mid=2653028369&idx=1&sn=9ac3f757330aadc77d52b7b16b132cb8",
   "boundary_type": "none",

@@ -359,9 +359,20 @@ def render_city(c, ring_data, status, out, overrides=None):
         schem_reason = '该市按环路/快速路管理，无单一合围道路清单'
     else:
         schem_reason = '该市按行政区全域管理，无合围道路清单'
+    mode = ring_data['meta'].get('mode', 'road')
+    if mode == 'line':
+        display_title = city + '禁摩/限行路段'
+    elif mode == 'none' and not has_ban:
+        display_title = city + '不禁摩 · 通行说明'
+    elif mode == 'none' and has_ban:
+        display_title = city + '禁摩规定 · 说明页'
+    else:
+        display_title = city + '禁摩区域'
+    clean_status = status.replace('非闭合禁摩面', '线状路段（不构成面）')
     data = {
         'city': city,
-        'title': city + '禁摩区域',
+        'title': display_title,
+        'h1': display_title,
         'has_ban': bool(has_ban),
         'center': center,
         'zoom': 11 if not has_ban else (12 if not schematic else 11),
@@ -378,13 +389,23 @@ def render_city(c, ring_data, status, out, overrides=None):
                        ('本图为技术性重建，边界由通告道路名在 OpenStreetMap 路网上自动匹配生成，未经逐路口人工核对，可能存在偏差；不具法定效力，以现场标志和警方最新通告为准。'
                         if not schematic else
                         ('%s。图中虚线范围为城市示意，不代表真实边界；本页的通告内容、道路清单与来源链接均已核实，可作信息参考，但不构成通行建议，以现场标志和警方最新通告为准。' % schem_reason))),
-        'status_text': status + ' · 供参考，非权威边界',
+        'status_text': clean_status + ' · 供参考，非权威边界',
         'sources': sources,
         'landmarks': [],
         'ring_data': ring_data,
-        'credit': '底图：腾讯地图 · GCJ-02 · ' + status,
+        'credit': '底图：腾讯地图 · GCJ-02 · ' + clean_status,
     }
     data.update(overrides)
+    if mode == 'line':
+        data['boundary_badge'] = '线状禁摩/限行路段 · 不闭合'
+        data['toggle_road'] = '禁摩/限行路段'
+        data['roads_heading'] = '通告中的禁摩/限行路段'
+    elif mode == 'none':
+        data['boundary_badge'] = '说明页 · 不绘制范围'
+        data['roads_heading'] = '通告内容与限制说明'
+    else:
+        data['toggle_road'] = '边界道路'
+        data['roads_heading'] = '通告中的边界道路 / 区域'
     n = render(data, out)
     return {'bytes': n, 'status': status, 'points': len(ring),
             'mode': ring_data['meta'].get('mode', 'road'),

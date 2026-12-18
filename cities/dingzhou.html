@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>定州禁摩区域 · 腾讯地图叠加</title>
+<title>定州禁摩/限行路段 · 腾讯地图叠加</title>
 <style>
 :root{--accent:#d6006e;--accent-soft:rgba(214,0,110,.14);--ink:#1f2430;--muted:#6b7280;--line:#e5e7eb;--paper:#ffffff;--ok:#0f766e;--warn:#b42318}
 *{box-sizing:border-box}
@@ -52,21 +52,25 @@ body.noban .legend .swatch{display:none}
 body.noban .toggles label.tgl-poly,body.noban .probe{display:none}
 body.noban:not(.lineonly) .toggles label.tgl-road,body.noban:not(.lineonly) .legend .swatch{display:none}
 body.lineonly .legend .swatch{background:transparent;border:0;border-top:3px solid var(--accent);border-radius:0;height:0;margin-top:12px}
+body.lineonly .toggles label.tgl-poly{display:none}
+body.nogeo .legend{background:#fffbeb;border-color:#fde68a}
+body.nogeo .legend .swatch{display:none}
+body.nogeo .toggles label.tgl-poly,body.nogeo .toggles label.tgl-road,body.nogeo .probe{display:none}
 @media (max-width:760px){.panel{left:8px;right:8px;top:auto;bottom:8px;width:auto;max-height:46vh;padding:14px}.credit{display:none}}
 </style>
 <script src="https://map.qq.com/api/gljs?v=1.exp&key=OB4BZ-D4W3U-B7VVO-4PJWW-6TKDJ-WPB77"></script>
 </head>
-<body class="">
+<body class="lineonly">
 <div id="map"></div>
 
 <aside class="panel">
   <div class="eyebrow">腾讯地图 · 政策区域叠加</div>
-  <h1>定州禁摩区域</h1>
+  <h1>定州禁摩/限行路段</h1>
   <div class="badges">
     <span class="badge hot">夜间大排量限行</span>
     <span class="badge">定州市公安局 定州市生态环境局关于加强摩托车城市通行管理的通告</span>
     <span class="badge">GCJ-02</span>
-    <span class="badge">线状禁摩路段 · 不闭合</span>
+    <span class="badge">线状禁摩/限行路段 · 不闭合</span>
   </div>
   <div class="legend">
     <div class="swatch"></div>
@@ -76,7 +80,7 @@ body.lineonly .legend .swatch{background:transparent;border:0;border-top:3px sol
     <h2>图层与操作</h2>
     <div class="toggles">
       <label class="tgl-poly"><input checked id="tglPoly" type="checkbox">禁摩多边形</label>
-      <label class="tgl-road"><input checked id="tglRoad" type="checkbox">边界道路</label>
+      <label class="tgl-road"><input checked id="tglRoad" type="checkbox">禁摩/限行路段</label>
       <label><input checked id="tglLabel" type="checkbox">参考地标</label>
     </div>
     <div class="btns">
@@ -88,11 +92,11 @@ body.lineonly .legend .swatch{background:transparent;border:0;border-top:3px sol
   <div class="status" id="status">正在加载边界几何…</div>
   <div class="probe">
     <h2>点击地图测一测</h2>
-    <p>本页仅绘制禁摩路段，不做面状范围判定。</p>
+    <p>本页仅绘制禁摩/限行路段，不做面状范围判定。</p>
     <div class="result" id="result">尚未选点 · 点击地图后显示结果</div>
   </div>
   <div class="roads">
-    <h2>通告中的边界道路 / 区域</h2>
+    <h2>通告中的禁摩/限行路段</h2>
     <p>每日21:00至次日6:00，排量大于400cc（含）的摩托车在主城区限行：107国道东环路以西、107国道南环路以北、107国道与清风北街交叉口以南（不含107国道）、胜利街以东（不含胜利街）、军工路胜利街以东。</p>
   </div>
   <div class="warning">
@@ -106,7 +110,7 @@ body.lineonly .legend .swatch{background:transparent;border:0;border-top:3px sol
     <a href="https://www.openstreetmap.org/copyright" rel="noopener" target="_blank">路段几何：OpenStreetMap 贡献者（ODbL，经 GCJ-02 转换）</a>
   </div>
 </aside>
-<div class="credit">底图：腾讯地图 · GCJ-02 · 主城区夜间大排量限行边界路段 · 非闭合禁摩面</div>
+<div class="credit">底图：腾讯地图 · GCJ-02 · 主城区夜间大排量限行边界路段 · 线状路段（不构成面）</div>
 <div class="fatal" id="fatal"><div><strong>地图未能加载</strong><br>请检查网络后刷新。图层操作与坐标数据仍可正常使用。</div></div>
 <script>
 const RING_DATA = {"ring":[],"segments":[{"name":"限行区西界 清风北街（21:00—6:00，≥400cc）","path":[[38.515396,114.992916],[38.521527,114.994588],[38.52676,114.99608],[38.531066,114.997476],[38.533462,114.998308],[38.541274,115.001172],[38.542009,115.001493],[38.542505,115.001785],[38.542648,115.001905]],"length_km":3.11},{"name":"限行区东界 军工路（21:00—6:00，≥400cc）","path":[[38.538243,114.955095],[38.534722,114.959335],[38.532547,114.96185],[38.531298,114.963368],[38.530976,114.963795],[38.530695,114.964183],[38.530488,114.964522],[38.530162,114.96513],[38.529905,114.965633],[38.528893,114.967802]],"length_km":1.52}],"meta":{"mode":"line","method":"官方通告四至/路段，OSM 真实路网，WGS-84 转 GCJ-02；路段不强行闭环","areas":[],"area_km2":0,"points":19,"segments":2,"length_km":4.6}};
@@ -118,7 +122,7 @@ const CENTER = [38.51889, 114.99306];
 const ZOOM = 12;
 const SCHEMATIC = false;
 const HAS_BAN = true;
-const STATUS_TEXT = "主城区夜间大排量限行边界路段 · 非闭合禁摩面 · 供参考，非权威边界";
+const STATUS_TEXT = "主城区夜间大排量限行边界路段 · 线状路段（不构成面） · 供参考，非权威边界";
 let map, polygonLayer, roadLayer, roadLabelLayer, labelLayer, clickLayer, bounds, bound=false, activeRing=BAN_PATH.map(p=>[p[0],p[1]]);
 
 function setStatus(t,w){const e=document.getElementById('status');if(!e)return;e.textContent=t;e.className=w?'status warn':'status';}

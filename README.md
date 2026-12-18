@@ -16,8 +16,8 @@ provincial-level administrative region (31 regions covered). Each city is a stan
 | Notices, regulations, road lists, official source links | Verified city by city against official sources |
 | Real, geometry-derived boundary polygons | **54 cities** (see table below) |
 | Schematic / pending-verification pages | **0 cities** — none remain |
-| 50 cities with linear restrictions only | Notice pages with **drawn ban road segments**, no polygon and no point-in-area test |
-| 203 cities with no drawable restriction | Notice-only pages, **no polygon and no point-in-area test** |
+| 48 cities with linear restrictions only | Notice pages with **drawn ban road segments**, no polygon and no point-in-area test |
+| 205 notice-only pages | 202 cities with no city-level motorcycle ban (incl. Lhasa, Yinchuan: expressway-only ban) + 3 with a restriction that has no drawable geometry; **no polygon and no point-in-area test** |
 
 Cities whose boundary is now traced on the real OpenStreetMap road network:
 
@@ -86,15 +86,16 @@ Several cities need a note on representation:
   Twelve older polygon layers (Fuzhou, Quanzhou, Ningbo, Jiaxing, Huizhou, Nantong, Wenzhou,
   Yangzhou, Hefei, Guiyang, Shaoxing, Qingdao) were still stored in raw WGS-84, so they rendered
   about 500 m south-west of the Tencent (GCJ-02) basemap roads; all were converted to GCJ-02.
-  All 54 polygon pages and 50 line pages now share the GCJ-02 datum; the remaining high-latitude
+  All 54 polygon pages and 48 line pages now share the GCJ-02 datum; the remaining high-latitude
   layers were verified aligned to OSM roads / administrative borders.
-- **Beijing, Xi'an, Jinan, Xining, Urumqi, Chongqing, Jinhua, Taizhou, Weifang, Lhasa, Yinchuan,
-  Tangshan, Zhangjiakou, Chengde, Langfang and Dingzhou** have no single closed ban polygon: their
-  latest official rules are plate-, road-, time-, vehicle- or displacement-based. Their pages remain
-  notice pages, but the restricted roads / expressways / tunnels are now drawn as magenta line segments
-  from the real OpenStreetMap network. No closed area is drawn and no point-in-area test is offered.
-  Seven remaining cities (Taiyuan, Hohhot, Lanzhou, Xingtai, Cangzhou, Hengshui and Xinji) have no
-  currently effective, publicly specified city ban roads, so their pages stay text-only.
+- **Beijing, Xi'an, Jinan, Xining, Urumqi, Chongqing, Jinhua, Taizhou, Weifang, Tangshan,
+  Zhangjiakou, Chengde, Langfang and Dingzhou** have no single closed ban polygon: their latest
+  official rules are plate-, road-, time-, vehicle- or displacement-based. Their pages are line pages,
+  drawing the restricted roads / expressways / tunnels as magenta line segments from the real
+  OpenStreetMap network. No closed area is drawn and no point-in-area test is offered.
+  Cities with no city-level motorcycle ban — Taiyuan, Hohhot, Lanzhou, Xingtai, Cangzhou, Hengshui,
+  Xinji, **Lhasa and Yinchuan** — are notice-only pages. Lhasa and Yinchuan have no city ban: the
+  expressway-only ban is a province/region-wide rule, so no highway lines are drawn on their pages.
 - **Shanxi province (10 cities verified from official sources)**: **Datong** has a closed old-city
   wall enclosure (three-wheel motorcycles banned 24h inside the walled city, drawn from the four gate
   inner streets); **Xinzhou, Yangquan and Yuncheng** have drawable line restrictions from real OSM
@@ -272,6 +273,12 @@ Several cities need a note on representation:
   (lon 117.30) sides are filled along the real network in the ring's direction. The 2nd Ring rule for
   non-local plates and the elevated-road/overpass bans are line- or plate-based and are not drawn.
 
+**Label consistency (2026-12-18)**: pages and index cards now use one classification — **禁摩区域**
+(polygon), **禁摩/限行路段** (line), **禁摩规定·说明页** (restriction exists but no drawable geometry),
+and **不禁摩·通行说明** (no city-level ban). Lhasa, Yinchuan and Weifang were fixed: Lhasa and
+Yinchuan are 市区不禁摩 (only the region-wide expressway ban applies) and stay notice-only without
+drawn highway lines; Weifang has a real city restriction (宝通街高架) and is counted as a line page.
+
 **Why many cities show no area**: a polygon needs the listed roads to form a *closed* loop in
 OpenStreetMap. Many notices only name the roads where riding is banned (not a closed perimeter), several
 listed roads do not exist under that name in OSM, and some ring roads change names at bridges and tunnels
@@ -284,8 +291,8 @@ notice-only page. Line-, time-, plate- and displacement-based rules are never fo
 | Page type | Count | Notes |
 | --- | --- | --- |
 | Enclosed area polygon | 54 | Traced from real OSM roads or official administrative borders (road-list / ring-road / admin-area bans) |
-| Line-only restriction | 50 | Official restricted roads drawn as magenta segments; no closed area and no point-in-area test |
-| Notice-only (no drawn geometry) | 203 | No standing city-wide two-wheeler ban, or a restriction whose geometry cannot be closed from real OSM roads |
+| Line-only restriction | 48 | Official restricted roads drawn as magenta segments; no closed area and no point-in-area test |
+| Notice-only (no drawn geometry) | 205 | 202 cities with no standing city-level two-wheeler ban (incl. expressway-only Lhasa/Yinchuan) + 3 with a restriction whose geometry cannot be built from real OSM roads |
 
 > Dalian (`dalian.html`) is classified as **restricted**, not lifted: under the 2025-04-21 notice local
 > plates may use most roads except 32 expressways, tunnels and viaducts, while **non-local plates are

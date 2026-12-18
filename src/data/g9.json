@@ -862,7 +862,7 @@
   "has_ban": true,
   "notice_title": "关于城区临江路（西津汉江大桥至316国道老君关桥下）道路全段实行通行限制的通告（2023-05）",
   "notice_url": "https://www.ankang.gov.cn/Content-2575576.html",
-  "boundary_type": "none",
+  "boundary_type": "road_list",
   "roads": [
    "临江路"
   ],
@@ -932,7 +932,7 @@
   "has_ban": true,
   "notice_title": "天水市公安局麦积分局关于将天水南站站前路设置为交通安全严管路段的通告（2026-08）",
   "notice_url": "http://www.tszf.gov.cn/index.php?m=mobile&a=show&catid=52&id=62712",
-  "boundary_type": "none",
+  "boundary_type": "road_list",
   "roads": [
    "站前路"
   ],

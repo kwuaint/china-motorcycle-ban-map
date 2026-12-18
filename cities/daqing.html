@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>大庆禁摩区域 · 腾讯地图叠加</title>
+<title>大庆不禁摩 · 通行说明 · 腾讯地图叠加</title>
 <style>
 :root{--accent:#d6006e;--accent-soft:rgba(214,0,110,.14);--ink:#1f2430;--muted:#6b7280;--line:#e5e7eb;--paper:#ffffff;--ok:#0f766e;--warn:#b42318}
 *{box-sizing:border-box}
@@ -52,6 +52,10 @@ body.noban .legend .swatch{display:none}
 body.noban .toggles label.tgl-poly,body.noban .probe{display:none}
 body.noban:not(.lineonly) .toggles label.tgl-road,body.noban:not(.lineonly) .legend .swatch{display:none}
 body.lineonly .legend .swatch{background:transparent;border:0;border-top:3px solid var(--accent);border-radius:0;height:0;margin-top:12px}
+body.lineonly .toggles label.tgl-poly{display:none}
+body.nogeo .legend{background:#fffbeb;border-color:#fde68a}
+body.nogeo .legend .swatch{display:none}
+body.nogeo .toggles label.tgl-poly,body.nogeo .toggles label.tgl-road,body.nogeo .probe{display:none}
 @media (max-width:760px){.panel{left:8px;right:8px;top:auto;bottom:8px;width:auto;max-height:46vh;padding:14px}.credit{display:none}}
 </style>
 <script src="https://map.qq.com/api/gljs?v=1.exp&key=OB4BZ-D4W3U-B7VVO-4PJWW-6TKDJ-WPB77"></script>
@@ -61,7 +65,7 @@ body.lineonly .legend .swatch{background:transparent;border:0;border-top:3px sol
 
 <aside class="panel">
   <div class="eyebrow">腾讯地图 · 政策区域叠加</div>
-  <h1>大庆禁摩区域</h1>
+  <h1>大庆不禁摩 · 通行说明</h1>
   <div class="badges">
     <span class="badge hot">无常态禁摩规定</span>
     <span class="badge">大庆市公安局关于摩托车不限行的答复</span>
@@ -92,7 +96,7 @@ body.lineonly .legend .swatch{background:transparent;border:0;border-top:3px sol
     <div class="result" id="result">尚未选点 · 点击地图后显示结果</div>
   </div>
   <div class="roads">
-    <h2>通告中的边界道路 / 区域</h2>
+    <h2>通告内容与限制说明</h2>
     <p>大庆市公安局2026年4月答复明确「大庆市对摩托车不限行，手续齐全可以上路」。2025-08禁行通告仅针对三轮机动车（世纪大道、龙华路、凤阳路、龙凤大街等），二轮摩托不受限。</p>
   </div>
   <div class="warning">
@@ -103,7 +107,7 @@ body.lineonly .legend .swatch{background:transparent;border:0;border-top:3px sol
     <h2>资料来源</h2>
     <a href="https://www.dqdaily.com/2026-04/16/content_8136872.htm" rel="noopener" target="_blank">大庆市公安局关于摩托车不限行的答复</a>
     <a href="大庆市公安局关于摩托车不限行的答复" rel="noopener" target="_blank">补充来源</a>
-    <span style="display:block;font-size:11px;color:#0f766e;margin-top:5px">边界几何：本页不绘制禁摩范围（该市无禁摩合围区）</span>
+    <span style="display:block;font-size:11px;color:#0f766e;margin-top:5px">边界几何：本页不绘制禁摩范围（该市市区不禁摩）</span>
   </div>
 </aside>
 <div class="credit">底图：腾讯地图 · GCJ-02 · 无常态禁摩规定 · 说明页</div>

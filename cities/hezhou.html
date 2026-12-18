@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>贺州禁摩区域 · 腾讯地图叠加</title>
+<title>贺州不禁摩 · 通行说明 · 腾讯地图叠加</title>
 <style>
 :root{--accent:#d6006e;--accent-soft:rgba(214,0,110,.14);--ink:#1f2430;--muted:#6b7280;--line:#e5e7eb;--paper:#ffffff;--ok:#0f766e;--warn:#b42318}
 *{box-sizing:border-box}
@@ -52,6 +52,10 @@ body.noban .legend .swatch{display:none}
 body.noban .toggles label.tgl-poly,body.noban .probe{display:none}
 body.noban:not(.lineonly) .toggles label.tgl-road,body.noban:not(.lineonly) .legend .swatch{display:none}
 body.lineonly .legend .swatch{background:transparent;border:0;border-top:3px solid var(--accent);border-radius:0;height:0;margin-top:12px}
+body.lineonly .toggles label.tgl-poly{display:none}
+body.nogeo .legend{background:#fffbeb;border-color:#fde68a}
+body.nogeo .legend .swatch{display:none}
+body.nogeo .toggles label.tgl-poly,body.nogeo .toggles label.tgl-road,body.nogeo .probe{display:none}
 @media (max-width:760px){.panel{left:8px;right:8px;top:auto;bottom:8px;width:auto;max-height:46vh;padding:14px}.credit{display:none}}
 </style>
 <script src="https://map.qq.com/api/gljs?v=1.exp&key=OB4BZ-D4W3U-B7VVO-4PJWW-6TKDJ-WPB77"></script>
@@ -61,7 +65,7 @@ body.lineonly .legend .swatch{background:transparent;border:0;border-top:3px sol
 
 <aside class="panel">
   <div class="eyebrow">腾讯地图 · 政策区域叠加</div>
-  <h1>贺州禁摩区域</h1>
+  <h1>贺州不禁摩 · 通行说明</h1>
   <div class="badges">
     <span class="badge hot">无常态二轮禁摩</span>
     <span class="badge">贺州市公安局交管支队交通管制通告（2026年，活动临时管制）</span>
@@ -92,7 +96,7 @@ body.lineonly .legend .swatch{background:transparent;border:0;border-top:3px sol
     <div class="result" id="result">尚未选点 · 点击地图后显示结果</div>
   </div>
   <div class="roads">
-    <h2>通告中的边界道路 / 区域</h2>
+    <h2>通告内容与限制说明</h2>
     <p>未检索到贺州市区常态二轮摩托车禁行区域官方通告；通告多为乡镇活动临时交通管制（含摩托车）及违法整治。</p>
   </div>
   <div class="warning">
@@ -102,7 +106,7 @@ body.lineonly .legend .swatch{background:transparent;border:0;border-top:3px sol
   <div class="sources">
     <h2>资料来源</h2>
     <a href="https://www.163.com/dy/article/LDT27F240514QR7D.html" rel="noopener" target="_blank">贺州市公安局交管支队交通管制通告（2026年，活动临时管制）</a>
-    <span style="display:block;font-size:11px;color:#0f766e;margin-top:5px">边界几何：本页不绘制禁摩范围（该市无禁摩合围区）</span>
+    <span style="display:block;font-size:11px;color:#0f766e;margin-top:5px">边界几何：本页不绘制禁摩范围（该市市区不禁摩）</span>
   </div>
 </aside>
 <div class="credit">底图：腾讯地图 · GCJ-02 · 无常态二轮禁摩规定 · 说明页</div>

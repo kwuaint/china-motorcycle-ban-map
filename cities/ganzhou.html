@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>赣州禁摩区域 · 腾讯地图叠加</title>
+<title>赣州禁摩/限行路段 · 腾讯地图叠加</title>
 <style>
 :root{--accent:#d6006e;--accent-soft:rgba(214,0,110,.14);--ink:#1f2430;--muted:#6b7280;--line:#e5e7eb;--paper:#ffffff;--ok:#0f766e;--warn:#b42318}
 *{box-sizing:border-box}
@@ -52,21 +52,25 @@ body.noban .legend .swatch{display:none}
 body.noban .toggles label.tgl-poly,body.noban .probe{display:none}
 body.noban:not(.lineonly) .toggles label.tgl-road,body.noban:not(.lineonly) .legend .swatch{display:none}
 body.lineonly .legend .swatch{background:transparent;border:0;border-top:3px solid var(--accent);border-radius:0;height:0;margin-top:12px}
+body.lineonly .toggles label.tgl-poly{display:none}
+body.nogeo .legend{background:#fffbeb;border-color:#fde68a}
+body.nogeo .legend .swatch{display:none}
+body.nogeo .toggles label.tgl-poly,body.nogeo .toggles label.tgl-road,body.nogeo .probe{display:none}
 @media (max-width:760px){.panel{left:8px;right:8px;top:auto;bottom:8px;width:auto;max-height:46vh;padding:14px}.credit{display:none}}
 </style>
 <script src="https://map.qq.com/api/gljs?v=1.exp&key=OB4BZ-D4W3U-B7VVO-4PJWW-6TKDJ-WPB77"></script>
 </head>
-<body class="">
+<body class="lineonly">
 <div id="map"></div>
 
 <aside class="panel">
   <div class="eyebrow">腾讯地图 · 政策区域叠加</div>
-  <h1>赣州禁摩区域</h1>
+  <h1>赣州禁摩/限行路段</h1>
   <div class="badges">
     <span class="badge hot">大排量夜间限行</span>
     <span class="badge">赣州市公安局章贡大队关于大排量摩托车夜间限制通行的公告</span>
     <span class="badge">GCJ-02</span>
-    <span class="badge">线状禁摩路段 · 不闭合</span>
+    <span class="badge">线状禁摩/限行路段 · 不闭合</span>
   </div>
   <div class="legend">
     <div class="swatch"></div>
@@ -76,7 +80,7 @@ body.lineonly .legend .swatch{background:transparent;border:0;border-top:3px sol
     <h2>图层与操作</h2>
     <div class="toggles">
       <label class="tgl-poly"><input checked id="tglPoly" type="checkbox">禁摩多边形</label>
-      <label class="tgl-road"><input checked id="tglRoad" type="checkbox">边界道路</label>
+      <label class="tgl-road"><input checked id="tglRoad" type="checkbox">禁摩/限行路段</label>
       <label><input checked id="tglLabel" type="checkbox">参考地标</label>
     </div>
     <div class="btns">
@@ -88,11 +92,11 @@ body.lineonly .legend .swatch{background:transparent;border:0;border-top:3px sol
   <div class="status" id="status">正在加载边界几何…</div>
   <div class="probe">
     <h2>点击地图测一测</h2>
-    <p>本页仅绘制禁摩路段，不做面状范围判定。</p>
+    <p>本页仅绘制禁摩/限行路段，不做面状范围判定。</p>
     <div class="result" id="result">尚未选点 · 点击地图后显示结果</div>
   </div>
   <div class="roads">
-    <h2>通告中的边界道路 / 区域</h2>
+    <h2>通告中的禁摩/限行路段</h2>
     <p>赣州章贡区对排量250CC及以上普通摩托车（踏板除外）实施夜间限行（每日22时至次日6时，2026-12-05起）：河套老城区（章江北大道、西津路、章贡路、八境路、濂溪路、中山路、赣江路、东郊路、天竺山路、红旗大道、双江大道、京九路、五洲大道及其合围区）与章江新区（章江南大道、梅关大道、橙香大道、兴国路、登峰大道、金秋路及其合围区），含跨江桥梁。图中画两片区界路作参考。</p>
   </div>
   <div class="warning">

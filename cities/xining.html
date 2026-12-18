@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>西宁禁摩区域 · 腾讯地图叠加</title>
+<title>西宁禁摩/限行路段 · 腾讯地图叠加</title>
 <style>
 :root{--accent:#d6006e;--accent-soft:rgba(214,0,110,.14);--ink:#1f2430;--muted:#6b7280;--line:#e5e7eb;--paper:#ffffff;--ok:#0f766e;--warn:#b42318}
 *{box-sizing:border-box}
@@ -52,31 +52,35 @@ body.noban .legend .swatch{display:none}
 body.noban .toggles label.tgl-poly,body.noban .probe{display:none}
 body.noban:not(.lineonly) .toggles label.tgl-road,body.noban:not(.lineonly) .legend .swatch{display:none}
 body.lineonly .legend .swatch{background:transparent;border:0;border-top:3px solid var(--accent);border-radius:0;height:0;margin-top:12px}
+body.lineonly .toggles label.tgl-poly{display:none}
+body.nogeo .legend{background:#fffbeb;border-color:#fde68a}
+body.nogeo .legend .swatch{display:none}
+body.nogeo .toggles label.tgl-poly,body.nogeo .toggles label.tgl-road,body.nogeo .probe{display:none}
 @media (max-width:760px){.panel{left:8px;right:8px;top:auto;bottom:8px;width:auto;max-height:46vh;padding:14px}.credit{display:none}}
 </style>
 <script src="https://map.qq.com/api/gljs?v=1.exp&key=OB4BZ-D4W3U-B7VVO-4PJWW-6TKDJ-WPB77"></script>
 </head>
-<body class="noban lineonly">
+<body class="lineonly">
 <div id="map"></div>
 
 <aside class="panel">
   <div class="eyebrow">腾讯地图 · 政策区域叠加</div>
-  <h1>西宁禁摩区域</h1>
+  <h1>西宁禁摩/限行路段</h1>
   <div class="badges">
     <span class="badge hot">已放宽 · 局部限行</span>
     <span class="badge">西宁市人民政府关于西宁市城区道路和车辆限行管理的通告（宁政〔2025〕14号）</span>
     <span class="badge">GCJ-02</span>
-    <span class="badge">线状禁摩路段 · 不闭合</span>
+    <span class="badge">线状禁摩/限行路段 · 不闭合</span>
   </div>
   <div class="legend">
     <div class="swatch"></div>
-    <p>紫红色线为官方通告列明的禁摩/限行路段；本城没有统一闭合禁摩面，因此不绘制面状范围。<span class="sub">每日7:00—21:00，东关大街、东大街、西大街、黄河路、凤凰山快速路主线及其连接匝道限制摩托车通行；所有高架桥、下穿隧道24小时禁止摩托车通行，地面道路可正常通行。原宁政〔2020〕20号已废止。</span></p>
+    <p>紫红色线为官方通告列明的禁摩/限行路段；本页仅按路段绘制，不构成闭合禁摩面，不做面状范围判定。<span class="sub">每日7:00—21:00，东关大街、东大街、西大街、黄河路、凤凰山快速路主线及其连接匝道限制摩托车通行；所有高架桥、下穿隧道24小时禁止摩托车通行，地面道路可正常通行。原宁政〔2020〕20号已废止。</span></p>
   </div>
   <div class="controls">
     <h2>图层与操作</h2>
     <div class="toggles">
       <label class="tgl-poly"><input checked id="tglPoly" type="checkbox">禁摩多边形</label>
-      <label class="tgl-road"><input checked id="tglRoad" type="checkbox">边界道路</label>
+      <label class="tgl-road"><input checked id="tglRoad" type="checkbox">禁摩/限行路段</label>
       <label><input checked id="tglLabel" type="checkbox">参考地标</label>
     </div>
     <div class="btns">
@@ -88,11 +92,11 @@ body.lineonly .legend .swatch{background:transparent;border:0;border-top:3px sol
   <div class="status" id="status">正在加载边界几何…</div>
   <div class="probe">
     <h2>点击地图测一测</h2>
-    <p>本页仅绘制禁摩路段，不做面状范围判定。</p>
+    <p>本页仅绘制禁摩/限行路段，不做面状范围判定。</p>
     <div class="result" id="result">尚未选点 · 点击地图后显示结果</div>
   </div>
   <div class="roads">
-    <h2>通告中的边界道路 / 区域</h2>
+    <h2>通告中的禁摩/限行路段</h2>
     <p>2025年3月放宽摩托车限行：东关大街、东大街、西大街、黄河路每日07:00-21:00限行；各高架桥、下穿隧道24小时禁行；其他道路允许摩托车正常通行，基本等同解禁。</p>
   </div>
   <div class="warning">
@@ -106,7 +110,7 @@ body.lineonly .legend .swatch{background:transparent;border:0;border-top:3px sol
     <a href="https://www.openstreetmap.org/copyright" rel="noopener" target="_blank">路段几何：OpenStreetMap 贡献者（ODbL，经 GCJ-02 转换）</a>
   </div>
 </aside>
-<div class="credit">底图：腾讯地图 · GCJ-02 · 已绘制限时道路与高架/隧道路段 · 非闭合禁摩面</div>
+<div class="credit">底图：腾讯地图 · GCJ-02 · 已绘制限时道路与高架/隧道路段 · 线状路段（不构成面）</div>
 <div class="fatal" id="fatal"><div><strong>地图未能加载</strong><br>请检查网络后刷新。图层操作与坐标数据仍可正常使用。</div></div>
 <script>
 const RING_DATA = {"ring":[],"segments":[{"name":"东大街（7:00—21:00）","path":[[36.577177,101.850622],[36.577536,101.84968],[36.578255,101.848192],[36.579542,101.845704],[36.580279,101.844388],[36.582465,101.84137],[36.583912,101.839465],[36.587693,101.834576],[36.587785,101.834498],[36.588198,101.833928],[36.594682,101.825495],[36.594898,101.825405],[36.600123,101.818869],[36.601843,101.816609],[36.606374,101.811518],[36.608148,101.809413],[36.61062,101.806584],[36.611449,101.805514],[36.611618,101.805315],[36.611754,101.805195],[36.613167,101.803314],[36.613776,101.802345],[36.614697,101.800692],[36.615014,101.800028],[36.616425,101.796777],[36.617617,101.794329],[36.617916,101.7938],[36.619278,101.791537],[36.619765,101.789759],[36.620162,101.788159],[36.620561,101.786689],[36.620489,101.783595]],"length_km":7.81},{"name":"西大街（7:00—21:00）","path":[[36.621193,101.77512],[36.621017,101.776037],[36.620917,101.776811],[36.62079,101.779223],[36.620451,101.783592]],"length_km":0.76},{"name":"黄河路（7:00—21:00）","path":[[36.622854,101.770847],[36.620742,101.768946],[36.625366,101.773086]],"length_km":0.92},{"name":"同仁路高架桥（24h）","path":[[36.634217,101.769692],[36.634742,101.770166],[36.635333,101.770633],[36.636893,101.771835],[36.637105,101.771991],[36.637221,101.772047],[36.637339,101.772073],[36.637462,101.772061],[36.637559,101.772022],[36.637844,101.771801],[36.638069,101.771671],[36.638303,101.771634],[36.638435,101.771657],[36.63856,101.771708],[36.634217,101.769692],[36.633134,101.768502],[36.632979,101.768399],[36.632794,101.768313],[36.631783,101.767311],[36.631413,101.766899],[36.631024,101.766528],[36.628855,101.765143],[36.626376,101.763862],[36.624375,101.762707],[36.622369,101.76139]],"length_km":2.58},{"name":"共和路高架桥（24h）","path":[[36.617113,101.802731],[36.614503,101.800939],[36.613305,101.800027],[36.610352,101.798041],[36.609569,101.797348],[36.608712,101.796388],[36.607845,101.795558],[36.605939,101.794123],[36.617575,101.803088],[36.618352,101.803825],[36.619584,101.805372],[36.619787,101.805669],[36.619929,101.80596],[36.620205,101.806447],[36.620509,101.806838],[36.620749,101.80703],[36.620905,101.807128]],"length_km":3.5},{"name":"海湖路高架桥（24h）","path":[[36.635449,101.734962],[36.63989,101.73746],[36.640056,101.737636],[36.644132,101.740124],[36.644201,101.740147]],"length_km":1.07}],"meta":{"mode":"line","points":87,"segments":6,"length_km":16.6,"method":"OpenStreetMap named road chains, WGS-84 to GCJ-02"}};
@@ -117,8 +121,8 @@ const LANDMARKS = [];
 const CENTER = [36.6171, 101.7782];
 const ZOOM = 12;
 const SCHEMATIC = false;
-const HAS_BAN = false;
-const STATUS_TEXT = "已绘制限时道路与高架/隧道路段 · 非闭合禁摩面 · 供参考，非权威边界";
+const HAS_BAN = true;
+const STATUS_TEXT = "已绘制限时道路与高架/隧道路段 · 线状路段（不构成面） · 供参考，非权威边界";
 let map, polygonLayer, roadLayer, roadLabelLayer, labelLayer, clickLayer, bounds, bound=false, activeRing=BAN_PATH.map(p=>[p[0],p[1]]);
 
 function setStatus(t,w){const e=document.getElementById('status');if(!e)return;e.textContent=t;e.className=w?'status warn':'status';}

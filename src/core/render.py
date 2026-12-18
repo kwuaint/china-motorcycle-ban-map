@@ -66,6 +66,10 @@ body.noban .legend .swatch{display:none}
 body.noban .toggles label.tgl-poly,body.noban .probe{display:none}
 body.noban:not(.lineonly) .toggles label.tgl-road,body.noban:not(.lineonly) .legend .swatch{display:none}
 body.lineonly .legend .swatch{background:transparent;border:0;border-top:3px solid var(--accent);border-radius:0;height:0;margin-top:12px}
+body.lineonly .toggles label.tgl-poly{display:none}
+body.nogeo .legend{background:#fffbeb;border-color:#fde68a}
+body.nogeo .legend .swatch{display:none}
+body.nogeo .toggles label.tgl-poly,body.nogeo .toggles label.tgl-road,body.nogeo .probe{display:none}
 @media (max-width:760px){.panel{left:8px;right:8px;top:auto;bottom:8px;width:auto;max-height:46vh;padding:14px}.credit{display:none}}
 </style>
 <script src="https://map.qq.com/api/gljs?v=1.exp&key=__TMAP_KEY__"></script>
@@ -75,7 +79,7 @@ body.lineonly .legend .swatch{background:transparent;border:0;border-top:3px sol
 __WATERMARK__
 <aside class="panel">
   <div class="eyebrow">腾讯地图 · 政策区域叠加</div>
-  <h1>__CITY__禁摩区域</h1>
+  <h1>__H1__</h1>
   <div class="badges">
     <span class="badge hot">__BADGE_HOT__</span>
     <span class="badge">__NOTICE_NO__</span>
@@ -90,7 +94,7 @@ __WATERMARK__
     <h2>图层与操作</h2>
     <div class="toggles">
       <label class="tgl-poly"><input checked id="tglPoly" type="checkbox">禁摩多边形</label>
-      <label class="tgl-road"><input checked id="tglRoad" type="checkbox">边界道路</label>
+      <label class="tgl-road"><input checked id="tglRoad" type="checkbox">__TOGGLE_ROAD__</label>
       <label><input checked id="tglLabel" type="checkbox">参考地标</label>
     </div>
     <div class="btns">
@@ -106,7 +110,7 @@ __WATERMARK__
     <div class="result" id="result">尚未选点 · 点击地图后显示结果</div>
   </div>
   <div class="roads">
-    <h2>通告中的边界道路 / 区域</h2>
+    <h2>__ROADS_HEADING__</h2>
     <p>__ROADS__</p>
   </div>
   <div class="warning">
@@ -242,7 +246,10 @@ def render(data, out_path):
     subs = {
         '__TMAP_KEY__': TMAP_KEY,
         '__TITLE__': html.escape(d.get('title', d['city'] + '城区禁摩区域')),
+        '__H1__': html.escape(d.get('h1', d.get('title', d['city'] + '城区禁摩区域'))),
         '__CITY__': html.escape(d['city']),
+        '__TOGGLE_ROAD__': html.escape(d.get('toggle_road', '边界道路')),
+        '__ROADS_HEADING__': html.escape(d.get('roads_heading', '通告中的边界道路 / 区域')),
         '__BADGE_HOT__': html.escape(d.get('badge_hot', '中心城区禁摩')),
         '__NOTICE_NO__': html.escape(d.get('notice_no', '以官方通告为准')),
         '__BOUNDARY_BADGE__': html.escape(d.get('boundary_badge', '路口直连 · 无行车实测')),
@@ -257,16 +264,18 @@ def render(data, out_path):
         '__CENTER__': json.dumps(d['center'], ensure_ascii=False),
         '__ZOOM__': str(d.get('zoom', 11)),
         '__STATUS_TEXT__': json.dumps(d.get('status_text', '已加载边界几何 · OpenStreetMap 真实路网 / 官方通告，仅供参考'), ensure_ascii=False),
-        '__PROBE_TEXT__': ('本页仅绘制禁摩路段，不做面状范围判定。'
+        '__PROBE_TEXT__': ('本页仅绘制禁摩/限行路段，不做面状范围判定。'
                            if d['ring_data'].get('meta', {}).get('mode') == 'line' else
-                           ('本页不绘制禁摩范围，无需测点。'
-                            if not d.get('has_ban', True) or not d['ring_data'].get('ring')
-                            else '点击任意位置，判断该点是否落在合围范围内。')),
+                           ('点击任意位置，判断该点是否落在合围范围内。'
+                            if d.get('has_ban', True) and d['ring_data'].get('ring')
+                            else '本页不绘制禁摩范围，无需测点。')),
         '__SCHEMATIC__': 'true' if d['ring_data'].get('meta', {}).get('mode') == 'schematic' else 'false',
         '__HAS_BAN__': 'true' if d.get('has_ban', True) else 'false',
-        '__BODY_CLASS__': ('noban lineonly' if not d.get('has_ban', True) and d['ring_data'].get('meta', {}).get('mode') == 'line' else
-                           'noban' if not d.get('has_ban', True) else
-                           ('schematic' if d['ring_data'].get('meta', {}).get('mode') == 'schematic' else '')),
+        '__BODY_CLASS__': (
+            'lineonly' if d['ring_data'].get('meta', {}).get('mode') == 'line' else
+            ('nogeo' if d.get('has_ban', True) else 'noban')
+            if d['ring_data'].get('meta', {}).get('mode') == 'none' else
+            ('schematic' if d['ring_data'].get('meta', {}).get('mode') == 'schematic' else '')),
         '__WATERMARK__': ('<div class="wm">示意范围 · 非真实边界</div>'
                           if d.get('has_ban', True) and d['ring_data'].get('meta', {}).get('mode') == 'schematic' else ''),
         '__GEOM_SOURCE__': (
@@ -277,7 +286,9 @@ def render(data, out_path):
             ('<a href="https://www.openstreetmap.org/copyright" rel="noopener" target="_blank">%s：OpenStreetMap 贡献者（ODbL，经 GCJ-02 转换）</a>'
              % ('路段几何' if d['ring_data'].get('meta', {}).get('mode') == 'line' else '边界几何'))
             if d['ring_data'].get('meta', {}).get('mode') in ('road', 'admin', 'line') else
-            ('<span style="display:block;font-size:11px;color:#0f766e;margin-top:5px">边界几何：本页不绘制禁摩范围（该市无禁摩合围区）</span>'
+            ('<span style="display:block;font-size:11px;color:#0f766e;margin-top:5px">边界几何：本页不绘制禁摩范围（该市市区不禁摩）</span>'
+             if d['ring_data'].get('meta', {}).get('mode') == 'none' and not d.get('has_ban', True) else
+             '<span style="display:block;font-size:11px;color:#92400e;margin-top:5px">边界几何：本页不绘制禁摩范围（有禁摩规定，但暂无可绘制几何）</span>'
              if d['ring_data'].get('meta', {}).get('mode') == 'none' else
              '<span style="display:block;font-size:11px;color:#92400e;margin-top:5px">边界几何：暂缺（示意范围由城市中心点生成，非路网数据）</span>')
         ),

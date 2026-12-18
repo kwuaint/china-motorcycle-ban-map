@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>兰州禁摩区域 · 腾讯地图叠加</title>
+<title>兰州不禁摩 · 通行说明 · 腾讯地图叠加</title>
 <style>
 :root{--accent:#d6006e;--accent-soft:rgba(214,0,110,.14);--ink:#1f2430;--muted:#6b7280;--line:#e5e7eb;--paper:#ffffff;--ok:#0f766e;--warn:#b42318}
 *{box-sizing:border-box}
@@ -52,6 +52,10 @@ body.noban .legend .swatch{display:none}
 body.noban .toggles label.tgl-poly,body.noban .probe{display:none}
 body.noban:not(.lineonly) .toggles label.tgl-road,body.noban:not(.lineonly) .legend .swatch{display:none}
 body.lineonly .legend .swatch{background:transparent;border:0;border-top:3px solid var(--accent);border-radius:0;height:0;margin-top:12px}
+body.lineonly .toggles label.tgl-poly{display:none}
+body.nogeo .legend{background:#fffbeb;border-color:#fde68a}
+body.nogeo .legend .swatch{display:none}
+body.nogeo .toggles label.tgl-poly,body.nogeo .toggles label.tgl-road,body.nogeo .probe{display:none}
 @media (max-width:760px){.panel{left:8px;right:8px;top:auto;bottom:8px;width:auto;max-height:46vh;padding:14px}.credit{display:none}}
 </style>
 <script src="https://map.qq.com/api/gljs?v=1.exp&key=OB4BZ-D4W3U-B7VVO-4PJWW-6TKDJ-WPB77"></script>
@@ -61,16 +65,16 @@ body.lineonly .legend .swatch{background:transparent;border:0;border-top:3px sol
 
 <aside class="panel">
   <div class="eyebrow">腾讯地图 · 政策区域叠加</div>
-  <h1>兰州禁摩区域</h1>
+  <h1>兰州不禁摩 · 通行说明</h1>
   <div class="badges">
-    <span class="badge hot">已解禁 / 无禁摩区</span>
+    <span class="badge hot">无常态二轮禁摩</span>
     <span class="badge">兰州市公安局关于摩托车通行管理的答复（2025-10-24）</span>
     <span class="badge">GCJ-02</span>
-    <span class="badge">无合围区</span>
+    <span class="badge">说明页 · 不绘制范围</span>
   </div>
   <div class="legend">
     <div class="swatch"></div>
-    <p>该市无明确禁摩合围区，本页不绘制禁摩范围。<span class="sub">已解禁 / 无禁摩区，以下为通告与通行说明。</span></p>
+    <p>本页不绘制禁摩范围：未检索到现行有效的兰州市区摩托车禁行通告；2018年通告曾限制正三轮摩托车在特定范围通行，有效期五年，现已到期。<span class="sub">依据当地公安机关交管部门公开通告／答复核实；合法摩托车仍需遵守道路通行、牌证、头盔及噪声管理规定，城内在重点路口、路段按禁令标志通行。</span></p>
   </div>
   <div class="controls">
     <h2>图层与操作</h2>
@@ -92,24 +96,24 @@ body.lineonly .legend .swatch{background:transparent;border:0;border-top:3px sol
     <div class="result" id="result">尚未选点 · 点击地图后显示结果</div>
   </div>
   <div class="roads">
-    <h2>通告中的边界道路 / 区域</h2>
+    <h2>通告内容与限制说明</h2>
     <p>未检索到现行有效的兰州市区摩托车禁行通告。2018年通告曾限制正三轮摩托车在特定范围通行，有效期五年，现已到期。</p>
   </div>
   <div class="warning">
     <h2>精度与免责</h2>
-    <p>该市无明确禁摩合围区。本页不绘制禁摩范围，仅提供通告与通行说明；内容已核实，但不构成通行建议，以现场标志和警方最新通告为准。</p>
+    <p>不具法定效力，以现场标志和当地公安机关交通管理部门最新通告为准。</p>
   </div>
   <div class="sources">
     <h2>资料来源</h2>
     <a href="https://gaj.lanzhou.gov.cn/art/2025/10/24/art_21617_1567288.html" rel="noopener" target="_blank">兰州市公安局关于摩托车通行管理的答复（2025-10-24）</a>
     <a href="https://www.lanzhou.gov.cn/art/2018/8/28/art_122_503691.html" rel="noopener" target="_blank">补充来源</a>
-    <span style="display:block;font-size:11px;color:#0f766e;margin-top:5px">边界几何：本页不绘制禁摩范围（该市无禁摩合围区）</span>
+    <span style="display:block;font-size:11px;color:#0f766e;margin-top:5px">边界几何：本页不绘制禁摩范围（该市市区不禁摩）</span>
   </div>
 </aside>
-<div class="credit">底图：腾讯地图 · GCJ-02 · 该市无现行禁摩合围区（已解禁 / 未检索到禁摩通告）</div>
+<div class="credit">底图：腾讯地图 · GCJ-02 · 无常态二轮禁摩规定 · 说明页</div>
 <div class="fatal" id="fatal"><div><strong>地图未能加载</strong><br>请检查网络后刷新。图层操作与坐标数据仍可正常使用。</div></div>
 <script>
-const RING_DATA = {"segments":[],"ring":[],"meta":{"points":0,"area_km2":0,"mode":"none","matched":0,"total":0}};
+const RING_DATA = {"ring":[],"segments":[],"meta":{"mode":"none"}};
 const BAN_PATH = RING_DATA.ring;
 const BAN_RINGS = (RING_DATA.rings && RING_DATA.rings.length) ? RING_DATA.rings : [BAN_PATH];
 const ROAD_SEGMENTS = RING_DATA.segments || [];
@@ -118,7 +122,7 @@ const CENTER = [36.0611, 103.8343];
 const ZOOM = 11;
 const SCHEMATIC = false;
 const HAS_BAN = false;
-const STATUS_TEXT = "该市无现行禁摩合围区（已解禁 / 未检索到禁摩通告） · 供参考，非权威边界";
+const STATUS_TEXT = "无常态二轮禁摩规定 · 说明页 · 供参考，非权威边界";
 let map, polygonLayer, roadLayer, roadLabelLayer, labelLayer, clickLayer, bounds, bound=false, activeRing=BAN_PATH.map(p=>[p[0],p[1]]);
 
 function setStatus(t,w){const e=document.getElementById('status');if(!e)return;e.textContent=t;e.className=w?'status warn':'status';}

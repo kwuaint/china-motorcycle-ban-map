@@ -93,21 +93,36 @@ def card_html(city, f, c, r, prov=''):
     has_ban = bool(c.get('has_ban'))
     detail = r.get('detail') or {}
     mode = detail.get('mode', '') if isinstance(detail, dict) else ''
-    # 卡片标签按数据来源细分：路段闭环 / 行政区 / 线状路段 / 说明页
+    # 统一分类文案：页面类型（ver）与政策状态（meta）必须一致
     if mode == 'road':
         ver, vcls = '路段闭环区禁摩', 'real'
+        type_label = TYPE_LABEL.get(btype, btype)
+        status = '禁摩 / 限行'
     elif mode == 'admin':
         ver, vcls = '行政区禁摩', 'real'
+        type_label = TYPE_LABEL.get(btype, btype)
+        status = '禁摩 / 限行'
     elif mode == 'line':
-        ver, vcls = '线状路段禁摩', 'line'
+        ver, vcls = '线状禁摩/限行', 'line'
+        type_label = '线状道路'
+        status = '禁摩 / 限行'
+    elif mode == 'none' and has_ban:
+        ver, vcls = '禁摩说明页', 'free'
+        type_label = '有禁摩规定（未绘几何）'
+        status = '禁摩 / 限行'
     elif mode == 'none':
-        ver, vcls = '说明页', 'free'
+        ver, vcls = '不禁摩说明页', 'free'
+        type_label = '无城市禁摩规定'
+        status = '不禁摩'
     elif c.get('_new'):
         ver, vcls = '示意图·待核实', 'todo'
+        type_label = TYPE_LABEL.get(btype, btype)
+        status = '禁摩 / 限行' if has_ban else '不禁摩'
     else:
-        ver = ('示意图' if has_ban else '说明页')
+        ver = ('示意图' if has_ban else '不禁摩说明页')
         vcls = ('schem' if has_ban else 'free')
-    status = '禁摩 / 限行' if has_ban else '已解禁 / 无'
+        type_label = TYPE_LABEL.get(btype, btype)
+        status = '禁摩 / 限行' if has_ban else '不禁摩'
     full, abbr = city_pinyin(city)
     # 搜索用属性写在卡片上，前端读取即可，无需额外数据文件
     return (
@@ -121,7 +136,7 @@ def card_html(city, f, c, r, prov=''):
             html.escape(prov, quote=True), html.escape(f, quote=True),
             1 if has_ban else 0,
             html.escape(city), vcls, ver,
-            html.escape(TYPE_LABEL.get(btype, btype)),
+            html.escape(type_label),
             'ok' if has_ban else 'free', html.escape(status))
     )
 
@@ -228,19 +243,19 @@ a.card:hover{border-color:#d6006e;box-shadow:0 6px 18px rgba(214,0,110,.1);trans
 <div class="suggest" id="suggest"></div>
 </div>
 <div class="toolbar on" id="freeToggle" role="switch" aria-checked="true" tabindex="0">
-<span class="sw"></span><span class="freehint">显示已解禁 / 无禁摩区城市（<b>__FREE__</b> 城）</span>
+<span class="sw"></span><span class="freehint">显示不禁摩说明页城市（<b>__FREE__</b> 城）</span>
 </div></header>
 <div class="wrap">
 <div class="stats">
 <div class="stat"><b>__NPROV__</b>省级行政区</div>
 <div class="stat"><b>__N__</b>城市总数</div>
 <div class="stat"><b>__BAN__</b>现行禁摩 / 限行</div>
-<div class="stat"><b>__FREE__</b>已解禁 / 无禁摩区</div>
+<div class="stat"><b>__FREE__</b>不禁摩说明页</div>
 <div class="stat"><b>__REAL__</b>已用真实路网边界</div>
 <div class="stat"><b>__SCHEM__</b>示意图·待核实</div>
 </div>
 __SECTIONS__
-<div class="note"><b>关于当前版本（务必先读）：</b>卡片标签分五类：<b>路段闭环区禁摩</b>按通告列明的边界道路在真实路网上逐段围合成闭合面（__NROAD__ 城）；<b>行政区禁摩</b>按全市/行政区的真实行政区界绘制（__NADMIN__ 城）；<b>线状路段禁摩</b>只画出官方列明的禁行/限行路段，不强行闭合（__NLINE__ 城）；<b>说明页</b>为无统一禁摩面的城市，不绘制任何范围（__NNONE__ 城）。以上四类的通告、道路清单、来源链接均已按官方文件核实，边界取自 OpenStreetMap 真实路网或行政区界（长沙为早期洪水填充版，按用户要求回退），未做形状拟合。<br><br><b>示意图·待核实（__SCHEM__ 城）：</b>这批城市来自第三方限摩政策汇总手册（截至 2026 年 2 月），尚未逐城核对官方通告；卡片圆圈仅标示城市大致位置，不代表真实禁摩范围或边界，按省补充以扩大覆盖。是否禁摩、禁行区域、时段与例外情形，请以当地公安机关交通管理部门最新通告和现场标志为准。<br><br>所有内容不具法定效力，通行请以现场标志和当地警方最新通告为准。底图：腾讯地图（GCJ-02）。</div>
+<div class="note"><b>关于当前版本（务必先读）：</b>卡片标签按页面实际内容统一分类：<b>路段闭环区禁摩</b>按通告列明的边界道路在真实路网上逐段围合成闭合面（__NROAD__ 城）；<b>行政区禁摩</b>按全市/行政区的真实行政区界绘制（__NADMIN__ 城）；<b>线状禁摩/限行</b>只画出官方列明的禁行/限行路段，不强行闭合（__NLINE__ 城）；<b>禁摩说明页</b>为有禁摩规定但暂无可绘制闭合几何的城市，仅提供通告说明；<b>不禁摩说明页</b>为无城市摩托车禁行规定的城市，不绘制任何范围（两类说明页合计 __NNONE__ 城）。各城市通告、道路清单、来源链接均已按官方文件核实，边界取自 OpenStreetMap 真实路网或行政区界（长沙为早期洪水填充版，按用户要求回退），未做形状拟合。<br><br><b>示意图·待核实（__SCHEM__ 城）：</b>已全部核实清零。<br><br>所有内容不具法定效力，通行请以现场标志和当地警方最新通告为准。底图：腾讯地图（GCJ-02）。</div>
 </div>
 <script>
 (function () {
