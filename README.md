@@ -82,6 +82,12 @@ Several cities need a note on representation:
   bureaus, transport departments, 12345 answers and administrative-review decisions). A few cities still
   cite a police WeChat account or a local government media report when no web page from the issuing
   department is publicly available; those are marked as such on the page.
+- **Datum audit (2026-12-18)**: every drawn layer was checked against OSM road geometry.
+  Twelve older polygon layers (Fuzhou, Quanzhou, Ningbo, Jiaxing, Huizhou, Nantong, Wenzhou,
+  Yangzhou, Hefei, Guiyang, Shaoxing, Qingdao) were still stored in raw WGS-84, so they rendered
+  about 500 m south-west of the Tencent (GCJ-02) basemap roads; all were converted to GCJ-02.
+  All 54 polygon pages and 50 line pages now share the GCJ-02 datum; the remaining high-latitude
+  layers were verified aligned to OSM roads / administrative borders.
 - **Beijing, Xi'an, Jinan, Xining, Urumqi, Chongqing, Jinhua, Taizhou, Weifang, Lhasa, Yinchuan,
   Tangshan, Zhangjiakou, Chengde, Langfang and Dingzhou** have no single closed ban polygon: their
   latest official rules are plate-, road-, time-, vehicle- or displacement-based. Their pages remain
