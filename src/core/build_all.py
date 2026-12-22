@@ -287,6 +287,9 @@ PINYIN = {
  '和田':'hetian',
  '伊犁':'yili',
  '石河子':'shihezi',
+ '绵阳':'mianyang',
+ '迪庆':'diqing',
+ '甘南':'gannan',
 }
 
 def load_cities():

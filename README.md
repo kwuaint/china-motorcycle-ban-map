@@ -1,6 +1,6 @@
 # China Motorcycle Ban Map
 
-Interactive maps of motorcycle restriction zones in **307 Chinese cities**, grouped by
+Interactive maps of motorcycle restriction zones in **310 Chinese cities**, grouped by
 provincial-level administrative region (31 regions covered). Each city is a standalone HTML page
 (English file name, Chinese interface), openable directly or via GitHub Pages.
 
@@ -9,15 +9,15 @@ provincial-level administrative region (31 regions covered). Each city is a stan
 - Index: `index.html`
 - City pages: `cities/beijing.html`, `cities/shanghai.html`, `cities/changsha.html`, …
 
-## Current release status: all 307 cities verified
+## Current release status: all 310 cities verified
 
 | Item | Status |
 | --- | --- |
 | Notices, regulations, road lists, official source links | Verified city by city against official sources |
-| Real, geometry-derived boundary polygons | **54 cities** (see table below) |
+| Real, geometry-derived boundary polygons | **55 cities** (see table below) |
 | Schematic / pending-verification pages | **0 cities** — none remain |
-| 48 cities with linear restrictions only | Notice pages with **drawn ban road segments**, no polygon and no point-in-area test |
-| 205 notice-only pages | 204 cities with no city-level motorcycle ban (incl. Lhasa, Yinchuan: expressway-only ban; Ankang: pedestrian riverside path banning all vehicles; Tianshui: station-front road control) + 1 (Bayingoleng) with a restriction that has no drawable geometry; **no polygon and no point-in-area test** |
+| 49 cities with linear restrictions only | Notice pages with **drawn ban road segments**, no polygon and no point-in-area test |
+| 206 notice-only pages | 204 cities with no city-level motorcycle ban (incl. Lhasa/Yinchuan: expressway-only; Ankang/Tianshui: path/station-front controls, not two-wheeler bans) + 2 with a restriction that has no drawable geometry (Bayingolin, Mianyang); **no polygon and no point-in-area test** |
 
 Cities whose boundary is now traced on the real OpenStreetMap road network:
 
@@ -73,6 +73,7 @@ Cities whose boundary is now traced on the real OpenStreetMap road network:
 | 四川省 | Chengdu | `cities/chengdu.html` | 191 km² | Flood-fill enclosure, boundary snapped to the 3rd Ring Road |
 | 贵州省 | Guiyang | `cities/guiyang.html` | 8.6 km² | 1st Ring Road enclosure (Beijing/Baoshan/Jiefang/Huaxi roads), non-local plate ban |
 | 云南省 | Kunming | `cities/kunming.html` | 3198 km² | Union of Wuhua/Panlong/Guandu/Xishan/Chenggong districts; ban on newly registered and out-of-area motorcycles |
+| 云南省 | Diqing (Shangri-La) | `cities/diqing.html` | 1.33 km² | Dukezong old-town core area (OSM area way 763318050, tourism=attraction) for the timed fuel-motorcycle/non-motor restriction, effective 2026-10-01; reference extent, not an official red line |
 | 新疆维吾尔自治区 | Kashgar | `cities/kashi.html` | 3.7 km² | Inner 1st Ring enclosed by 帕依纳普路–吐曼路–亚瓦格路–色满路–尤木拉克协海尔路–克孜勒都维路–健康路 (boundary roads included), sliced from OSM centrelines and stitched at their real junction; 亚瓦格路 missing in OSM so that link follows old-town streets; 24h fuel-motorcycle ban, electric motorcycles exempt |
 
 Several cities need a note on representation:
@@ -86,7 +87,7 @@ Several cities need a note on representation:
   Twelve older polygon layers (Fuzhou, Quanzhou, Ningbo, Jiaxing, Huizhou, Nantong, Wenzhou,
   Yangzhou, Hefei, Guiyang, Shaoxing, Qingdao) were still stored in raw WGS-84, so they rendered
   about 500 m south-west of the Tencent (GCJ-02) basemap roads; all were converted to GCJ-02.
-  All 54 polygon pages and 48 line pages now share the GCJ-02 datum; the remaining high-latitude
+  All 55 polygon pages and 49 line pages now share the GCJ-02 datum; the remaining high-latitude
   layers were verified aligned to OSM roads / administrative borders.
 - **Beijing, Xi'an, Jinan, Xining, Urumqi, Chongqing, Jinhua, Taizhou, Weifang, Tangshan,
   Zhangjiakou, Chengde, Langfang and Dingzhou** have no single closed ban polygon: their latest
@@ -278,11 +279,9 @@ Several cities need a note on representation:
 and **不禁摩·通行说明** (no city-level ban). Lhasa, Yinchuan and Weifang were fixed: Lhasa and
 Yinchuan are 市区不禁摩 (only the region-wide expressway ban applies) and stay notice-only without
 drawn highway lines; Weifang has a real city restriction (宝通街高架) and is counted as a line page.
-Ankang and Tianshui were reclassified (2026-12-18 second pass) to 不禁摩·通行说明: Ankang's 临江路
-is a riverside pedestrian path banning **all** vehicles (not a two-wheeler-specific ban) and Tianshui's
-南站站前路 is a station-front traffic-control road; neither is a standing city-level two-wheel ban.
-Bayingoleng (Korla ≥249 cc night ban) remains the sole 禁摩规定·说明页 with a genuine two-wheeler
-restriction that has no drawable geometry.
+Ankang and Tianshui were reclassified the same way: their controls (a riverside path banning all
+vehicles / station-front road management) are not standing two-wheeler bans, so they are no-ban
+notice pages.
 
 **Why many cities show no area**: a polygon needs the listed roads to form a *closed* loop in
 OpenStreetMap. Many notices only name the roads where riding is banned (not a closed perimeter), several
@@ -295,9 +294,9 @@ notice-only page. Line-, time-, plate- and displacement-based rules are never fo
 
 | Page type | Count | Notes |
 | --- | --- | --- |
-| Enclosed area polygon | 54 | Traced from real OSM roads or official administrative borders (road-list / ring-road / admin-area bans) |
-| Line-only restriction | 48 | Official restricted roads drawn as magenta segments; no closed area and no point-in-area test |
-| Notice-only (no drawn geometry) | 205 | 204 cities with no standing city-level two-wheeler ban (incl. expressway-only Lhasa/Yinchuan, riverside-path Ankang, station-front Tianshui) + 1 (Bayingoleng) with a restriction whose geometry cannot be built from real OSM roads |
+| Enclosed area polygon | 55 | Traced from real OSM roads or official administrative borders (road-list / ring-road / admin-area bans; includes the Dukezong old-town scenic area) |
+| Line-only restriction | 49 | Official restricted roads drawn as magenta segments; no closed area and no point-in-area test |
+| Notice-only (no drawn geometry) | 206 | 204 cities with no standing city-level two-wheeler ban (incl. expressway-only Lhasa/Yinchuan) + 2 with a restriction whose geometry cannot be built from real OSM roads (Bayingolin, Mianyang) |
 
 > Dalian (`dalian.html`) is classified as **restricted**, not lifted: under the 2025-04-21 notice local
 > plates may use most roads except 32 expressways, tunnels and viaducts, while **non-local plates are
@@ -380,13 +379,35 @@ restriction:
   (龙树路 missing → not drawn; 龙井街 mapped to 龙井路).
 - **Notice-only with an active restriction (no geometry)**: **Bayingolin/Korla (巴音郭楞·库尔勒)**
   restricts ≥249 cc two-wheelers 23:00–08:00 inside 新城北路/石化路/复兴大道/天山路 — only 新城北路
-  has an OSM match, so the area cannot be closed; **Ankang (安康)** bans all vehicles incl. motorcycles
-  on 临江路 (a riverside pedestrian/leisure path absent from OSM); **Tianshui (天水)** bans motorcycles
-  from the Tianshui South Railway Station front road (also absent from OSM).
+  has an OSM match, so the area cannot be closed; **Mianyang (绵阳)** restricts ≥240 mL fuel two-wheelers
+  (clutchless/automatic excluded) 22:00–06:00 inside the 2nd Ring Road (excluding the ring) from
+  2026-11-01 — the ring is fragmented at interchanges in OSM (gaps ~0.6 km), so no polygon is drawn.
+  Ankang (安康) and Tianshui (天水) are no-ban notice pages: their controls are a riverside path banning
+  all vehicles and station-front road management, not standing two-wheeler bans.
 
 Notes: 崇左 restricts only three-wheelers and low-speed EVs 07:00–22:00; 伊犁's ≥249 cc night ban is
 still a draft; 石河子 restricts only heavy diesel trucks; several cities (曲靖, 楚雄, 咸阳, 渭南) have
 explicit police/government replies confirming no motorcycle ban.
+
+## Late additions (2026-12-22): Mianyang, Diqing, Gannan
+
+- **Mianyang (绵阳), Sichuan** — notice-only with an active restriction (no geometry). From 2026-11-01
+  (5-year validity), inside the 2nd Ring Road (excluding the ring itself), fuel two-wheelers ≥240 mL
+  (clutchless/automatic excluded) are banned 22:00–06:00; military/police/fire/emergency-repair vehicles
+  are exempt. The 2010 built-up-area restriction had expired (confirmed by the municipal police reply of
+  2025-03-21). Source: joint Mianyang PSB / Ecology Bureau notice, 2026-09-30.
+- **Diqing / Shangri-La (迪庆·香格里拉), Yunnan** — real polygon (1.33 km²). The Dukezong old-town core
+  area bans fuel motorcycles and non-motor vehicles (e-bikes, shared bikes, animal carts, etc.) during
+  set hours: summer (May 1–Nov 30) 09:00–23:30, winter (Dec 1–Apr 30) 10:00–23:00, Spring Festival
+  09:00–23:30; outside those hours compliant vehicles may enter. Electric motorcycles are not listed.
+  The polygon is OSM's "独克宗古城" area (way 763318050), converted to GCJ-02 and marked as a reference
+  extent rather than an official red line. Source: Dukezong Old Town Management Committee, 2026-09-29.
+- **Gannan / Hezuo (甘南·合作), Gansu** — line page. 当周街 is closed to motorcycles (two-wheelers and
+  ≥150 mL three-wheelers) 24 hours a day under the Hezuo PSB notice of 2019-07-02; the 2017-09-29 city
+  notice also requires two-wheelers to follow the 当周街 restriction and bans large-displacement
+  motorcycles there. The street is drawn from the OSM same-name road (~4.0 km) and not clipped to the
+  notice endpoints. The 2019 notice was issued during the "一会一节" festival period and no repeal has
+  been found; rely on on-site signs.
 
 ## Page features
 
@@ -416,7 +437,7 @@ Basemap: Tencent Maps (GCJ-02). Real boundary geometry: OpenStreetMap contributo
 
 ```
 index.html          Index grouped by provincial-level region
-cities/             307 city pages, pinyin file names
+cities/             310 city pages, pinyin file names
   beijing.html
   changsha.html
   …
