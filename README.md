@@ -409,6 +409,31 @@ explicit police/government replies confirming no motorcycle ban.
   notice endpoints. The 2019 notice was issued during the "一会一节" festival period and no repeal has
   been found; rely on on-site signs.
 
+## Hainan precision pass (2026-12-22): Haikou and Sanya
+
+- **Haikou (海口)** — real polygon, **119.9 km²** (was a 9.3 km² fragment before). The 2012-12-25 notice
+  defines the zone as the closed area bounded by the line through 13 named junctions (白驹大道×琼山大道,
+  椰海大道×滨江西路, 新大洲大道×椰海大道, S81×椰海大道, 龙昆南延长线×椰海大道, 椰海大道×学院路,
+  椰海大道×丘海大道, 椰海大道×海榆中线, 海榆中线×南海大道, 南海大道×科技大道, 科技大道×海盛路,
+  海盛路×长秀路, 长秀路×滨海大道 to the coast), the **north coast** (including 海甸岛 and 新埠岛) and
+  the **Nandu River** on the east. The ring (804 points, 12 segments) is stitched from real OSM roads
+  (椰海大道, 琼山大道, 白驹大道, 南海大道, 科技大道, 长秀路, 海榆中线/永万路), the coastline ways
+  around Haikou Bay / Haidian Island / Xinbu Island, and the Nandu River centreline down to its mouth.
+  滨江西路, 龙昆南延长线, S81公路 and 海盛路 have no same-name way in OSM; the junction chain therefore
+  follows the full 椰海大道 and neighbouring main roads for those links. Two short straight joins remain:
+  the 白驹大道 river-mouth end (~0.6 km) and 长秀路 north end to the coast (~0.13 km).
+- **Sanya (三亚)** — line page, re-cut to the notice: every boundary road is now **trimmed at the
+  junctions named in the 2022-07-20 notice** instead of drawing whole roads. 凤凰路 9.24 km
+  (海虹路口→下洋田), 榆亚路 5.32 km (解放路口→狗岭路口, was 11.34 km), 迎宾路 6.27 km
+  (学院路口→海月广场, was 10.31 km), 学院路 0.54 km (迎宾路口→荔枝沟路口, was 3.93 km),
+  荔枝沟路 4.45 km (凤凰路口→学院路口), 育新路 0.79 km (凤凰路口→育秀路口, was 4.09 km),
+  海润路 2.65 km (凤凰路口→高架桥), 建港路 0.27 km (胜利路口→解放路口, added); 新城路/新城东路,
+  三亚湾路, 光明街, 胜利路, 解放路, 狗岭路, 育秀路 stay full-length. Routes are computed on a
+  vertex-level graph of the same-name OSM ways (shared OSM nodes plus ≤30 m end connections for dual
+  carriageways); where 榆亚路 crosses the Sanya River (two bridge gaps, 153 m and 241 m) and where
+  迎宾路 crosses 凤凰路 (193 m gap) the road is carried across by a straight join. 御海路, 海螺一路 and
+  鹿回头路 are still absent from OSM.
+
 ## Page features
 
 - Tencent Map GL JS basemap (GCJ-02), public key, no login required
