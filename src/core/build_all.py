@@ -281,7 +281,7 @@ PINYIN = {
  '固原':'guyuan',
  '中卫':'zhongwei',
  '昌吉':'changji',
- '巴音郭楞':'bayinguoleng',
+ '库尔勒':'kuerle',
  '阿克苏':'akesu',
  '喀什':'kashi',
  '和田':'hetian',
@@ -290,6 +290,14 @@ PINYIN = {
  '绵阳':'mianyang',
  '迪庆':'diqing',
  '甘南':'gannan',
+ '香港':'xianggang',
+ '澳门':'aomen',
+ '台北':'taibei',
+ '新北':'xinbei',
+ '桃园':'taoyuan',
+ '台中':'taizhong',
+ '台南':'tainan',
+ '高雄':'gaoxiong',
 }
 
 def load_cities():

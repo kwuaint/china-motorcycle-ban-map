@@ -1,7 +1,7 @@
 # China Motorcycle Ban Map
 
-Interactive maps of motorcycle restriction zones in **310 Chinese cities**, grouped by
-provincial-level administrative region (31 regions covered). Each city is a standalone HTML page
+Interactive maps of motorcycle restriction zones in **318 Chinese cities**, grouped by
+provincial-level administrative region (34 provincial-level regions covered, incl. Hong Kong SAR, Macao SAR and Taiwan Province). Each city is a standalone HTML page
 (English file name, Chinese interface), openable directly or via GitHub Pages.
 
 **Live site**: https://kwuaint.github.io/china-motorcycle-ban-map/
@@ -9,15 +9,15 @@ provincial-level administrative region (31 regions covered). Each city is a stan
 - Index: `index.html`
 - City pages: `cities/beijing.html`, `cities/shanghai.html`, `cities/changsha.html`, …
 
-## Current release status: all 310 cities verified
+## Current release status: all 318 cities verified
 
 | Item | Status |
 | --- | --- |
 | Notices, regulations, road lists, official source links | Verified city by city against official sources |
-| Real, geometry-derived boundary polygons | **55 cities** (see table below) |
+| Real, geometry-derived boundary polygons | **54 cities** (see table below) |
 | Schematic / pending-verification pages | **0 cities** — none remain |
-| 49 cities with linear restrictions only | Notice pages with **drawn ban road segments**, no polygon and no point-in-area test |
-| 206 notice-only pages | 204 cities with no city-level motorcycle ban (incl. Lhasa/Yinchuan: expressway-only; Ankang/Tianshui: path/station-front controls, not two-wheeler bans) + 2 with a restriction that has no drawable geometry (Bayingolin, Mianyang); **no polygon and no point-in-area test** |
+| 50 cities with linear restrictions only | Notice pages with **drawn ban road segments**, no polygon and no point-in-area test |
+| 214 notice-only pages | 212 cities with no city-level motorcycle ban (incl. Lhasa/Yinchuan: expressway-only; Hong Kong, Macau and the six Taiwan cities: expressway / bridge / elevated-road only, no city-wide ban) + 2 with a night-time or displacement-based restriction that has no drawable geometry (Korla, Mianyang); **no polygon and no point-in-area test** |
 
 Cities whose boundary is now traced on the real OpenStreetMap road network:
 
@@ -39,7 +39,8 @@ Cities whose boundary is now traced on the real OpenStreetMap road network:
 | 江苏省 | Yangzhou | `cities/yangzhou.html` | 26 km² | 14 notice roads traced and checked one by one (万福西路 = former 五台山路) |
 | 江苏省 | Nanjing | `cities/nanjing.html` | 627 km² | South side of the G2503 ring expressway traced from OSM, closed by the Yangtze main channel; applies to non-local plates (incl. Jiangning/Pukou/Luhe/Lishui/Gaochun plates) |
 | 江苏省 | Suzhou | `cities/suzhou.html` | 339 km² | 18-road central-city enclosure (苏府通〔2007〕40号) rebuilt from present-day OSM arterials; flood-fill enclosure with internal through-roads removed |
-| 江苏省 | Wuxi | `cities/wuxi.html` | 81 km² | Seven-road central-city enclosure traced road by road; interchange gaps bridged along the real network |
+| 江苏省 | Wuxi | `cities/wuxi.html` | 81 km² | Seven-road central-city enclosure (35.9 km) routed junction to junction on OSM; only 0.9 km of interchange node links, all disclosed |
+| 江西省 | Nanchang | `cities/nanchang.html` | 270 km² | 28-leg notice chain (99.3 km) routed in notice order on OSM: 南昌大道—生米大桥—赣江南大道—九龙大道—…—昌东大道; 0.8 km of junction links |
 | 江苏省 | Nantong | `cities/nantong.html` | 160 km² | Main-city enclosure from notice roads plus the Yangtze shoreline (relation 27303398) and Kuzi Port river; applies all day to all two-/three-wheelers |
 | 江苏省 | Xuzhou | `cities/xuzhou.html` | 108 km² | 3rd Ring Road enclosure (four elevated expressways), stitched by opposite-carriageway chain slicing at interchanges; applies to non-local plates |
 | 浙江省 | Hangzhou | `cities/hangzhou.html` | 597 km² | Union of Shangcheng, Gongshu, Xihu and Binjiang districts (the post-2021 four districts corresponding to the notice's original six), administrative borders |
@@ -78,7 +79,7 @@ Cities whose boundary is now traced on the real OpenStreetMap road network:
 
 Several cities need a note on representation:
 
-- **Source refresh (all 55 cities)**: each page's primary source was replaced with the newest available
+- **Source refresh (all polygon cities)**: each page's primary source was replaced with the newest available
   government / police / judicial source where one could be confirmed (government portals, public-security
   bureaus, transport departments, 12345 answers and administrative-review decisions). A few cities still
   cite a police WeChat account or a local government media report when no web page from the issuing
@@ -87,7 +88,7 @@ Several cities need a note on representation:
   Twelve older polygon layers (Fuzhou, Quanzhou, Ningbo, Jiaxing, Huizhou, Nantong, Wenzhou,
   Yangzhou, Hefei, Guiyang, Shaoxing, Qingdao) were still stored in raw WGS-84, so they rendered
   about 500 m south-west of the Tencent (GCJ-02) basemap roads; all were converted to GCJ-02.
-  All 55 polygon pages and 49 line pages now share the GCJ-02 datum; the remaining high-latitude
+  All 54 polygon pages and 50 line pages now share the GCJ-02 datum; the remaining high-latitude
   layers were verified aligned to OSM roads / administrative borders.
 - **Beijing, Xi'an, Jinan, Xining, Urumqi, Chongqing, Jinhua, Taizhou, Weifang, Tangshan,
   Zhangjiakou, Chengde, Langfang and Dingzhou** have no single closed ban polygon: their latest
@@ -235,8 +236,18 @@ Several cities need a note on representation:
   plates are not subject to this area. A separate 2025 rule bans motorcycles from all main-city elevated
   expressways — a linear ban, not drawn here. The notice's second enclosed area (新城区, bounded by
   Yingbin Avenue / Hanyuan Avenue / the Old Yellow River) and 40 named banned roads are likewise not drawn.
-- **Wuxi**'s enclosure is the seven-road central-city area; the notice's boundary roads meet at elevated
-  interchanges where the carriageways split, and those short gaps are bridged along the real road network.
+- **Wuxi**'s enclosure is the seven-road central-city area (江海路 / 金城路 / 环湖路 / 梁湖路 / 钱荣路 /
+  惠钱路 / 钱皋路), 35.9 km routed road by road on OSM. The boundary roads meet at elevated interchanges
+  where carriageways split; only ~0.9 km in total (凤翔路立交 ~0.5 km, 江海南路—江海东路 0.2 km,
+  钱皋路北延 0.1 km, 金城路 0.1 km) is linked at junction nodes and is disclosed on the page.
+- **Nanchang**'s enclosure is the 2016 central-city notice chain, now rebuilt as 28 legs / 99.3 km /
+  270 km² on real OSM roads, in notice order from 昌南大道 through 生米大桥 — 赣江南大道 — 九龙大道 —
+  枫生快速路 (incl. 西一环路) — 昌西大道 — 庐山中大道 — 金山大道 (incl. elevated) — 英雄大桥 —
+  沿江北大道 — 昌东大道 — 艾溪湖/天祥/紫阳/瑶湖 — back to 昌南大道. Only 0.8 km of junction/ramp
+  links remain (each ≤60 m).
+- **Yantai** is now a line page: the June 2022 notice bans motorcycles only on 滨海北路 / 滨海中路 /
+  滨海东路 (36.5 km, drawn from OSM named road chains); the 2006 芝罘/莱山 area notice is superseded and
+  is no longer drawn.
 - **Nantong**'s enclosure follows notice roads on the west/north/east and closes along the **Yangtze
   shoreline** plus the Kuzi Port river on the south; interior roads named in the notice (江海大道, 通京大道)
   are not treated as boundaries. Historical breaks where roads no longer meet are joined by short straight links.
@@ -294,9 +305,9 @@ notice-only page. Line-, time-, plate- and displacement-based rules are never fo
 
 | Page type | Count | Notes |
 | --- | --- | --- |
-| Enclosed area polygon | 55 | Traced from real OSM roads or official administrative borders (road-list / ring-road / admin-area bans; includes the Dukezong old-town scenic area) |
-| Line-only restriction | 49 | Official restricted roads drawn as magenta segments; no closed area and no point-in-area test |
-| Notice-only (no drawn geometry) | 206 | 204 cities with no standing city-level two-wheeler ban (incl. expressway-only Lhasa/Yinchuan) + 2 with a restriction whose geometry cannot be built from real OSM roads (Bayingolin, Mianyang) |
+| Enclosed area polygon | 54 | Traced from real OSM roads or official administrative borders (road-list / ring-road / admin-area bans; includes the Dukezong old-town scenic area) |
+| Line-only restriction | 50 | Official restricted roads drawn as magenta segments; no closed area and no point-in-area test |
+| Notice-only (no drawn geometry) | 214 | 212 cities with no standing city-level two-wheeler ban (incl. expressway-only Lhasa/Yinchuan; Hong Kong, Macau and Taiwan cities) + 2 with a restriction whose geometry cannot be built from real OSM roads (Korla, Mianyang) |
 
 > Dalian (`dalian.html`) is classified as **restricted**, not lifted: under the 2025-04-21 notice local
 > plates may use most roads except 32 expressways, tunnels and viaducts, while **non-local plates are
@@ -377,9 +388,11 @@ restriction:
   on 人民路/南湖环路/天马路/凤凰路/明珠路/文萃路/银河路; the new 蒙政规〔2026〕3号 (from 2027-01-01)
   bans ≥300 cc 19:00–07:00 inside 贲古路—红河大道—北京路—龙树路—龙井路. Segments are drawn from OSM
   (龙树路 missing → not drawn; 龙井街 mapped to 龙井路).
-- **Notice-only with an active restriction (no geometry)**: **Bayingolin/Korla (巴音郭楞·库尔勒)**
-  restricts ≥249 cc two-wheelers 23:00–08:00 inside 新城北路/石化路/复兴大道/天山路 — only 新城北路
-  has an OSM match, so the area cannot be closed; **Mianyang (绵阳)** restricts ≥240 mL fuel two-wheelers
+- **Notice-only with an active restriction (no geometry)**: **Korla (库尔勒, page renamed from
+  Bayingolin/巴音郭楞; `cities/kuerle.html`, old `bayinguoleng.html` redirects)** restricts ≥249 cc
+  two-wheelers 23:00–08:00 only (daytime and sub-249 cc motorcycles are allowed) inside
+  新城北路/石化路/复兴大道/天山路 — OSM only matches 新城北路 and 石化路/石化大道, so the area
+  cannot be closed; **Mianyang (绵阳)** restricts ≥240 mL fuel two-wheelers
   (clutchless/automatic excluded) 22:00–06:00 inside the 2nd Ring Road (excluding the ring) from
   2026-11-01 — the ring is fragmented at interchanges in OSM (gaps ~0.6 km), so no polygon is drawn.
   Ankang (安康) and Tianshui (天水) are no-ban notice pages: their controls are a riverside path banning
@@ -456,9 +469,42 @@ straight-line substitutes. All coordinates are GCJ-02.
   宝山南路 2.17 km — 解放路 3.68 km — 浣纱路 1.81 km — 枣山路 0.71 km (via 市南路/团坡桥/解放桥/
   北京西路 junction links), 13.0 km, all on real roads.
 
-Known open items from the same audit: Nanchang (南昌) and Yantai (烟台) still use under-sized flood
-enclosures — OSM lacks 祥云大道 / 富大有路 (Nanchang) under those names, so a faithful reconstruction
-needs hand mapping; Wuxi (无锡) still has three short straight links (≈4.6 km).
+Resolved on 2026-12-24 from the same audit: **Nanchang** rebuilt as the 28-leg / 99.3 km / 270 km² ring
+(OSM: 昌南大道 = 南昌大道中/东, 祥云大道 = 南昌大道西, 志敏大道 = 方志敏大道 + 志敏隧道, 富大有路 =
+沿江北大道, 枫生快速路 linked by 西一环路); **Wuxi** re-routed on its seven roads (35.9 km, 0.9 km of
+junction links); **Yantai** reclassified from a polygon to a 3-road line page (36.5 km) — the 2022 notice
+only restricts 滨海北路/滨海中路/滨海东路 and the 2006 area notice is no longer enforced.
+
+## Late additions (2026-12-24): Hong Kong, Macau, Taiwan Province; Korla rename; Nanchang / Yantai / Wuxi rework
+
+- **Hong Kong (`cities/xianggang.html`)** — no city-level motorcycle ban (notice-only, no-ban). The only
+  restrictions are (a) expressway vehicle spec: petrol motorcycles ≥125 cc or electric motorcycles
+  ≥3 kW (from 2025-03-01), sub-spec vehicles need a Transport Department expressway permit; (b) Lantau
+  closed roads: 东涌道 south of 石门甲 and all South Lantau roads need a Lantau Closed Road Permit, and
+  东涌道 (石门甲—䃟石湾) is a daytime restricted zone 08:00–18:00. Probationary (P-plate) riders may use
+  expressways with the P-plate restrictions (max 70 km/h, no passenger, no rightmost lane of 3+ lanes).
+- **Macau (`cities/aomen.html`)** — no city-level motorcycle ban (notice-only, no-ban). 嘉乐庇总督大桥
+  is a 24-hour bus/taxi/concessionaire bridge (motorcycles are an everyday commuter vehicle in Macau;
+  on this bridge they must use 友谊大桥 or 西湾大桥). The 妈阁—林茂塘 bus-only lane (07:30–09:00 and
+  16:30–19:00) excludes motorcycles; the lower deck of 西湾大桥 is emergency-only and closed to
+  motorcycles; 西湾大桥 upper deck and 澳门大桥 have dedicated motorcycle lanes.
+- **Taiwan Province — Taipei, New Taipei, Taoyuan, Taichung, Tainan, Kaohsiung** (`taibei.html`,
+  `xinbei.html`, `taoyuan.html`, `taizhong.html`, `tainan.html`, `gaoxiong.html`) — none of them has a
+  city-wide motorcycle ban. National freeways ban motorcycles except 国道3甲 (Taipei–Shenkeng, open to
+  ≥550 cc heavy motorcycles). Provincial expressways are open to ≥250 cc heavy motorcycles and closed to
+  white-plate motorcycles; exceptions banning ≥550 cc heavy motorcycles: 台65 土城一—土城, 台74
+  大里二—雾峰, 台76 林厝—中兴系统, 台78 古坑—古坑系统, 台82 嘉义—水上系统, 台88 五甲系统—凤山,
+  环东大道 经贸一路出口—南港连络道, 建国高架 民权东路出口—国道1号. Taipei's 10 city expressways/viaducts
+  (堤顶、环东、水源、环河南北、信义、洲美、新生、建国、市民、基隆) ban white-plate motorcycles; from
+  2025-02-22 the outermost lane of 堤顶大道 is open to motorcycles entering 彩虹河滨公园. New Taipei's
+  新北环河快速道路 龙门路端—光环路匝道 is limited to cars and ≥250 cc heavy motorcycles. Inner-lane
+  "禁行机车" markings, two-stage left turns and the 3-lane inner-lane restriction in Kaohsiung are street-level
+  controls, not a closed ban area.
+- **Korla (库尔勒)** — the city formerly listed as 巴音郭楞 (Bayingolin) is renamed on its page, the index,
+  data and library (new slug `kuerle`, old `bayinguoleng.html` kept as a redirect). The page states clearly
+  that it is not a daytime ban: only ≥249 cc two-wheelers are restricted 23:00–08:00 inside
+  新城北路/石化路/复兴大道/天山路; only two of the four boundary roads exist in OSM, so no geometry is drawn.
+
 
 ## Page features
 
@@ -488,7 +534,7 @@ Basemap: Tencent Maps (GCJ-02). Real boundary geometry: OpenStreetMap contributo
 
 ```
 index.html          Index grouped by provincial-level region
-cities/             310 city pages, pinyin file names
+cities/             318 city pages, pinyin file names (old bayinguoleng.html kept as a redirect)
   beijing.html
   changsha.html
   …
