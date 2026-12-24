@@ -434,6 +434,32 @@ explicit police/government replies confirming no motorcycle ban.
   迎宾路 crosses 凤凰路 (193 m gap) the road is carried across by a straight join. 御海路, 海螺一路 and
   鹿回头路 are still absent from OSM.
 
+## Tier-1/2 precision pass (2026-12-24): Quanzhou, Qingdao, Hefei, Guiyang
+
+These four cities previously relied on hand-drawn alignment lines / whole-ring approximations. Their
+boundaries are now routed along the real OSM road geometry (or OSM coastline) road by road, with no
+straight-line substitutes. All coordinates are GCJ-02.
+
+- **Quanzhou (泉州)** — **15.9 km²**, 7 segments, 121 points. The three former alignment lines (9.2 km
+  total) are replaced by real roads: east 坪山路 (4.49 km) → 东湖街 (1.98 km) → 少林路 (2.03 km) →
+  城北路 (0.87 km) → west 城西路 (2.12 km) → 临漳门 link (0.30 km) → south 江滨北路 (5.68 km, 临漳门
+  to the 坪山路/刺桐大桥 crossing). Boundary length 17.5 km, every metre on a named road.
+- **Qingdao (青岛)** — **1.9 km²** (was 1.2 km² with a straight 3 km chord for the "coastline").
+  汇泉路 0.66 km, 南海路 0.86 km, 文登路 1.18 km, 香港西路 1.70 km, 太平角六路 0.16 km and the real
+  OSM coastline (6.57 km, 太平角–八大关–汇泉湾–第一海水浴场) enclosing the 八大关/太平角 area; only
+  two ≤75 m joins from 太平角六路 and 汇泉路 south ends down to the waterline.
+- **Hefei (合肥)** — **17.4 km²** (was 19.4 km² with ~9 km of filler). The whole 1st Ring Road
+  (北一环路—东一环路—南一环路—西一环路, 17.0 km) is routed on OSM trunk roads including the elevated
+  sections (四里河高架, 裕溪路高架, 胜利路立交桥, 南薰门桥, 马鞍山路桥, 宁国路桥); 0 straight joins.
+- **Guiyang (贵阳)** — **9.6 km²** (was 8.6 km² with four ~1.5 km straight "seams"; 花溪大道 had
+  been wrongly used as the west side). The 1st Ring is now 北京路 2.36 km — 宝山北路 2.24 km —
+  宝山南路 2.17 km — 解放路 3.68 km — 浣纱路 1.81 km — 枣山路 0.71 km (via 市南路/团坡桥/解放桥/
+  北京西路 junction links), 13.0 km, all on real roads.
+
+Known open items from the same audit: Nanchang (南昌) and Yantai (烟台) still use under-sized flood
+enclosures — OSM lacks 祥云大道 / 富大有路 (Nanchang) under those names, so a faithful reconstruction
+needs hand mapping; Wuxi (无锡) still has three short straight links (≈4.6 km).
+
 ## Page features
 
 - Tencent Map GL JS basemap (GCJ-02), public key, no login required
