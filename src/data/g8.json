@@ -604,19 +604,19 @@
   "_lng": 112.008497
  },
  {
-  "city": "湘西",
+  "city": "吉首",
   "has_ban": false,
-  "notice_title": "湘西州摩托车通行管理（未设常态禁摩）",
+  "notice_title": "吉首市（湘西州）摩托车通行管理（未设常态禁摩）",
   "notice_url": "https://baike.baidu.com/item/禁摩/6109122",
   "boundary_type": "none",
   "roads": [],
-  "area_desc": "未检索到湘西州常态二轮摩托车禁行区域官方通告；主要为违法整治及高速禁摩。",
+  "area_desc": "未检索到吉首市（湘西州）常态二轮摩托车禁行区域官方通告；主要为违法整治及高速禁摩。",
   "exceptions": "合规摩托需守牌证/头盔规定；高速禁摩",
   "sources": [
    "https://baike.baidu.com/item/禁摩/6109122"
   ],
   "_province": "湖南省",
-  "_slug": "xiangxi",
+  "_slug": "jishou",
   "_lat": 28.314296,
   "_lng": 109.739735
  },

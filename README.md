@@ -74,7 +74,7 @@ Cities whose boundary is now traced on the real OpenStreetMap road network:
 | 四川省 | Chengdu | `cities/chengdu.html` | 191 km² | Flood-fill enclosure, boundary snapped to the 3rd Ring Road |
 | 贵州省 | Guiyang | `cities/guiyang.html` | 8.6 km² | 1st Ring Road enclosure (Beijing/Baoshan/Jiefang/Huaxi roads), non-local plate ban |
 | 云南省 | Kunming | `cities/kunming.html` | 3198 km² | Union of Wuhua/Panlong/Guandu/Xishan/Chenggong districts; ban on newly registered and out-of-area motorcycles |
-| 云南省 | Diqing (Shangri-La) | `cities/diqing.html` | 1.33 km² | Dukezong old-town core area (OSM area way 763318050, tourism=attraction) for the timed fuel-motorcycle/non-motor restriction, effective 2026-10-01; reference extent, not an official red line |
+| 云南省 | Shangri-La | `cities/xianggelila.html` | 1.33 km² | Dukezong old-town core area (OSM area way 763318050, tourism=attraction) for the timed fuel-motorcycle/non-motor restriction, effective 2026-10-01; reference extent, not an official red line |
 | 新疆维吾尔自治区 | Kashgar | `cities/kashi.html` | 3.7 km² | Inner 1st Ring enclosed by 帕依纳普路–吐曼路–亚瓦格路–色满路–尤木拉克协海尔路–克孜勒都维路–健康路 (boundary roads included), sliced from OSM centrelines and stitched at their real junction; 亚瓦格路 missing in OSM so that link follows old-town streets; 24h fuel-motorcycle ban, electric motorcycles exempt |
 
 Several cities need a note on representation:
@@ -354,7 +354,7 @@ high-displacement restrictions, or **temporary enforcement campaigns** (e.g. 无
 - **Liuzhou (柳州)** — real polygon (50.4 km²): the 2003/2005 ring of notice roads (东环路–燎原路–
   柳石路–南二环路西段/银山隧道–航银路北段–城站路–龙屯立交桥–柳太路–潭中西路–双冲大桥–胜利路–
   河东大桥–河东路), sliced from OSM centrelines; missing links routed along real streets, 0 gaps.
-- **Shantou (汕头)**, **Zhaoqing (肇庆)**, **Beihai (北海)**, **Sanya (三亚)**, **Liangshan/Xichang (凉山)**,
+- **Shantou (汕头)**, **Zhaoqing (肇庆)**, **Beihai (北海)**, **Sanya (三亚)**, **Xichang (西昌)**,
   **Anshun (安顺)** — line pages drawing the official boundary roads / restricted road sections from OSM,
   not closed polygons (unclosed boundary roads, water/coastline edges or only one named segment).
 
@@ -384,7 +384,7 @@ restriction:
   roads; 中心街、二道街、大桥街 are matched.
 - **Pingliang (平凉)** — line page: motorcycles barred from 东西大街 (解放路—西城路段) and from
   east–west through-riding on 崆峒大道.
-- **Mengzi / Honghe (红河·蒙自)** — line page: the current 2005 notice bans ≥200 cc two-wheelers all day
+- **Mengzi (蒙自)** — line page: the current 2005 notice bans ≥200 cc two-wheelers all day
   on 人民路/南湖环路/天马路/凤凰路/明珠路/文萃路/银河路; the new 蒙政规〔2026〕3号 (from 2027-01-01)
   bans ≥300 cc 19:00–07:00 inside 贲古路—红河大道—北京路—龙树路—龙井路. Segments are drawn from OSM
   (龙树路 missing → not drawn; 龙井街 mapped to 龙井路).
@@ -398,24 +398,24 @@ restriction:
   Ankang (安康) and Tianshui (天水) are no-ban notice pages: their controls are a riverside path banning
   all vehicles and station-front road management, not standing two-wheeler bans.
 
-Notes: 崇左 restricts only three-wheelers and low-speed EVs 07:00–22:00; 伊犁's ≥249 cc night ban is
+Notes: 崇左 restricts only three-wheelers and low-speed EVs 07:00–22:00; 伊宁's ≥249 cc night ban is
 still a draft; 石河子 restricts only heavy diesel trucks; several cities (曲靖, 楚雄, 咸阳, 渭南) have
 explicit police/government replies confirming no motorcycle ban.
 
-## Late additions (2026-12-22): Mianyang, Diqing, Gannan
+## Late additions (2026-12-22): Mianyang, Shangri-La, Hezuo
 
 - **Mianyang (绵阳), Sichuan** — notice-only with an active restriction (no geometry). From 2026-11-01
   (5-year validity), inside the 2nd Ring Road (excluding the ring itself), fuel two-wheelers ≥240 mL
   (clutchless/automatic excluded) are banned 22:00–06:00; military/police/fire/emergency-repair vehicles
   are exempt. The 2010 built-up-area restriction had expired (confirmed by the municipal police reply of
   2025-03-21). Source: joint Mianyang PSB / Ecology Bureau notice, 2026-09-30.
-- **Diqing / Shangri-La (迪庆·香格里拉), Yunnan** — real polygon (1.33 km²). The Dukezong old-town core
+- **Shangri-La / Xianggelila (香格里拉), Yunnan** — real polygon (1.33 km²). The Dukezong old-town core
   area bans fuel motorcycles and non-motor vehicles (e-bikes, shared bikes, animal carts, etc.) during
   set hours: summer (May 1–Nov 30) 09:00–23:30, winter (Dec 1–Apr 30) 10:00–23:00, Spring Festival
   09:00–23:30; outside those hours compliant vehicles may enter. Electric motorcycles are not listed.
   The polygon is OSM's "独克宗古城" area (way 763318050), converted to GCJ-02 and marked as a reference
   extent rather than an official red line. Source: Dukezong Old Town Management Committee, 2026-09-29.
-- **Gannan / Hezuo (甘南·合作), Gansu** — line page. 当周街 is closed to motorcycles (two-wheelers and
+- **Hezuo (合作), Gansu** — line page. 当周街 is closed to motorcycles (two-wheelers and
   ≥150 mL three-wheelers) 24 hours a day under the Hezuo PSB notice of 2019-07-02; the 2017-09-29 city
   notice also requires two-wheelers to follow the 当周街 restriction and bans large-displacement
   motorcycles there. The street is drawn from the OSM same-name road (~4.0 km) and not clipped to the
@@ -504,6 +504,31 @@ only restricts 滨海北路/滨海中路/滨海东路 and the 2006 area notice i
   data and library (new slug `kuerle`, old `bayinguoleng.html` kept as a redirect). The page states clearly
   that it is not a daytime ban: only ≥249 cc two-wheelers are restricted 23:00–08:00 inside
   新城北路/石化路/复兴大道/天山路; only two of the four boundary roads exist in OSM, so no geometry is drawn.
+
+
+## Naming update (2026-12-25): prefecture / league pages renamed to their main cities
+
+Autonomous-region prefecture names are no longer used as page titles — each page is now titled by its
+main city, and the old slug is kept as a redirect:
+
+| Old title | Old slug | New title | New slug |
+|---|---|---|---|
+| 伊犁 (Ili) | `yili.html` | 伊宁 (Yining) | `yining.html` |
+| 兴安盟 (Hinggan League) | `xinganmeng.html` | 乌兰浩特 (Ulanhot) | `wulanhaote.html` |
+| 延边 (Yanbian) | `yanbian.html` | 延吉 (Yanji) | `yanji.html` |
+| 湘西 (Xiangxi) | `xiangxi.html` | 吉首 (Jishou) | `jishou.html` |
+| 凉山 (Liangshan) | `liangshan.html` | 西昌 (Xichang) | `xichang.html` |
+| 黔西南 (Qianxinan) | `qianxinan.html` | 兴义 (Xingyi) | `xingyi.html` |
+| 黔东南 (Qiandongnan) | `qiandongnan.html` | 凯里 (Kaili) | `kaili.html` |
+| 黔南 (Qiannan) | `qiannan.html` | 都匀 (Duyun) | `duyun.html` |
+| 红河 (Honghe) | `honghe.html` | 蒙自 (Mengzi) | `mengzi.html` |
+| 西双版纳 (Xishuangbanna) | `xishuangbanna.html` | 景洪 (Jinghong) | `jinghong.html` |
+| 迪庆 (Diqing) | `diqing.html` | 香格里拉 (Shangri-La / Xianggelila) | `xianggelila.html` |
+| 甘南 (Gannan) | `gannan.html` | 合作 (Hezuo) | `hezuo.html` |
+
+Only the page titles, slugs and index entries changed; the drawn geometry, status and source notices are
+unchanged. Cities whose prefecture name equals the city name (昌吉, 阿克苏, 喀什, 和田, 恩施, 临夏, 楚雄,
+文山, 大理) keep their names. Old URLs redirect to the new pages.
 
 
 ## Page features

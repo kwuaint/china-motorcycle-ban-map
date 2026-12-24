@@ -340,7 +340,7 @@
   "_lng": 104.641917
  },
  {
-  "city": "凉山",
+  "city": "西昌",
   "has_ban": true,
   "notice_title": "西昌市公安局交通管理大队关于进一步加强摩托车交通秩序管理的通告（2024-11-13）",
   "notice_url": "https://www.xichang.gov.cn/zfxxgk/zfxxgknr/tzgg_31367/202411/t20241114_2754296.html",
@@ -370,7 +370,7 @@
    "https://www.xichang.gov.cn/zfxxgk/zfxxgknr/tzgg_31367/202411/t20241114_2754296.html"
   ],
   "_province": "四川省",
-  "_slug": "liangshan",
+  "_slug": "xichang",
   "_lat": 27.886762,
   "_lng": 102.258746
  },
@@ -462,7 +462,7 @@
   "_lng": 109.191555
  },
  {
-  "city": "黔西南",
+  "city": "兴义",
   "has_ban": false,
   "notice_title": "黔西南州公安交警交通违法整治（2026年）",
   "notice_url": "https://www.fzshb.cn/detail.html?newsid=11515115866015",
@@ -474,12 +474,12 @@
    "https://www.fzshb.cn/detail.html?newsid=11515115866015"
   ],
   "_province": "贵州省",
-  "_slug": "qianxinan",
+  "_slug": "xingyi",
   "_lat": 25.08812,
   "_lng": 104.897971
  },
  {
-  "city": "黔东南",
+  "city": "凯里",
   "has_ban": false,
   "notice_title": "凯里市公安交管局交通管制通告（州庆等临时管制，2026-07）",
   "notice_url": "https://www.sina.cn/news/detail/5321697755401198.html",
@@ -491,12 +491,12 @@
    "https://www.sina.cn/news/detail/5321697755401198.html"
   ],
   "_province": "贵州省",
-  "_slug": "qiandongnan",
+  "_slug": "kaili",
   "_lat": 26.583352,
   "_lng": 107.977488
  },
  {
-  "city": "黔南",
+  "city": "都匀",
   "has_ban": false,
   "notice_title": "都匀市交通管制通告（州庆等临时管制，2026-08）",
   "notice_url": "https://app3.mykazer.com/news/article.php?pk=6a703f0c1bc8e00a2a000003",
@@ -508,7 +508,7 @@
    "https://app3.mykazer.com/news/article.php?pk=6a703f0c1bc8e00a2a000003"
   ],
   "_province": "贵州省",
-  "_slug": "qiannan",
+  "_slug": "duyun",
   "_lat": 26.258219,
   "_lng": 107.517156
  },
@@ -649,7 +649,7 @@
   "_lng": 101.546046
  },
  {
-  "city": "红河",
+  "city": "蒙自",
   "has_ban": true,
   "notice_title": "蒙自市人民政府关于城区部分区域实行部分车辆限制通行管理的通告（蒙政规〔2026〕3号，2027-01-01施行）及2005年通告",
   "notice_url": "https://hhmz.gov.cn/info/5111/679581.htm",
@@ -674,7 +674,7 @@
    "https://hhmz.gov.cn/info/5111/679581.htm"
   ],
   "_province": "云南省",
-  "_slug": "honghe",
+  "_slug": "mengzi",
   "_lat": 23.366775,
   "_lng": 103.384182
  },
@@ -696,7 +696,7 @@
   "_lng": 104.24401
  },
  {
-  "city": "西双版纳",
+  "city": "景洪",
   "has_ban": false,
   "notice_title": "景洪市关于依法整治城区两轮、三轮摩托车及电动车非法营运的通告（2023-06）",
   "notice_url": "https://new.qq.com/rain/a/20230629A06YME00",
@@ -708,7 +708,7 @@
    "https://new.qq.com/rain/a/20230629A06YME00"
   ],
   "_province": "云南省",
-  "_slug": "xishuangbanna",
+  "_slug": "jinghong",
   "_lat": 22.001724,
   "_lng": 100.797941
  },
@@ -1106,7 +1106,7 @@
   "_lng": 104.6796
  },
  {
-  "city": "迪庆",
+  "city": "香格里拉",
   "has_ban": true,
   "notice_title": "独克宗古城关于非机动车通行管理相关事项的通告（2026-09-29）",
   "notice_url": "https://finance.sina.com.cn/wm/2026-09-30/doc-initqzmc5770582.shtml",
@@ -1120,12 +1120,12 @@
    "https://finance.sina.com.cn/wm/2026-09-30/doc-initqzmc5770582.shtml"
   ],
   "_province": "云南省",
-  "_slug": "diqing",
+  "_slug": "xianggelila",
   "_lat": 27.8253,
   "_lng": 99.7065
  },
  {
-  "city": "甘南",
+  "city": "合作",
   "has_ban": true,
   "notice_title": "合作市公安局关于在合作市城区限制货车、黄标车、大客车、摩托车和超标电动车行驶的通告（2019-07-02）及关于整治合作市城区道路交通秩序的通告（2017-09-29）",
   "notice_url": "http://www.hezuo.gov.cn/info/1134/7455.htm",
@@ -1139,7 +1139,7 @@
    "http://www.hezuo.gov.cn/info/1134/7455.htm"
   ],
   "_province": "甘肃省",
-  "_slug": "gannan",
+  "_slug": "hezuo",
   "_lat": 35.0,
   "_lng": 102.911
  }
