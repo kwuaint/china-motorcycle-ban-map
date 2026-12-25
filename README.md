@@ -28,7 +28,7 @@ Cities whose boundary is now traced on the real OpenStreetMap road network:
 | 上海市 | Shanghai | `cities/shanghai.html` | 288 km² | Central 7 districts (the 沪C restriction area), district borders |
 | 天津市 | Tianjin | `cities/tianjin.html` | 430 km² | Outer Ring Road taken from its OSM route relation; interior enclosed |
 | 河北省 | Shijiazhuang | `cities/shijiazhuang.html` | 96 km² | Flood-fill enclosure, boundary snapped to the 3rd Ring Road |
-| 河北省 | Qinhuangdao | `cities/qinhuangdao.html` | 6.7 km² | Seasonal Beidaihe scenic-zone ban (area south of Lianfeng Rd — Dongpo Rd), enclosed by roads + coastline |
+| 河北省 | Qinhuangdao | `cities/qinhuangdao.html` | 5.4 km² | Seasonal Beidaihe ban zone (south of Lianfeng Rd — Dongpo Rd), closed road loop: Jianqiu — Lianfeng — Dongpo — Donghaitan — Zhonghaitan — Xihaitan (13.6 km, OSM) |
 | 河北省 | Handan | `cities/handan.html` | 101 km² | Two closed restriction zones: inner ring roads (East/South/West/North Ring) + eastern extension (East Ring — Renmin — Qinhuang — Qihan/Hanlin Rd) |
 | 河北省 | Baoding | `cities/baoding.html` | 123 km² | Inner area of the 2nd Ring Road traced from OSM, for the 21:00–06:00 ban on motorcycles ≥400 cc; two additional restricted road segments drawn |
 | 山西省 | Datong | `cities/datong.html` | 2.9 km² | Old-city wall enclosure (the four gate inner streets 武定街/清远门内街/和阳门内街/永泰门内街), for the 24h ban on three-wheel motorcycles inside the walled city |
@@ -190,9 +190,11 @@ Several cities need a note on representation:
   一江山大道主线. These are separate road segments, not a closed zone, so no polygon is drawn.
 - **Qinhuangdao** (`cities/qinhuangdao.html`) has layered controls, not one citywide ban. The drawn
   polygon is the Beidaihe tourism-season ban zone (2026-07-01～08-31): motorcycles and e-trikes are
-  barred all day from the area south of 联峰路 — 东坡路 (exclusive), traced from the real Lianfeng Rd,
-  Dongpo Rd and the coastline. Additional rules are text-only: a 22:00–06:00 ban on ≥250 CC bikes in
-  the noise-control zone (the Binhai Ave section is drawn as a reference line), a ban on out-of-district
+  barred all day from the area south of 联峰路 — 东坡路 (exclusive), drawn as a closed road loop on the
+  OSM network: 剑秋路 — 联峰路 — 东坡路 — 东海滩路 — 中海滩路 — 西海滩路 (6 legs, 13.6 km, 5.4 km²;
+  only a ~0.1 km unnamed roundabout link on 联峰路 is bridged). Additional rules are text-only: a
+  22:00–06:00 ban on ≥250 CC bikes in the noise-control zone (滨海大道 山东堡立交桥—北戴河段 is drawn
+  as a reference line, 9.7 km), a ban on out-of-district
   plates in the Haigang/Shanhaiguan/Beidaihe urban roads, and weekday plate-number restrictions that
   include non-electric motorcycles. Source: Qinhuangdao public-security notice 2026-06-18 and the
   Hebei provincial police 2026 proposal reply. The polygon applies only in the tourism season.
