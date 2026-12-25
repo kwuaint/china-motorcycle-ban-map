@@ -110,7 +110,7 @@ def card_html(city, f, c, r, prov=''):
         type_label = '线状道路'
         status = '禁摩 / 限行'
     elif mode == 'none' and has_ban:
-        ver, vcls = '禁摩说明页', 'free'
+        ver, vcls = '禁摩说明页', 'warn'
         type_label = '有禁摩规定（未绘几何）'
         status = '禁摩 / 限行'
     elif mode == 'none':
@@ -212,6 +212,7 @@ a.card:hover{border-color:#d6006e;box-shadow:0 6px 18px rgba(214,0,110,.1);trans
 .ver.todo{background:#eef2ff;color:#4f46e5;border:1px solid #c7d2fe}
 .ver.schem{background:#f3f4f6;color:#9ca3af;border:1px solid #e5e7eb}
 .ver.free{background:#f0fdf4;color:#0f766e;border:1px solid #bbf7d0}
+.ver.warn{background:#ffedd5;color:#c2410c;border:1px solid #fdba74}
 .meta{font-size:11px;color:#6b7280}.meta b.ok{color:#b45309}.meta b.free{color:#0f766e}
 .note{margin-top:28px;background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:14px 16px;font-size:12px;line-height:1.9;color:#78350f}
 .note b{color:#92400e}
@@ -258,7 +259,7 @@ a.card:hover{border-color:#d6006e;box-shadow:0 6px 18px rgba(214,0,110,.1);trans
 <div class="stat"><b>__SCHEM__</b>示意图·待核实</div>
 </div>
 __SECTIONS__
-<div class="note"><b>关于当前版本（务必先读）：</b>卡片标签按页面实际内容统一分类：<b>路段闭环区禁摩</b>按通告列明的边界道路在真实路网上逐段围合成闭合面（__NROAD__ 城）；<b>行政区/景区禁摩</b>按全市/行政区界或景区·古城面状范围绘制（__NADMIN__ 城）；<b>线状禁摩/限行</b>只画出官方列明的禁行/限行路段，不强行闭合（__NLINE__ 城）；<b>禁摩说明页</b>为有禁摩规定但暂无可绘制闭合几何的城市，仅提供通告说明；<b>不禁摩说明页</b>为无城市摩托车禁行规定的城市，不绘制任何范围（两类说明页合计 __NNONE__ 城）。各城市通告、道路清单、来源链接均已按官方文件核实，边界取自 OpenStreetMap 真实路网或行政区界（长沙为早期洪水填充版，按用户要求回退），未做形状拟合。<br><br><b>示意图·待核实（__SCHEM__ 城）：</b>已全部核实清零。<br><br>所有内容不具法定效力，通行请以现场标志和当地警方最新通告为准。底图：腾讯地图（GCJ-02）。</div>
+<div class="note"><b>关于当前版本（务必先读）：</b>卡片标签按页面实际内容统一分类：<b>路段闭环区禁摩</b>按通告列明的边界道路在真实路网上逐段围合成闭合面（__NROAD__ 城）；<b>行政区/景区禁摩</b>按全市/行政区界或景区·古城面状范围绘制（__NADMIN__ 城）；<b>线状禁摩/限行</b>只画出官方列明的禁行/限行路段，不强行闭合（__NLINE__ 城）；<b>禁摩说明页</b>为有禁摩规定但暂无可绘制闭合几何的城市，仅提供通告说明；<b>不禁摩说明页</b>为无城市摩托车禁行规定的城市，不绘制任何范围（两类说明页合计 __NNONE__ 城）。各城市通告、道路清单、来源链接均已按官方文件核实，边界取自 OpenStreetMap 真实路网或行政区界，未做形状拟合。<br><br>所有内容不具法定效力，通行请以现场标志和当地警方最新通告为准。底图：腾讯地图（GCJ-02）。</div>
 </div>
 <script>
 (function () {
