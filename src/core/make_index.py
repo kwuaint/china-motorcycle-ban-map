@@ -44,12 +44,9 @@ TYPE_LABEL = {
     'none': '无禁摩 / 已解禁',
 }
 
-# 按省级行政区分组（直辖市单列），省内城市按重要性排序
+# 按省级行政区分组（直辖市 4 市合为一栏、特别行政区 2 地合为一栏），栏内城市按重要性排序
 PROVINCES = [
-    ('北京市', ['北京']),
-    ('上海市', ['上海']),
-    ('天津市', ['天津']),
-    ('重庆市', ['重庆']),
+    ('直辖市', ['北京', '上海', '天津', '重庆']),
     ('河北省', ['石家庄', '唐山', '秦皇岛', '邯郸', '邢台', '保定', '张家口', '承德', '沧州', '廊坊', '衡水', '辛集', '定州']),
     ('山西省', ['太原', '大同', '阳泉', '长治', '晋城', '朔州', '晋中', '运城', '忻州', '临汾', '吕梁']),
     ('内蒙古自治区', ['呼和浩特', '包头', '乌海', '赤峰', '通辽', '呼伦贝尔', '巴彦淖尔', '乌兰察布', '乌兰浩特']),
@@ -77,9 +74,8 @@ PROVINCES = [
     ('青海省', ['西宁', '海东']),
     ('宁夏回族自治区', ['银川', '石嘴山', '吴忠', '固原', '中卫']),
     ('新疆维吾尔自治区', ['乌鲁木齐', '昌吉', '库尔勒', '阿克苏', '喀什', '和田', '伊宁', '石河子']),
-    ('中国香港特别行政区', ['香港']),
-    ('中国澳门特别行政区', ['澳门']),
     ('台湾省', ['台北', '新北', '桃园', '台中', '台南', '高雄']),
+    ('特别行政区', ['香港', '澳门']),
 ]
 
 
@@ -186,8 +182,8 @@ def main():
     nline = _mode_count('line')
     nnone = _mode_count('none')
     nreal = nroad + nadmin
-    nschem = sum(1 for city, c in cities.items() if c.get('_new'))
-    nprov = sum(1 for _p, lst in PROVINCES if any(k in cities for k in lst))
+    _GROUP_UNITS = {'直辖市': 4, '特别行政区': 2}
+    nprov = sum(_GROUP_UNITS.get(_p, 1) for _p, lst in PROVINCES if any(k in cities for k in lst))
 
     doc = '''<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -256,7 +252,6 @@ a.card:hover{border-color:#d6006e;box-shadow:0 6px 18px rgba(214,0,110,.1);trans
 <div class="stat"><b>__BAN__</b>现行禁摩 / 限行</div>
 <div class="stat"><b>__FREE__</b>不禁摩说明页</div>
 <div class="stat"><b>__REAL__</b>已用真实路网边界</div>
-<div class="stat"><b>__SCHEM__</b>示意图·待核实</div>
 </div>
 __SECTIONS__
 <div class="note"><b>关于当前版本（务必先读）：</b>卡片标签按页面实际内容统一分类：<b>路段闭环区禁摩</b>按通告列明的边界道路在真实路网上逐段围合成闭合面（__NROAD__ 城）；<b>行政区/景区禁摩</b>按全市/行政区界或景区·古城面状范围绘制（__NADMIN__ 城）；<b>线状禁摩/限行</b>只画出官方列明的禁行/限行路段，不强行闭合（__NLINE__ 城）；<b>禁摩说明页</b>为有禁摩规定但暂无可绘制闭合几何的城市，仅提供通告说明；<b>不禁摩说明页</b>为无城市摩托车禁行规定的城市，不绘制任何范围（两类说明页合计 __NNONE__ 城）。各城市通告、道路清单、来源链接均已按官方文件核实，边界取自 OpenStreetMap 真实路网或行政区界，未做形状拟合。<br><br>所有内容不具法定效力，通行请以现场标志和当地警方最新通告为准。底图：腾讯地图（GCJ-02）。</div>
@@ -433,7 +428,6 @@ __SECTIONS__
               .replace('__NADMIN__', str(nadmin))
               .replace('__NLINE__', str(nline))
               .replace('__NNONE__', str(nnone))
-              .replace('__SCHEM__', str(nschem))
               .replace('__SECTIONS__', '\n'.join(sections)))
     p = os.path.join(OUT, 'index.html')
     open(p, 'wb').write(doc.encode('utf-8'))

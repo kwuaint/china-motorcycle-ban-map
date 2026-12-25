@@ -1,7 +1,9 @@
 # China Motorcycle Ban Map
 
 Interactive maps of motorcycle restriction zones in **318 Chinese cities**, grouped by
-provincial-level administrative region (34 provincial-level regions covered, incl. Hong Kong SAR, Macao SAR and Taiwan Province). Each city is a standalone HTML page
+provincial-level administrative region (34 provincial-level regions covered: provinces, autonomous
+regions, Taiwan Province, one 直辖市 / municipalities section for Beijing, Shanghai, Tianjin and
+Chongqing, and one 特别行政区 / SAR section for Hong Kong and Macao). Each city is a standalone HTML page
 (English file name, Chinese interface), openable directly or via GitHub Pages.
 
 **Live site**: https://kwuaint.github.io/china-motorcycle-ban-map/
@@ -558,7 +560,7 @@ Basemap: Tencent Maps (GCJ-02). Real boundary geometry: OpenStreetMap contributo
 ## Repository layout
 
 ```
-index.html          Index grouped by provincial-level region
+index.html          Index grouped into 30 provincial-level sections (直辖市 and 特别行政区 each one section)
 cities/             318 city pages, pinyin file names (old bayinguoleng.html kept as a redirect)
   beijing.html
   changsha.html
